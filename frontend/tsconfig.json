@@ -16,7 +16,8 @@
     /* Types & Paths */
     "types": ["vite/client", "vitest/globals", "node"],
     "paths": {
-      "#frontend/*": ["./src/*"]
+      "#frontend/*": ["./src/*"],
+      "@/*": ["./src/*"]
     },
     /* Type Checking */
     "strict": true,

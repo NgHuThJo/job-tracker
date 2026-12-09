@@ -1,7 +1,6 @@
 import { useQuery, useQueryClient, type QueryClient } from "@tanstack/react-query";
 import { createRootRouteWithContext, Outlet, useNavigate } from "@tanstack/react-router";
 import { useEffect, useEffectEvent } from "react";
-import { ToastContainer } from "react-toastify";
 
 import { ErrorBoundary } from "#frontend/features/error/components/error";
 import { ColdStartMessage } from "#frontend/features/not-found/components/coldstart-message";
@@ -64,7 +63,6 @@ function Root() {
   return (
     <>
       <Outlet />
-      <ToastContainer />
       {/* <TanStackRouterDevtools /> */}
     </>
   );

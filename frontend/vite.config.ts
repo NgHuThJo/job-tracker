@@ -4,6 +4,7 @@ import path from "path";
 
 import { tanstackRouter } from "@tanstack/router-plugin/vite";
 import react from "@vitejs/plugin-react";
+import tailwindcss from "@tailwindcss/vite"
 import { defineConfig, loadEnv } from "vite";
 import { configDefaults } from "vitest/config";
 
@@ -17,6 +18,7 @@ export default defineConfig(({ mode }) => {
       // Please make sure that '@tanstack/router-plugin' is passed before '@vitejs/plugin-react'
       tanstackRouter({ target: "react", autoCodeSplitting: true }),
       react(),
+      tailwindcss(),
       // ...,
     ],
     server: {
@@ -38,7 +40,8 @@ export default defineConfig(({ mode }) => {
     base: "/",
     resolve: {
       alias: {
-        "#frontend": path.resolve(__dirname, "src"),
+        "#frontend": path.resolve(__dirname, "./src"),
+        "@": path.resolve(__dirname, "/.src")
       },
     },
     test: {
