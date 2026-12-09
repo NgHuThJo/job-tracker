@@ -1,29 +1,20 @@
 import * as SelectPrimitive from "@radix-ui/react-select";
 import * as React from "react";
-import styles from "./select.module.css";
-import {
-  ChevronDown,
-  CheckIcon,
-  ChevronUp,
-} from "#frontend/assets/icons/icons";
+
+import { ChevronDown, CheckIcon, ChevronUp } from "#frontend/assets/icons/icons";
 import { cn } from "#frontend/shared/utils/cn";
 
-function Select({
-  ...props
-}: React.ComponentProps<typeof SelectPrimitive.Root>) {
+import styles from "./select.module.css";
+
+function Select({ ...props }: React.ComponentProps<typeof SelectPrimitive.Root>) {
   return <SelectPrimitive.Root data-slot="select" {...props} />;
 }
 
-function SelectGroup({
-  ...props
-}: React.ComponentProps<typeof SelectPrimitive.Group>) {
+function SelectGroup({ ...props }: React.ComponentProps<typeof SelectPrimitive.Group>) {
   return <SelectPrimitive.Group data-slot="select-group" {...props} />;
 }
 
-function SelectValue({
-  className,
-  ...props
-}: React.ComponentProps<typeof SelectPrimitive.Value>) {
+function SelectValue({ className, ...props }: React.ComponentProps<typeof SelectPrimitive.Value>) {
   return (
     <SelectPrimitive.Value
       className={cn(styles["select-value"], className)}
@@ -91,10 +82,7 @@ function SelectContent({
   );
 }
 
-function SelectLabel({
-  className,
-  ...props
-}: React.ComponentProps<typeof SelectPrimitive.Label>) {
+function SelectLabel({ className, ...props }: React.ComponentProps<typeof SelectPrimitive.Label>) {
   return (
     <SelectPrimitive.Label
       data-slot="select-label"

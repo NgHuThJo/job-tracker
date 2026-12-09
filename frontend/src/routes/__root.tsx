@@ -1,15 +1,8 @@
-import {
-  useQuery,
-  useQueryClient,
-  type QueryClient,
-} from "@tanstack/react-query";
-import {
-  createRootRouteWithContext,
-  Outlet,
-  useNavigate,
-} from "@tanstack/react-router";
+import { useQuery, useQueryClient, type QueryClient } from "@tanstack/react-query";
+import { createRootRouteWithContext, Outlet, useNavigate } from "@tanstack/react-router";
 import { useEffect, useEffectEvent } from "react";
 import { ToastContainer } from "react-toastify";
+
 import { ErrorBoundary } from "#frontend/features/error/components/error";
 import { ColdStartMessage } from "#frontend/features/not-found/components/coldstart-message";
 import { NotFound } from "#frontend/features/not-found/components/not-found";
@@ -19,13 +12,11 @@ import {
   createRefreshTokenQueryKey,
 } from "#frontend/shared/client/@tanstack/react-query.gen";
 
-export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
-  {
-    component: Root,
-    notFoundComponent: () => <NotFound />,
-    errorComponent: ErrorBoundary,
-  },
-);
+export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+  component: Root,
+  notFoundComponent: () => <NotFound />,
+  errorComponent: ErrorBoundary,
+});
 
 function Root() {
   const navigate = useNavigate();

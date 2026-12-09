@@ -1,9 +1,11 @@
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { cva, type VariantProps } from "class-variance-authority";
 import * as React from "react";
-import styles from "./dialog.module.css";
+
 import { Close } from "#frontend/assets/icons/icons";
 import { cn } from "#frontend/shared/utils/cn";
+
+import styles from "./dialog.module.css";
 
 const dialogTitleVariants = cva(styles["dialog-title"], {
   variants: {
@@ -54,21 +56,15 @@ const dialogHeaderVariants = cva(styles["dialog-header"], {
   },
 });
 
-function Dialog({
-  ...props
-}: React.ComponentProps<typeof DialogPrimitive.Root>) {
+function Dialog({ ...props }: React.ComponentProps<typeof DialogPrimitive.Root>) {
   return <DialogPrimitive.Root data-slot="dialog" {...props} />;
 }
 
-function DialogTrigger({
-  ...props
-}: React.ComponentProps<typeof DialogPrimitive.Trigger>) {
+function DialogTrigger({ ...props }: React.ComponentProps<typeof DialogPrimitive.Trigger>) {
   return <DialogPrimitive.Trigger data-slot="dialog-trigger" {...props} />;
 }
 
-function DialogPortal({
-  ...props
-}: React.ComponentProps<typeof DialogPrimitive.Portal>) {
+function DialogPortal({ ...props }: React.ComponentProps<typeof DialogPrimitive.Portal>) {
   return <DialogPrimitive.Portal data-slot="dialog-portal" {...props} />;
 }
 
@@ -76,8 +72,7 @@ function DialogClose({
   className,
   variant,
   ...props
-}: React.ComponentProps<typeof DialogPrimitive.Close> &
-  VariantProps<typeof dialogCloseVariants>) {
+}: React.ComponentProps<typeof DialogPrimitive.Close> & VariantProps<typeof dialogCloseVariants>) {
   return (
     <DialogPrimitive.Close
       className={cn(dialogCloseVariants({ variant, className }))}
@@ -148,11 +143,7 @@ function DialogHeader({
 
 function DialogFooter({ className, ...props }: React.ComponentProps<"div">) {
   return (
-    <div
-      data-slot="dialog-footer"
-      className={cn(styles["dialog-footer"], className)}
-      {...props}
-    />
+    <div data-slot="dialog-footer" className={cn(styles["dialog-footer"], className)} {...props} />
   );
 }
 
@@ -160,8 +151,7 @@ function DialogTitle({
   className,
   variant,
   ...props
-}: React.ComponentProps<typeof DialogPrimitive.Title> &
-  VariantProps<typeof dialogTitleVariants>) {
+}: React.ComponentProps<typeof DialogPrimitive.Title> & VariantProps<typeof dialogTitleVariants>) {
   return (
     <DialogPrimitive.Title
       data-slot="dialog-title"

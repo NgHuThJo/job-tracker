@@ -11,9 +11,7 @@ export function useDialog() {
     dialogRef.current?.close();
   };
 
-  const handleDialogBackgroundClick = (
-    event: MouseEvent<HTMLDialogElement>,
-  ) => {
+  const handleDialogBackgroundClick = (event: MouseEvent<HTMLDialogElement>) => {
     if (event.currentTarget == event.target) {
       dialogRef.current?.close();
     }

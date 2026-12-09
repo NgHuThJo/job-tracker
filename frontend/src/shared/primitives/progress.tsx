@@ -1,7 +1,9 @@
 import * as ProgressPrimitive from "@radix-ui/react-progress";
 import * as React from "react";
-import styles from "./progress.module.css";
+
 import { cn } from "#frontend/shared/utils/cn";
+
+import styles from "./progress.module.css";
 
 function Progress({
   className,

@@ -1,4 +1,5 @@
 import { linkOptions } from "@tanstack/react-router";
+
 import type { Category, TransactionSortKey } from "#frontend/shared/client";
 
 export const appLinkOptions = {

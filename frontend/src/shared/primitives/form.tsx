@@ -2,8 +2,10 @@ import * as FormPrimitive from "@radix-ui/react-form";
 import * as LabelPrimitive from "@radix-ui/react-label";
 import { cva, type VariantProps } from "class-variance-authority";
 import * as React from "react";
-import styles from "./form.module.css";
+
 import { cn } from "#frontend/shared/utils/cn";
+
+import styles from "./form.module.css";
 
 const formFieldVariants = cva("", {
   variants: {
@@ -18,10 +20,7 @@ const formFieldVariants = cva("", {
   },
 });
 
-function Form({
-  className,
-  ...props
-}: React.ComponentProps<typeof FormPrimitive.Root>) {
+function Form({ className, ...props }: React.ComponentProps<typeof FormPrimitive.Root>) {
   return (
     <FormPrimitive.Root
       className={cn(styles["form-root"], className)}
@@ -36,8 +35,7 @@ function FormField({
   variant,
   name,
   ...props
-}: React.ComponentProps<typeof FormPrimitive.Field> &
-  VariantProps<typeof formFieldVariants>) {
+}: React.ComponentProps<typeof FormPrimitive.Field> & VariantProps<typeof formFieldVariants>) {
   return (
     <FormPrimitive.Field
       className={cn(formFieldVariants({ variant, className }))}
@@ -48,10 +46,7 @@ function FormField({
   );
 }
 
-function FormLabel({
-  className,
-  ...props
-}: React.ComponentProps<typeof FormPrimitive.Label>) {
+function FormLabel({ className, ...props }: React.ComponentProps<typeof FormPrimitive.Label>) {
   return (
     <FormPrimitive.Label
       className={cn(styles["form-label"], className)}
@@ -61,10 +56,7 @@ function FormLabel({
   );
 }
 
-function FormControl({
-  className,
-  ...props
-}: React.ComponentProps<typeof FormPrimitive.Control>) {
+function FormControl({ className, ...props }: React.ComponentProps<typeof FormPrimitive.Control>) {
   return (
     <FormPrimitive.Control
       className={cn(styles["form-control"], className)}
@@ -74,10 +66,7 @@ function FormControl({
   );
 }
 
-function FormMessage({
-  className,
-  ...props
-}: React.ComponentProps<typeof FormPrimitive.Message>) {
+function FormMessage({ className, ...props }: React.ComponentProps<typeof FormPrimitive.Message>) {
   return (
     <FormPrimitive.Message
       className={cn(styles["form-message"], className)}
@@ -87,10 +76,7 @@ function FormMessage({
   );
 }
 
-function FormSubmit({
-  className,
-  ...props
-}: React.ComponentProps<typeof FormPrimitive.Submit>) {
+function FormSubmit({ className, ...props }: React.ComponentProps<typeof FormPrimitive.Submit>) {
   return (
     <FormPrimitive.Submit
       className={cn(styles["form-submit"], className)}
@@ -100,10 +86,7 @@ function FormSubmit({
   );
 }
 
-function Label({
-  className,
-  ...props
-}: React.ComponentProps<typeof LabelPrimitive.Root>) {
+function Label({ className, ...props }: React.ComponentProps<typeof LabelPrimitive.Root>) {
   return (
     <LabelPrimitive.Root
       data-slot="form-label"
@@ -113,12 +96,4 @@ function Label({
   );
 }
 
-export {
-  Form,
-  FormField,
-  FormLabel,
-  FormControl,
-  FormMessage,
-  FormSubmit,
-  Label,
-};
+export { Form, FormField, FormLabel, FormControl, FormMessage, FormSubmit, Label };

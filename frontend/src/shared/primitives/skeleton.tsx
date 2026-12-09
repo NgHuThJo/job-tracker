@@ -10,12 +10,8 @@ export function Skeleton({ width, height }: SkeletonProps) {
     <div
       className={styles.skeleton}
       style={{
-        ...(width != undefined
-          ? { "--width-skeleton": `${width?.toString()}px` }
-          : {}),
-        ...(height != undefined
-          ? { "--height-skeleton": `${height?.toString()}px` }
-          : {}),
+        ...(width != undefined ? { "--width-skeleton": `${width?.toString()}px` } : {}),
+        ...(height != undefined ? { "--height-skeleton": `${height?.toString()}px` } : {}),
       }}
     ></div>
   );

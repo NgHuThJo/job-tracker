@@ -1,11 +1,10 @@
 import { expect } from "@playwright/test";
+
 import { createProblemDetails, test } from "../../fixtures/api";
 
 test.describe("transaction", () => {
   test.describe("add new transaction", () => {
-    test("should show no errors after successful form submission", async ({
-      page,
-    }) => {
+    test("should show no errors after successful form submission", async ({ page }) => {
       await page.goto("/transactions");
       await page.getByRole("button", { name: /add new transaction/i }).click();
 
@@ -17,9 +16,7 @@ test.describe("transaction", () => {
       await page.getByRole("button", { name: "+add new transaction" }).click();
 
       await expect(page.getByTestId("recipient-email-error")).not.toBeVisible();
-      await expect(
-        page.getByTestId("transaction-amount-error"),
-      ).not.toBeVisible();
+      await expect(page.getByTestId("transaction-amount-error")).not.toBeVisible();
     });
 
     test("should show errors in case of malformed input", async ({ page }) => {

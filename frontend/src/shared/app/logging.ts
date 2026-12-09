@@ -14,9 +14,7 @@ const LogLevels: LogLevels = {
   ERROR: 3,
 };
 
-let currentLogLevel: LogLevelValues = import.meta.env.PROD
-  ? LogLevels.INFO
-  : LogLevels.DEBUG;
+let currentLogLevel: LogLevelValues = import.meta.env.PROD ? LogLevels.INFO : LogLevels.DEBUG;
 
 export class Logger {
   public static setLevel(level: LogLevelValues) {

@@ -1,7 +1,9 @@
 import { expect } from "@playwright/test";
 import { zocker } from "zocker";
-import { createProblemDetails, test } from "../../fixtures/api";
+
 import { zGetAllBudgetsResponse } from "#frontend/shared/client/zod.gen";
+
+import { createProblemDetails, test } from "../../fixtures/api";
 
 test.describe("budget", () => {
   test.describe("create budget", () => {
@@ -54,9 +56,7 @@ test.describe("budget", () => {
       await expect(page.getByTestId("maximum-error")).toBeVisible();
     });
 
-    test("should show server error for invalid form submission", async ({
-      page,
-    }) => {
+    test("should show server error for invalid form submission", async ({ page }) => {
       await page.goto("/budgets", {
         waitUntil: "networkidle",
       });
@@ -77,16 +77,12 @@ test.describe("budget", () => {
       await page.getByLabel("Maximum Spend").fill("200");
       await page.getByRole("button", { name: /add new budget/i }).click();
 
-      await expect(
-        page.getByTestId("add-budget-server-bad-request"),
-      ).toBeVisible();
+      await expect(page.getByTestId("add-budget-server-bad-request")).toBeVisible();
     });
   });
 
   test.describe("edit budget", () => {
-    test("should show updated budget card after successful form submission", async ({
-      page,
-    }) => {
+    test("should show updated budget card after successful form submission", async ({ page }) => {
       await page.goto("/budgets", {
         waitUntil: "networkidle",
       });
@@ -101,9 +97,7 @@ test.describe("budget", () => {
       await expect(page.getByTestId("maximum-error")).not.toBeVisible();
     });
 
-    test("should show error message after submitting invalid form", async ({
-      page,
-    }) => {
+    test("should show error message after submitting invalid form", async ({ page }) => {
       await page.goto("/budgets", {
         waitUntil: "networkidle",
       });
@@ -118,9 +112,7 @@ test.describe("budget", () => {
       await expect(page.getByTestId("maximum-error")).toBeVisible();
     });
 
-    test("should show server error after returning from api request", async ({
-      page,
-    }) => {
+    test("should show server error after returning from api request", async ({ page }) => {
       await page.goto("/budgets", {
         waitUntil: "networkidle",
       });
@@ -154,9 +146,7 @@ test.describe("budget", () => {
 
       await page.getByTestId("popover").first().click();
       await page.getByRole("button", { name: /delete budget/i }).click();
-      await page
-        .getByRole("button", { name: /yes, confirm deletion/i })
-        .click();
+      await page.getByRole("button", { name: /yes, confirm deletion/i }).click();
 
       await expect(page.getByTestId("server-bad-request")).not.toBeVisible();
     });

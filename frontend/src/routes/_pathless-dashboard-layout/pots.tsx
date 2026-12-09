@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Suspense } from "react";
+
 import { PotsBoard } from "#frontend/features/pots/components/board";
 import { Loader } from "#frontend/shared/primitives/loader";
 

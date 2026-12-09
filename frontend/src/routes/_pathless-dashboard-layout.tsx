@@ -1,11 +1,13 @@
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, Navigate, Outlet } from "@tanstack/react-router";
 import { Suspense } from "react";
-import styles from "./_pathless-dashboard-layout.module.css";
+
 import { DashboardNavigation } from "#frontend/features/dashboard/components/dashboard-navigation";
 import { Logger } from "#frontend/shared/app/logging";
 import { createRefreshTokenOptions } from "#frontend/shared/client/@tanstack/react-query.gen";
 import { Spinner } from "#frontend/shared/primitives/spinner";
+
+import styles from "./_pathless-dashboard-layout.module.css";
 
 export const Route = createFileRoute("/_pathless-dashboard-layout")({
   component: DashboardLayout,

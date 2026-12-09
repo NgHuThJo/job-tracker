@@ -1,7 +1,9 @@
 import * as ScrollAreaPrimitive from "@radix-ui/react-scroll-area";
 import * as React from "react";
-import styles from "./scroll-area.module.css";
+
 import { cn } from "#frontend/shared/utils/cn";
+
+import styles from "./scroll-area.module.css";
 
 function ScrollArea({
   className,

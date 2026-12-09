@@ -5,9 +5,7 @@ export function formDataToObject(formData: FormData) {
     [Key: string]: FormDataEntryValue | FormDataEntryValue[];
   }>((acc, [key, value]) => {
     if (acc[key] !== undefined) {
-      acc[key] = Array.isArray(acc[key])
-        ? [...acc[key], value]
-        : [acc[key], value];
+      acc[key] = Array.isArray(acc[key]) ? [...acc[key], value] : [acc[key], value];
     } else {
       acc[key] = value;
     }

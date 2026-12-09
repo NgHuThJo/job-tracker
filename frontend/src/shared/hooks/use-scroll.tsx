@@ -1,10 +1,7 @@
 import { useEffect, useState } from "react";
 
 export function useScroll() {
-  const [scrollPosition, setScrollPosition] = useState([
-    window.scrollX,
-    window.scrollY,
-  ]);
+  const [scrollPosition, setScrollPosition] = useState([window.scrollX, window.scrollY]);
 
   useEffect(() => {
     const handleScroll = () => {

@@ -13,11 +13,4 @@ export type KeyLabelOptions<T> = {
   };
 }[keyof T];
 
-export type Primitive =
-  | number
-  | string
-  | boolean
-  | bigint
-  | symbol
-  | null
-  | undefined;
+export type Primitive = number | string | boolean | bigint | symbol | null | undefined;

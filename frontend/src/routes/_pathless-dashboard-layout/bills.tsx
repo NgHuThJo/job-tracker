@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Suspense } from "react";
+
 import { BillsBoard } from "#frontend/features/bills/components/board";
 import type { TransactionSortKey } from "#frontend/shared/client";
 import { Loader } from "#frontend/shared/primitives/loader";

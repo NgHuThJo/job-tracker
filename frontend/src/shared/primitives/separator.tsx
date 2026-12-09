@@ -1,7 +1,9 @@
 import { Separator as SeparatorPrimitive } from "@radix-ui/react-separator";
 import type { ComponentProps } from "react";
-import styles from "./separator.module.css";
+
 import { cn } from "#frontend/shared/utils/cn";
+
+import styles from "./separator.module.css";
 
 export function Separator({
   className,
@@ -9,8 +11,7 @@ export function Separator({
   decorative = true,
   ...props
 }: ComponentProps<typeof SeparatorPrimitive>) {
-  const orientationClass =
-    orientation === "vertical" ? styles.vertical : styles.horizontal;
+  const orientationClass = orientation === "vertical" ? styles.vertical : styles.horizontal;
 
   return (
     <SeparatorPrimitive

@@ -1,7 +1,9 @@
 import { Label as LabelPrimitive } from "@radix-ui/react-label";
 import { cva, type VariantProps } from "class-variance-authority";
-import styles from "./label.module.css";
+
 import { cn } from "#frontend/shared/utils/cn";
+
+import styles from "./label.module.css";
 
 const labelVariants = cva(styles.label, {
   variants: {
@@ -19,8 +21,7 @@ export function Label({
   className,
   variant,
   ...props
-}: React.ComponentProps<typeof LabelPrimitive> &
-  VariantProps<typeof labelVariants>) {
+}: React.ComponentProps<typeof LabelPrimitive> & VariantProps<typeof labelVariants>) {
   return (
     <LabelPrimitive
       data-slot="label"

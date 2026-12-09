@@ -41,10 +41,7 @@ const blend = (input: number, percent: number) =>
   Math.round(input + (255 - input) * (percent / 100));
 const colorBitMask = 0xff;
 
-export const addShade = (
-  hexColorString: ThemeColor,
-  percent: number,
-): HexColor => {
+export const addShade = (hexColorString: ThemeColor, percent: number): HexColor => {
   // Convert hex color string to integer
   const hexColorNumber = parseInt(hexColorString.slice(1), 16);
   // Convert percent to integer between 0 and 255
@@ -55,12 +52,7 @@ export const addShade = (
   // Clamp each RGB value between 0 and 255 and convert the hex code back to string
   // Add 0x1000000 to ensure hex string always has 6 digits, trim the leading "1" after string conversion, then join with hash symbol
   return ("#" +
-    (
-      0x1000000 +
-      (clamp(red, 0, 255) << 16) +
-      (clamp(green, 0, 255) << 8) +
-      clamp(blue, 0, 255)
-    )
+    (0x1000000 + (clamp(red, 0, 255) << 16) + (clamp(green, 0, 255) << 8) + clamp(blue, 0, 255))
       .toString(16)
       .slice(1)) as HexColor;
 };

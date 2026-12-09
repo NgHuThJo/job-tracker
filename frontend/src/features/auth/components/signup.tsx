@@ -2,13 +2,15 @@ import { useMutation } from "@tanstack/react-query";
 import { Link, useRouter } from "@tanstack/react-router";
 import { useForm } from "react-hook-form";
 import { toast } from "react-toastify";
-import styles from "./signup.module.css";
+
 import { IconEye } from "#frontend/assets/icons/icons";
 import { Logger } from "#frontend/shared/app/logging";
 import { signUpUserMutation } from "#frontend/shared/client/@tanstack/react-query.gen";
 import type { SignUpUserRequest } from "#frontend/shared/client/types.gen";
 import { useToggle } from "#frontend/shared/hooks/use-toggle";
 import { Button } from "#frontend/shared/primitives/button";
+
+import styles from "./signup.module.css";
 
 export function Signup() {
   const route = useRouter();
@@ -18,8 +20,7 @@ export function Signup() {
     setError,
     formState: { errors },
   } = useForm<SignUpUserRequest>();
-  const { isOpen: isPasswordVisible, toggle: togglePasswordVisibility } =
-    useToggle(false);
+  const { isOpen: isPasswordVisible, toggle: togglePasswordVisibility } = useToggle(false);
   const { mutate, isPending } = useMutation({
     ...signUpUserMutation(),
     onSuccess: (data) => {
@@ -49,11 +50,7 @@ export function Signup() {
   return (
     <form onSubmit={onSubmit} className={styles.form}>
       <h1 className={styles.heading}>Sign up</h1>
-      <label
-        className={styles["field-label"]}
-        data-testid="label-name"
-        htmlFor="name"
-      >
+      <label className={styles["field-label"]} data-testid="label-name" htmlFor="name">
         <span>Name</span>
         <input
           className={styles["field-input"]}
@@ -69,11 +66,7 @@ export function Signup() {
           {errors.name?.message}
         </span>
       </label>
-      <label
-        className={styles["field-label"]}
-        data-testid="label-email"
-        htmlFor="email"
-      >
+      <label className={styles["field-label"]} data-testid="label-email" htmlFor="email">
         <span>Email address</span>
         <input
           className={styles["field-input"]}
@@ -92,11 +85,7 @@ export function Signup() {
           {errors["root"]?.["server-conflict"]?.message}
         </span>
       </label>
-      <label
-        className={styles["field-label"]}
-        data-testid="label-password"
-        htmlFor="password"
-      >
+      <label className={styles["field-label"]} data-testid="label-password" htmlFor="password">
         <span>Password</span>
         <div className={styles["field-group"]}>
           <input
@@ -114,11 +103,7 @@ export function Signup() {
             type={isPasswordVisible ? "text" : "password"}
             id="password"
           />
-          <Button
-            size="icon"
-            variant="ghost"
-            onClick={togglePasswordVisibility}
-          >
+          <Button size="icon" variant="ghost" onClick={togglePasswordVisibility}>
             <IconEye />
           </Button>
         </div>

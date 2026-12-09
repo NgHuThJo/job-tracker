@@ -1,7 +1,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { createFileRoute, useRouter } from "@tanstack/react-router";
 import { Suspense } from "react";
-import styles from "./dashboard.module.css";
+
 import { Logout } from "#frontend/assets/icons/icons";
 import { AccountSummary } from "#frontend/features/dashboard/components/account-summary";
 import { BalanceSummary } from "#frontend/features/dashboard/components/balance-summary";
@@ -12,6 +12,8 @@ import {
 } from "#frontend/shared/client/@tanstack/react-query.gen";
 import { Button } from "#frontend/shared/primitives/button";
 import { Spinner } from "#frontend/shared/primitives/spinner";
+
+import styles from "./dashboard.module.css";
 
 export const Route = createFileRoute("/_pathless-dashboard-layout/dashboard")({
   component: Index,

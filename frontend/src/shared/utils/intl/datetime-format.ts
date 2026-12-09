@@ -8,10 +8,7 @@ class DateTimeFormatter {
     locale?: Intl.LocalesArgument;
     options?: Intl.DateTimeFormatOptions;
   }) {
-    return new Intl.DateTimeFormat(
-      locale ?? navigator.language,
-      options,
-    ).format(date);
+    return new Intl.DateTimeFormat(locale ?? navigator.language, options).format(date);
   }
 
   getDayOptions(): Intl.DateTimeFormatOptions {

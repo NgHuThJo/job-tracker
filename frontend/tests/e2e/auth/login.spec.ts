@@ -1,4 +1,5 @@
 import { expect } from "@playwright/test";
+
 import { test } from "../../fixtures/api";
 
 test.use({
@@ -23,10 +24,7 @@ test.describe("login", () => {
     await page.getByLabel("email").fill("someemail@email.com");
     await page.getByLabel("password").fill("password");
 
-    await Promise.all([
-      page.waitForURL("/dashboard"),
-      page.getByTestId("normal-login").click(),
-    ]);
+    await Promise.all([page.waitForURL("/dashboard"), page.getByTestId("normal-login").click()]);
 
     expect(page.url()).not.toContain("login");
   });

@@ -1,7 +1,9 @@
 import { expect } from "@playwright/test";
 import { zocker } from "zocker";
-import { createProblemDetails, test } from "../../fixtures/api";
+
 import { zGetAllPotsResponse } from "#frontend/shared/client/zod.gen";
+
+import { createProblemDetails, test } from "../../fixtures/api";
 
 test.describe("pot", () => {
   test.describe("add new pot", () => {
@@ -15,12 +17,8 @@ test.describe("pot", () => {
       await page.getByLabel("target").fill("30");
       await page.getByRole("button", { name: "+Add New Pot" }).click();
 
-      await expect(
-        page.getByTestId("add-pot-server-confiict"),
-      ).not.toBeVisible();
-      await expect(
-        page.getByTestId("add-pot-server-bad-request"),
-      ).not.toBeVisible();
+      await expect(page.getByTestId("add-pot-server-confiict")).not.toBeVisible();
+      await expect(page.getByTestId("add-pot-server-bad-request")).not.toBeVisible();
     });
 
     test("should open add new pot dialog and show error messages after form is submitted with invalid data", async ({
@@ -69,9 +67,7 @@ test.describe("pot", () => {
       await target.fill("20");
       await page.getByRole("button", { name: "+Add New Pot" }).click();
 
-      await expect(
-        page.getByTestId("add-pot-server-bad-request"),
-      ).toBeVisible();
+      await expect(page.getByTestId("add-pot-server-bad-request")).toBeVisible();
     });
 
     test("should open add new pot dialog and show error messages after server returns 409 error", async ({
@@ -164,9 +160,7 @@ test.describe("pot", () => {
       await moneyAdded.fill("2000");
       await page.getByRole("button", { name: /confirm addition/i }).click();
 
-      await expect(
-        page.getByTestId("server-unprocessable-content"),
-      ).toBeVisible();
+      await expect(page.getByTestId("server-unprocessable-content")).toBeVisible();
     });
   });
 
@@ -183,9 +177,7 @@ test.describe("pot", () => {
       await page.getByLabel("amount to withdraw").fill("20");
       await page.getByRole("button", { name: /confirm withdrawal/i }).click();
 
-      await expect(
-        page.getByTestId("server-unprocessable-content"),
-      ).not.toBeVisible();
+      await expect(page.getByTestId("server-unprocessable-content")).not.toBeVisible();
     });
 
     test("should open withdraw money from pot dialog and show errors after form submission with no data", async ({
@@ -225,9 +217,7 @@ test.describe("pot", () => {
       await page.getByLabel("amount to withdraw").fill("200");
       await page.getByRole("button", { name: /confirm withdrawal/i }).click();
 
-      await expect(
-        page.getByTestId("server-unprocessable-content"),
-      ).toBeVisible();
+      await expect(page.getByTestId("server-unprocessable-content")).toBeVisible();
     });
   });
 
@@ -244,9 +234,7 @@ test.describe("pot", () => {
       await page.getByLabel(/target amount/i).fill("20");
       await page.getByRole("button", { name: /submit/i }).click();
 
-      await expect(
-        page.getByTestId("edit-pot-potname-error"),
-      ).not.toBeVisible();
+      await expect(page.getByTestId("edit-pot-potname-error")).not.toBeVisible();
     });
 
     test("should open edit pot dialog and show errors after form submission with invalid data", async ({

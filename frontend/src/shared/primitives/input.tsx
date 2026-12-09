@@ -1,7 +1,9 @@
 import { cva, type VariantProps } from "class-variance-authority";
 import type { ComponentProps } from "react";
-import styles from "./input.module.css";
+
 import { cn } from "#frontend/shared/utils/cn";
+
+import styles from "./input.module.css";
 
 const inputVariants = cva(styles.input, {
   variants: {

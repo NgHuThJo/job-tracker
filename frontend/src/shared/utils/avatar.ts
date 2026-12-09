@@ -3,6 +3,7 @@ import adventurer from "@dicebear/styles/adventurer.json" with { type: "json" };
 import botts from "@dicebear/styles/bottts.json" with { type: "json" };
 import lorelei from "@dicebear/styles/lorelei.json" with { type: "json" };
 import pixelArt from "@dicebear/styles/pixel-art.json" with { type: "json" };
+
 import type { AvatarStyle } from "#frontend/shared/client";
 
 class DiceBearHelper {

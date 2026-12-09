@@ -26,8 +26,7 @@
 
 .checkbox:focus-visible {
   border-color: var(--color-border-input-primary);
-  box-shadow: 0 0 0 3px
-    color-mix(in srgb, var(--color-border-input-primary) 50%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-border-input-primary) 50%, transparent);
 }
 
 .checkbox:disabled {
@@ -38,8 +37,7 @@
 /* invalid state */
 .checkbox[data-invalid="true"] {
   border-color: var(--color-status-error);
-  box-shadow: 0 0 0 3px
-    color-mix(in srgb, var(--color-status-error) 20%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-status-error) 20%, transparent);
 }
 
 .checkbox[data-invalid="true"][data-state="checked"] {
@@ -48,17 +46,12 @@
 
 /* dark mode */
 :global(.dark) .checkbox {
-  background-color: color-mix(
-    in srgb,
-    var(--color-background-surface-primary) 30%,
-    transparent
-  );
+  background-color: color-mix(in srgb, var(--color-background-surface-primary) 30%, transparent);
 }
 
 :global(.dark) .checkbox[data-invalid="true"] {
   border-color: color-mix(in srgb, var(--color-status-error) 50%, transparent);
-  box-shadow: 0 0 0 3px
-    color-mix(in srgb, var(--color-status-error) 40%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-status-error) 40%, transparent);
 }
 
 /* checked state (Radix) */

@@ -1,18 +1,14 @@
 import { cva, type VariantProps } from "class-variance-authority";
 import { useMemo } from "react";
-import styles from "./field.module.css";
+
 import { Label } from "#frontend/shared/primitives/label";
 import { Separator } from "#frontend/shared/primitives/separator";
 import { cn } from "#frontend/shared/utils/cn";
 
+import styles from "./field.module.css";
+
 function FieldSet({ className, ...props }: React.ComponentProps<"fieldset">) {
-  return (
-    <fieldset
-      data-slot="field-set"
-      className={cn(styles.fieldSet, className)}
-      {...props}
-    />
-  );
+  return <fieldset data-slot="field-set" className={cn(styles.fieldSet, className)} {...props} />;
 }
 
 function FieldLegend({
@@ -31,13 +27,7 @@ function FieldLegend({
 }
 
 function FieldGroup({ className, ...props }: React.ComponentProps<"div">) {
-  return (
-    <div
-      data-slot="field-group"
-      className={cn(styles.fieldGroup, className)}
-      {...props}
-    />
-  );
+  return <div data-slot="field-group" className={cn(styles.fieldGroup, className)} {...props} />;
 }
 
 const fieldVariants = cva(styles.field, {
@@ -75,35 +65,16 @@ function Field({
 
 function FieldContent({ className, ...props }: React.ComponentProps<"div">) {
   return (
-    <div
-      data-slot="field-content"
-      className={cn(styles.fieldContent, className)}
-      {...props}
-    />
+    <div data-slot="field-content" className={cn(styles.fieldContent, className)} {...props} />
   );
 }
 
-function FieldLabel({
-  className,
-  ...props
-}: React.ComponentProps<typeof Label>) {
-  return (
-    <Label
-      data-slot="field-label"
-      className={cn(styles.fieldLabel, className)}
-      {...props}
-    />
-  );
+function FieldLabel({ className, ...props }: React.ComponentProps<typeof Label>) {
+  return <Label data-slot="field-label" className={cn(styles.fieldLabel, className)} {...props} />;
 }
 
 function FieldTitle({ className, ...props }: React.ComponentProps<"div">) {
-  return (
-    <div
-      data-slot="field-title"
-      className={cn(styles.fieldTitle, className)}
-      {...props}
-    />
-  );
+  return <div data-slot="field-title" className={cn(styles.fieldTitle, className)} {...props} />;
 }
 
 function FieldDescription({ className, ...props }: React.ComponentProps<"p">) {
@@ -122,11 +93,7 @@ function FieldSeparator({
   ...props
 }: React.ComponentProps<"div"> & { children?: React.ReactNode }) {
   return (
-    <div
-      data-slot="field-separator"
-      className={cn(styles.fieldSeparator, className)}
-      {...props}
-    >
+    <div data-slot="field-separator" className={cn(styles.fieldSeparator, className)} {...props}>
       <Separator />
       {children && <span className={styles.separatorContent}>{children}</span>}
     </div>
@@ -145,20 +112,14 @@ function FieldError({
     if (children) return children;
     if (!errors?.length) return null;
 
-    const uniqueErrors = [
-      ...new Map(errors.map((e) => [e?.message, e])).values(),
-    ];
+    const uniqueErrors = [...new Map(errors.map((e) => [e?.message, e])).values()];
 
     if (uniqueErrors.length === 1) {
       return uniqueErrors[0]?.message;
     }
 
     return (
-      <ul>
-        {uniqueErrors.map(
-          (error, i) => error?.message && <li key={i}>{error.message}</li>,
-        )}
-      </ul>
+      <ul>{uniqueErrors.map((error, i) => error?.message && <li key={i}>{error.message}</li>)}</ul>
     );
   }, [children, errors]);
 

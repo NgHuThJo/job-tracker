@@ -8,9 +8,7 @@ class NumberFormatter {
     locale?: Intl.LocalesArgument;
     options?: Intl.NumberFormatOptions;
   }) {
-    return new Intl.NumberFormat(locale ?? navigator.language, options).format(
-      number,
-    );
+    return new Intl.NumberFormat(locale ?? navigator.language, options).format(number);
   }
 
   getDollarOptions(): Intl.NumberFormatOptions {

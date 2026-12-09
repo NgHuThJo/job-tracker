@@ -1,6 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
-import styles from "./redirect.module.css";
+
 import { Logger } from "#frontend/shared/app/logging";
+
+import styles from "./redirect.module.css";
 
 export const Route = createFileRoute("/redirect")({
   loader: () => {
@@ -12,10 +14,7 @@ export const Route = createFileRoute("/redirect")({
     }
 
     const targetWindow = window.opener as Window;
-    targetWindow.postMessage(
-      accessToken,
-      `${import.meta.env.VITE_FRONTEND_URL}`,
-    );
+    targetWindow.postMessage(accessToken, `${import.meta.env.VITE_FRONTEND_URL}`);
 
     window.close();
   },

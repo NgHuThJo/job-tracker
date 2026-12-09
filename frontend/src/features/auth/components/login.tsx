@@ -3,13 +3,10 @@ import { Link, useRouter } from "@tanstack/react-router";
 import { useSyncExternalStore } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "react-toastify";
-import styles from "./login.module.css";
+
 import { IconEye } from "#frontend/assets/icons/icons";
 import { Logger } from "#frontend/shared/app/logging";
-import type {
-  CreateRefreshTokenResponse,
-  LoginUserRequest,
-} from "#frontend/shared/client";
+import type { CreateRefreshTokenResponse, LoginUserRequest } from "#frontend/shared/client";
 import {
   createRefreshTokenQueryKey,
   loginGuestUserMutation,
@@ -17,6 +14,8 @@ import {
 } from "#frontend/shared/client/@tanstack/react-query.gen";
 import { useToggle } from "#frontend/shared/hooks/use-toggle";
 import { Button } from "#frontend/shared/primitives/button";
+
+import styles from "./login.module.css";
 
 const getPageSizes = () => {
   return {
@@ -76,8 +75,7 @@ function getSnapshot() {
 
 export function Login() {
   const pageSizeObject = useSyncExternalStore(subscribe, getSnapshot);
-  const { isOpen: isPasswordVisible, toggle: togglePasswordVisibility } =
-    useToggle(false);
+  const { isOpen: isPasswordVisible, toggle: togglePasswordVisibility } = useToggle(false);
   const queryClient = useQueryClient();
   const route = useRouter();
   const {
@@ -86,26 +84,22 @@ export function Login() {
     setError,
     formState: { errors },
   } = useForm<LoginUserRequest>();
-  const { mutate: mutateGuestLogin, isPending: isGuestLoginPending } =
-    useMutation({
-      ...loginGuestUserMutation({
-        credentials: "include",
-      }),
-      onSuccess: async (accessToken) => {
-        queryClient.setQueryData<CreateRefreshTokenResponse>(
-          createRefreshTokenQueryKey(),
-          {
-            accessToken,
-          },
-        );
-        toast.success("Guest login successful");
+  const { mutate: mutateGuestLogin, isPending: isGuestLoginPending } = useMutation({
+    ...loginGuestUserMutation({
+      credentials: "include",
+    }),
+    onSuccess: async (accessToken) => {
+      queryClient.setQueryData<CreateRefreshTokenResponse>(createRefreshTokenQueryKey(), {
+        accessToken,
+      });
+      toast.success("Guest login successful");
 
-        await route.navigate({
-          to: "/dashboard",
-          replace: true,
-        });
-      },
-    });
+      await route.navigate({
+        to: "/dashboard",
+        replace: true,
+      });
+    },
+  });
   const { mutate, isPending } = useMutation({
     ...loginUserMutation({
       credentials: "include",
@@ -113,12 +107,9 @@ export function Login() {
     onSuccess: async (accessToken) => {
       /* Make sure you use the response type of the createRefreshToken endpoint
       because it differs from the loginUser response type */
-      queryClient.setQueryData<CreateRefreshTokenResponse>(
-        createRefreshTokenQueryKey(),
-        {
-          accessToken,
-        },
-      );
+      queryClient.setQueryData<CreateRefreshTokenResponse>(createRefreshTokenQueryKey(), {
+        accessToken,
+      });
       toast.success("Login successful");
 
       await route.navigate({
@@ -166,23 +157,16 @@ export function Login() {
   );
 
   const onGoogleLogin = () => {
-    const newUrl = URL.parse(
-      import.meta.env.VITE_GOOGLE_LOGIN_PATH,
-      window.location.origin,
-    );
+    const newUrl = URL.parse(import.meta.env.VITE_GOOGLE_LOGIN_PATH, window.location.origin);
 
     if (newUrl === null) {
-      Logger.error(
-        `Invalid URL passed as argument to URL.${URL.parse.name}, cannot `,
-      );
+      Logger.error(`Invalid URL passed as argument to URL.${URL.parse.name}, cannot `);
       return;
     }
     const popupLeft =
-      pageSizeObject.screenX +
-      (pageSizeObject.browserWindowX - pageSizeObject.popupWidth) / 2;
+      pageSizeObject.screenX + (pageSizeObject.browserWindowX - pageSizeObject.popupWidth) / 2;
     const popupTop =
-      pageSizeObject.screenY +
-      (pageSizeObject.browserWindowY - pageSizeObject.popupHeight) / 2;
+      pageSizeObject.screenY + (pageSizeObject.browserWindowY - pageSizeObject.popupHeight) / 2;
 
     window.open(
       newUrl,
@@ -192,23 +176,16 @@ export function Login() {
   };
 
   const onGitHubLogin = () => {
-    const newUrl = URL.parse(
-      import.meta.env.VITE_GITHUB_LOGIN_PATH,
-      window.location.origin,
-    );
+    const newUrl = URL.parse(import.meta.env.VITE_GITHUB_LOGIN_PATH, window.location.origin);
 
     if (newUrl === null) {
-      Logger.error(
-        `Invalid URL passed as argument to URL.${URL.parse.name}, cannot `,
-      );
+      Logger.error(`Invalid URL passed as argument to URL.${URL.parse.name}, cannot `);
       return;
     }
     const popupLeft =
-      pageSizeObject.screenX +
-      (pageSizeObject.browserWindowX - pageSizeObject.popupWidth) / 2;
+      pageSizeObject.screenX + (pageSizeObject.browserWindowX - pageSizeObject.popupWidth) / 2;
     const popupTop =
-      pageSizeObject.screenY +
-      (pageSizeObject.browserWindowY - pageSizeObject.popupHeight) / 2;
+      pageSizeObject.screenY + (pageSizeObject.browserWindowY - pageSizeObject.popupHeight) / 2;
 
     window.open(
       newUrl,
@@ -224,11 +201,7 @@ export function Login() {
   return (
     <form onSubmit={onSubmit} className={styles.form}>
       <h1>Login</h1>
-      <label
-        className={styles["field-label"]}
-        htmlFor="email"
-        data-testid="email"
-      >
+      <label className={styles["field-label"]} htmlFor="email" data-testid="email">
         <span>Email</span>
         <input
           className={styles["field-input"]}
@@ -244,11 +217,7 @@ export function Login() {
           {errors.root?.["server-conflict"]?.message}
         </span>
       </label>
-      <label
-        className={styles["field-label"]}
-        htmlFor="password"
-        data-testid="password"
-      >
+      <label className={styles["field-label"]} htmlFor="password" data-testid="password">
         <span>Password</span>
         <div className={styles["field-group"]}>
           <input
@@ -273,10 +242,7 @@ export function Login() {
         <span className={styles["field-error"]} data-testid="error">
           {errors.password?.message}
         </span>
-        <span
-          className={styles["field-error"]}
-          data-testid="server-unauthorized"
-        >
+        <span className={styles["field-error"]} data-testid="server-unauthorized">
           {errors.root?.["server-unauthorized"]?.message}
         </span>
       </label>

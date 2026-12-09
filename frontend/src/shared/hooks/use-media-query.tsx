@@ -1,9 +1,7 @@
 import { useEffect, useState } from "react";
 
 export function useMediaQuery(mediaQuery: string) {
-  const [isMatch, setIsMatch] = useState(
-    () => window.matchMedia(mediaQuery).matches,
-  );
+  const [isMatch, setIsMatch] = useState(() => window.matchMedia(mediaQuery).matches);
 
   useEffect(() => {
     const mediaQueryList = window.matchMedia(mediaQuery);

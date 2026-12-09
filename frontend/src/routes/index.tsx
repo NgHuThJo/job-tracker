@@ -8,12 +8,6 @@ function Index() {
   const currentLocation = useLocation();
 
   return (
-    <Navigate
-      to={
-        currentLocation.pathname === "/"
-          ? "/dashboard"
-          : currentLocation.pathname
-      }
-    />
+    <Navigate to={currentLocation.pathname === "/" ? "/dashboard" : currentLocation.pathname} />
   );
 }

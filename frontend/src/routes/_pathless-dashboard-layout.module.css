@@ -13,14 +13,8 @@
 
   display: grid;
   grid-template-columns:
-    [full-width-start breakout-left-start] minmax(
-      var(--padding-inline-macro-grid),
-      1fr
-    )
-    [breakout-start breakout-right-start] minmax(
-      0,
-      var(--width-column-macro-grid-breakout)
-    )
+    [full-width-start breakout-left-start] minmax(var(--padding-inline-macro-grid), 1fr)
+    [breakout-start breakout-right-start] minmax(0, var(--width-column-macro-grid-breakout))
     [content-start] min(
       100% - 2 * var(--padding-inline-macro-grid),
       var(--width-max-macro-grid-content)

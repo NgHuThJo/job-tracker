@@ -1,4 +1,5 @@
 import { expect } from "@playwright/test";
+
 import { test } from "../../fixtures/api";
 
 test.use({
@@ -53,9 +54,7 @@ test.describe("signup", () => {
     await expect(password.getByTestId("error")).toHaveText(/.+/i);
   });
 
-  test("show server error message if email already exists after submit", async ({
-    page,
-  }) => {
+  test("show server error message if email already exists after submit", async ({ page }) => {
     await page.goto("/signup");
 
     await page.route("**/v1/auth/signup", (r) =>

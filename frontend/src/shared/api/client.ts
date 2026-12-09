@@ -1,11 +1,11 @@
 import { QueryCache, QueryClient } from "@tanstack/react-query";
+
 import { Logger } from "#frontend/shared/app/logging";
 import {
   createRefreshToken,
   type CreateRefreshTokenResponse,
   type ClientOptions,
 } from "#frontend/shared/client";
-
 import { createRefreshTokenQueryKey } from "#frontend/shared/client/@tanstack/react-query.gen";
 import { createClient, createConfig } from "#frontend/shared/client/client";
 import { createInFlight } from "#frontend/shared/utils/concurrency/single-flight";
@@ -42,9 +42,7 @@ export const clientWithAuth = createClient(
   }),
 );
 
-const refreshAccessToken: () => Promise<
-  CreateRefreshTokenResponse | undefined
-> = async () => {
+const refreshAccessToken: () => Promise<CreateRefreshTokenResponse | undefined> = async () => {
   try {
     const result = await createRefreshToken({ credentials: "include" });
     const data = result.data;
@@ -66,9 +64,7 @@ function withBearerToken(request: Request, accessToken: string) {
 }
 
 clientWithAuth.interceptors.request.use(async (request) => {
-  const data = queryClient.getQueryData<CreateRefreshTokenResponse>(
-    createRefreshTokenQueryKey(),
-  );
+  const data = queryClient.getQueryData<CreateRefreshTokenResponse>(createRefreshTokenQueryKey());
   requestBodyDictionary.set(request, request.clone());
 
   if (data?.accessToken) {
@@ -94,9 +90,7 @@ clientWithAuth.interceptors.response.use(async (response, request, options) => {
     }
 
     if (!requestCopy) {
-      throw Error(
-        `Old and new request in ${withBearerToken.name} do not match`,
-      );
+      throw Error(`Old and new request in ${withBearerToken.name} do not match`);
     }
 
     withBearerToken(requestCopy, data.accessToken);

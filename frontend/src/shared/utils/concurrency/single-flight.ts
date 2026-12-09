@@ -1,6 +1,6 @@
-export function createInFlight<
-  F extends (...args: unknown[]) => Promise<unknown>,
->(fn: F): (...args: Parameters<F>) => ReturnType<F> {
+export function createInFlight<F extends (...args: unknown[]) => Promise<unknown>>(
+  fn: F,
+): (...args: Parameters<F>) => ReturnType<F> {
   let inFlightPromise: ReturnType<F> | null = null;
 
   return (...params) =>

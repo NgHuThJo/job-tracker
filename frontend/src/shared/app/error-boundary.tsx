@@ -1,9 +1,5 @@
-import {
-  Component,
-  type ErrorInfo,
-  type PropsWithChildren,
-  type ReactNode,
-} from "react";
+import { Component, type ErrorInfo, type PropsWithChildren, type ReactNode } from "react";
+
 import { Logger } from "#frontend/shared/app/logging";
 
 type ErrorBoundaryState = {

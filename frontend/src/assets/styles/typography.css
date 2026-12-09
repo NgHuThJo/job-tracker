@@ -9,8 +9,8 @@
 
   /* Primitives */
   --font-family-content:
-    ui-sans-serif, system-ui, sans-serif, Apple Color Emoji, Segoe UI Emoji,
-    Segoe UI Symbol, Noto Color Emoji;
+    ui-sans-serif, system-ui, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol,
+    Noto Color Emoji;
 
   --font-weight-content: var(--font-weight-normal);
   --font-weight-label: var(--font-weight-medium);

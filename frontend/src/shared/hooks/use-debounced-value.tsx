@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+
 import type { Primitive } from "#frontend/shared/types/miscellaneous";
 
 export function useDebouncedValue<T extends Primitive>(value: T, delay = 1000) {

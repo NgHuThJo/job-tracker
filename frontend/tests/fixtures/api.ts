@@ -1,5 +1,6 @@
 import { test as base } from "@playwright/test";
 import { zocker } from "zocker";
+
 import {
   zGetAllBudgetsResponse,
   zGetAllCategoriesResponse,
@@ -227,10 +228,7 @@ export const test = base.extend<{
   gotoWithQueryParams: async ({ page }, use) => {
     // eslint-disable-next-line react-hooks/rules-of-hooks
     await use(
-      async (
-        path: string,
-        queryParams: Record<string, string | number | boolean | undefined>,
-      ) => {
+      async (path: string, queryParams: Record<string, string | number | boolean | undefined>) => {
         const url = new URL(path, "https://localhost:5173");
 
         Object.entries(queryParams).forEach(([key, value]) => {

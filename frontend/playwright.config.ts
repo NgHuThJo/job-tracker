@@ -1,9 +1,8 @@
 import { fileURLToPath } from "url";
+
 import { defineConfig, devices } from "@playwright/test";
 
-const authFilePath = fileURLToPath(
-  new URL("./tests/setup/user.json", import.meta.url),
-);
+const authFilePath = fileURLToPath(new URL("./tests/setup/user.json", import.meta.url));
 /**
  * Read environment variables from file.
  * https://github.com/motdotla/dotenv

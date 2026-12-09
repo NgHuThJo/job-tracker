@@ -9,13 +9,7 @@ type Animation = {
   isInfinite?: boolean;
 };
 
-export function animate({
-  draw,
-  timing,
-  duration,
-  delay = 0,
-  isInfinite = false,
-}: Animation) {
+export function animate({ draw, timing, duration, delay = 0, isInfinite = false }: Animation) {
   let isPaused = false;
   let pauseTimeStamp: number | null;
   let isCancelled = false;
@@ -85,10 +79,7 @@ export function animate({
   };
 }
 
-export const throttledDraw = (
-  draw: (progress: number) => void,
-  interval: number,
-) => {
+export const throttledDraw = (draw: (progress: number) => void, interval: number) => {
   let last = performance.now();
 
   return (progress: number) => {
@@ -115,18 +106,13 @@ export function nthPower(x: number, timeFraction: number) {
 export function bounce(timeFraction: number) {
   for (let a = 0, b = 1; ; a += b, b /= 2) {
     if (timeFraction >= (7 - 4 * a) / 11) {
-      return (
-        -Math.pow((11 - 6 * a - 11 * timeFraction) / 4, 2) + Math.pow(b, 2)
-      );
+      return -Math.pow((11 - 6 * a - 11 * timeFraction) / 4, 2) + Math.pow(b, 2);
     }
   }
 }
 
 export function elastic(x: number, timeFraction: number) {
-  return (
-    Math.pow(2, 10 * (timeFraction - 1)) *
-    Math.cos(((20 * Math.PI * x) / 3) * timeFraction)
-  );
+  return Math.pow(2, 10 * (timeFraction - 1)) * Math.cos(((20 * Math.PI * x) / 3) * timeFraction);
 }
 
 export function makeEaseOut(timing: (timeFraction: number) => number) {

@@ -1,14 +1,9 @@
-export function swapDomElementNodes(
-  element1: HTMLElement,
-  element2: HTMLElement,
-) {
+export function swapDomElementNodes(element1: HTMLElement, element2: HTMLElement) {
   const parent1 = element1.parentElement;
   const parent2 = element2.parentElement;
 
   if (!parent1 || !parent2) {
-    throw new Error(
-      `DOM element does not have parent in ${swapDomElementNodes.name}`,
-    );
+    throw new Error(`DOM element does not have parent in ${swapDomElementNodes.name}`);
   }
 
   const sibling1 = element1.nextElementSibling;

@@ -1,6 +1,8 @@
 import * as CheckboxPrimitive from "@radix-ui/react-checkbox";
-import styles from "./checkbox.module.css";
+
 import { CheckIcon } from "#frontend/assets/icons/icons";
+
+import styles from "./checkbox.module.css";
 
 function Checkbox({
   className = "",
@@ -12,10 +14,7 @@ function Checkbox({
       className={[styles.checkbox, styles[className]].join(" ")}
       {...props}
     >
-      <CheckboxPrimitive.Indicator
-        data-slot="checkbox-indicator"
-        className={styles.indicator}
-      >
+      <CheckboxPrimitive.Indicator data-slot="checkbox-indicator" className={styles.indicator}>
         <CheckIcon />
       </CheckboxPrimitive.Indicator>
     </CheckboxPrimitive.Root>
