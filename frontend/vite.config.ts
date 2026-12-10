@@ -2,9 +2,9 @@
 import fs from "fs";
 import path from "path";
 
+import tailwindcss from "@tailwindcss/vite";
 import { tanstackRouter } from "@tanstack/router-plugin/vite";
 import react from "@vitejs/plugin-react";
-import tailwindcss from "@tailwindcss/vite"
 import { defineConfig, loadEnv } from "vite";
 import { configDefaults } from "vitest/config";
 
@@ -22,26 +22,30 @@ export default defineConfig(({ mode }) => {
       // ...,
     ],
     server: {
-      https: isDev
-        ? {
-            key: fs.readFileSync("./certs/localhost+1-key.pem"),
-            cert: fs.readFileSync("./certs/localhost+1.pem"),
-          }
-        : undefined,
-      proxy: {
-        "/api": {
-          target: env.VITE_BACKEND_URL,
-          changeOrigin: true,
-          secure: false,
-          rewrite: (path) => path.replace(/^\/api/, ""),
-        },
-      },
+      // Let Vite dev server listen on IPs other than localhost
+      // Necessary for running Vite dev server in container since
+      // localhost is container itself
+      host: true,
+      // https: isDev
+      //   ? {
+      //       key: fs.readFileSync("./certs/localhost+1-key.pem"),
+      //       cert: fs.readFileSync("./certs/localhost+1.pem"),
+      //     }
+      //   : undefined,
+      // proxy: {
+      //   "/api": {
+      //     target: env.VITE_BACKEND_URL,
+      //     changeOrigin: true,
+      //     secure: false,
+      //     rewrite: (path) => path.replace(/^\/api/, ""),
+      //   },
+      // },
     },
     base: "/",
     resolve: {
       alias: {
         "#frontend": path.resolve(__dirname, "./src"),
-        "@": path.resolve(__dirname, "/.src")
+        "@": path.resolve(__dirname, "/.src"),
       },
     },
     test: {
