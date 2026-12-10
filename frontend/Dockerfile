@@ -19,7 +19,7 @@ EXPOSE 5173
 # Prefer exec form for proper signal propagation
 CMD [ "npm", "run", "dev" ]
 
-# Production build state
+# Production build stage
 FROM base AS build
 RUN npm ci
 COPY /frontend ./
