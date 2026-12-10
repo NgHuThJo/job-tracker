@@ -2,7 +2,6 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Link, useRouter } from "@tanstack/react-router";
 import { useSyncExternalStore } from "react";
 import { useForm } from "react-hook-form";
-import { toast } from "react-toastify";
 
 import { IconEye } from "#frontend/assets/icons/icons";
 import { Logger } from "#frontend/shared/app/logging";
@@ -92,8 +91,6 @@ export function Login() {
       queryClient.setQueryData<CreateRefreshTokenResponse>(createRefreshTokenQueryKey(), {
         accessToken,
       });
-      toast.success("Guest login successful");
-
       await route.navigate({
         to: "/dashboard",
         replace: true,
@@ -110,7 +107,6 @@ export function Login() {
       queryClient.setQueryData<CreateRefreshTokenResponse>(createRefreshTokenQueryKey(), {
         accessToken,
       });
-      toast.success("Login successful");
 
       await route.navigate({
         to: "/dashboard",
@@ -119,7 +115,6 @@ export function Login() {
     },
     onError: (error) => {
       Logger.debug(`Login failed`, error);
-      toast.error("Login failed");
 
       switch (error.status) {
         case 401: {

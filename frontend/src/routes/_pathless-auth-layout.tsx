@@ -19,9 +19,9 @@ function AuthLayout() {
     enabled: false,
   });
 
-  if (data?.accessToken) {
-    return <Navigate to="/dashboard" />;
-  }
+  // if (data?.accessToken) {
+  //   return <Navigate to="/dashboard" />;
+  // }
 
   return (
     <main className={styles.page}>

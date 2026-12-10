@@ -2,7 +2,6 @@ import { useNavigate } from "@tanstack/react-router";
 
 // import { icon_error, icon_retry } from "#frontend/assets/images";
 import { Button } from "#frontend/shared/primitives/button";
-import { Image } from "#frontend/shared/primitives/image";
 
 import styles from "./not-found.module.css";
 

@@ -8,10 +8,10 @@ import styles from "./error.module.css";
 export function ErrorBoundary({ error, info, reset }: ErrorComponentProps) {
   return (
     <div className={styles.layout}>
-      <p
+      {/* <p
         className={styles["error-message"]}
       >{`Error message: ${error.message ?? (error as ProblemDetails).detail}
-      Error info: ${info}`}</p>
+      Error info: ${info}`}</p> */}
       <Button size="lg" onClick={reset}>
         Try again
       </Button>

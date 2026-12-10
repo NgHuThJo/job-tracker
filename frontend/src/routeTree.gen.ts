@@ -11,15 +11,9 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as PathlessAuthLayoutRouteImport } from './routes/_pathless-auth-layout'
-import { Route as PathlessDashboardLayoutRouteImport } from './routes/_pathless-dashboard-layout'
 import { Route as RedirectRouteImport } from './routes/redirect'
 import { Route as PathlessAuthLayoutLoginRouteImport } from './routes/_pathless-auth-layout/login'
 import { Route as PathlessAuthLayoutSignupRouteImport } from './routes/_pathless-auth-layout/signup'
-import { Route as PathlessDashboardLayoutBillsRouteImport } from './routes/_pathless-dashboard-layout/bills'
-import { Route as PathlessDashboardLayoutBudgetsRouteImport } from './routes/_pathless-dashboard-layout/budgets'
-import { Route as PathlessDashboardLayoutDashboardRouteImport } from './routes/_pathless-dashboard-layout/dashboard'
-import { Route as PathlessDashboardLayoutPotsRouteImport } from './routes/_pathless-dashboard-layout/pots'
-import { Route as PathlessDashboardLayoutTransactionsRouteImport } from './routes/_pathless-dashboard-layout/transactions'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -28,10 +22,6 @@ const IndexRoute = IndexRouteImport.update({
 } as any)
 const PathlessAuthLayoutRoute = PathlessAuthLayoutRouteImport.update({
   id: '/_pathless-auth-layout',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PathlessDashboardLayoutRoute = PathlessDashboardLayoutRouteImport.update({
-  id: '/_pathless-dashboard-layout',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RedirectRoute = RedirectRouteImport.update({
@@ -50,115 +40,44 @@ const PathlessAuthLayoutSignupRoute =
     path: '/signup',
     getParentRoute: () => PathlessAuthLayoutRoute,
   } as any)
-const PathlessDashboardLayoutBillsRoute =
-  PathlessDashboardLayoutBillsRouteImport.update({
-    id: '/bills',
-    path: '/bills',
-    getParentRoute: () => PathlessDashboardLayoutRoute,
-  } as any)
-const PathlessDashboardLayoutBudgetsRoute =
-  PathlessDashboardLayoutBudgetsRouteImport.update({
-    id: '/budgets',
-    path: '/budgets',
-    getParentRoute: () => PathlessDashboardLayoutRoute,
-  } as any)
-const PathlessDashboardLayoutDashboardRoute =
-  PathlessDashboardLayoutDashboardRouteImport.update({
-    id: '/dashboard',
-    path: '/dashboard',
-    getParentRoute: () => PathlessDashboardLayoutRoute,
-  } as any)
-const PathlessDashboardLayoutPotsRoute =
-  PathlessDashboardLayoutPotsRouteImport.update({
-    id: '/pots',
-    path: '/pots',
-    getParentRoute: () => PathlessDashboardLayoutRoute,
-  } as any)
-const PathlessDashboardLayoutTransactionsRoute =
-  PathlessDashboardLayoutTransactionsRouteImport.update({
-    id: '/transactions',
-    path: '/transactions',
-    getParentRoute: () => PathlessDashboardLayoutRoute,
-  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/redirect': typeof RedirectRoute
   '/login': typeof PathlessAuthLayoutLoginRoute
   '/signup': typeof PathlessAuthLayoutSignupRoute
-  '/bills': typeof PathlessDashboardLayoutBillsRoute
-  '/budgets': typeof PathlessDashboardLayoutBudgetsRoute
-  '/dashboard': typeof PathlessDashboardLayoutDashboardRoute
-  '/pots': typeof PathlessDashboardLayoutPotsRoute
-  '/transactions': typeof PathlessDashboardLayoutTransactionsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/redirect': typeof RedirectRoute
   '/login': typeof PathlessAuthLayoutLoginRoute
   '/signup': typeof PathlessAuthLayoutSignupRoute
-  '/bills': typeof PathlessDashboardLayoutBillsRoute
-  '/budgets': typeof PathlessDashboardLayoutBudgetsRoute
-  '/dashboard': typeof PathlessDashboardLayoutDashboardRoute
-  '/pots': typeof PathlessDashboardLayoutPotsRoute
-  '/transactions': typeof PathlessDashboardLayoutTransactionsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/_pathless-auth-layout': typeof PathlessAuthLayoutRouteWithChildren
-  '/_pathless-dashboard-layout': typeof PathlessDashboardLayoutRouteWithChildren
   '/redirect': typeof RedirectRoute
   '/_pathless-auth-layout/login': typeof PathlessAuthLayoutLoginRoute
   '/_pathless-auth-layout/signup': typeof PathlessAuthLayoutSignupRoute
-  '/_pathless-dashboard-layout/bills': typeof PathlessDashboardLayoutBillsRoute
-  '/_pathless-dashboard-layout/budgets': typeof PathlessDashboardLayoutBudgetsRoute
-  '/_pathless-dashboard-layout/dashboard': typeof PathlessDashboardLayoutDashboardRoute
-  '/_pathless-dashboard-layout/pots': typeof PathlessDashboardLayoutPotsRoute
-  '/_pathless-dashboard-layout/transactions': typeof PathlessDashboardLayoutTransactionsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths:
-    | '/'
-    | '/redirect'
-    | '/login'
-    | '/signup'
-    | '/bills'
-    | '/budgets'
-    | '/dashboard'
-    | '/pots'
-    | '/transactions'
+  fullPaths: '/' | '/redirect' | '/login' | '/signup'
   fileRoutesByTo: FileRoutesByTo
-  to:
-    | '/'
-    | '/redirect'
-    | '/login'
-    | '/signup'
-    | '/bills'
-    | '/budgets'
-    | '/dashboard'
-    | '/pots'
-    | '/transactions'
+  to: '/' | '/redirect' | '/login' | '/signup'
   id:
     | '__root__'
     | '/'
     | '/_pathless-auth-layout'
-    | '/_pathless-dashboard-layout'
     | '/redirect'
     | '/_pathless-auth-layout/login'
     | '/_pathless-auth-layout/signup'
-    | '/_pathless-dashboard-layout/bills'
-    | '/_pathless-dashboard-layout/budgets'
-    | '/_pathless-dashboard-layout/dashboard'
-    | '/_pathless-dashboard-layout/pots'
-    | '/_pathless-dashboard-layout/transactions'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   PathlessAuthLayoutRoute: typeof PathlessAuthLayoutRouteWithChildren
-  PathlessDashboardLayoutRoute: typeof PathlessDashboardLayoutRouteWithChildren
   RedirectRoute: typeof RedirectRoute
 }
 
@@ -176,13 +95,6 @@ declare module '@tanstack/react-router' {
       path: ''
       fullPath: '/'
       preLoaderRoute: typeof PathlessAuthLayoutRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/_pathless-dashboard-layout': {
-      id: '/_pathless-dashboard-layout'
-      path: ''
-      fullPath: '/'
-      preLoaderRoute: typeof PathlessDashboardLayoutRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/redirect': {
@@ -206,41 +118,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PathlessAuthLayoutSignupRouteImport
       parentRoute: typeof PathlessAuthLayoutRoute
     }
-    '/_pathless-dashboard-layout/bills': {
-      id: '/_pathless-dashboard-layout/bills'
-      path: '/bills'
-      fullPath: '/bills'
-      preLoaderRoute: typeof PathlessDashboardLayoutBillsRouteImport
-      parentRoute: typeof PathlessDashboardLayoutRoute
-    }
-    '/_pathless-dashboard-layout/budgets': {
-      id: '/_pathless-dashboard-layout/budgets'
-      path: '/budgets'
-      fullPath: '/budgets'
-      preLoaderRoute: typeof PathlessDashboardLayoutBudgetsRouteImport
-      parentRoute: typeof PathlessDashboardLayoutRoute
-    }
-    '/_pathless-dashboard-layout/dashboard': {
-      id: '/_pathless-dashboard-layout/dashboard'
-      path: '/dashboard'
-      fullPath: '/dashboard'
-      preLoaderRoute: typeof PathlessDashboardLayoutDashboardRouteImport
-      parentRoute: typeof PathlessDashboardLayoutRoute
-    }
-    '/_pathless-dashboard-layout/pots': {
-      id: '/_pathless-dashboard-layout/pots'
-      path: '/pots'
-      fullPath: '/pots'
-      preLoaderRoute: typeof PathlessDashboardLayoutPotsRouteImport
-      parentRoute: typeof PathlessDashboardLayoutRoute
-    }
-    '/_pathless-dashboard-layout/transactions': {
-      id: '/_pathless-dashboard-layout/transactions'
-      path: '/transactions'
-      fullPath: '/transactions'
-      preLoaderRoute: typeof PathlessDashboardLayoutTransactionsRouteImport
-      parentRoute: typeof PathlessDashboardLayoutRoute
-    }
   }
 }
 
@@ -257,34 +134,9 @@ const PathlessAuthLayoutRouteChildren: PathlessAuthLayoutRouteChildren = {
 const PathlessAuthLayoutRouteWithChildren =
   PathlessAuthLayoutRoute._addFileChildren(PathlessAuthLayoutRouteChildren)
 
-interface PathlessDashboardLayoutRouteChildren {
-  PathlessDashboardLayoutBillsRoute: typeof PathlessDashboardLayoutBillsRoute
-  PathlessDashboardLayoutBudgetsRoute: typeof PathlessDashboardLayoutBudgetsRoute
-  PathlessDashboardLayoutDashboardRoute: typeof PathlessDashboardLayoutDashboardRoute
-  PathlessDashboardLayoutPotsRoute: typeof PathlessDashboardLayoutPotsRoute
-  PathlessDashboardLayoutTransactionsRoute: typeof PathlessDashboardLayoutTransactionsRoute
-}
-
-const PathlessDashboardLayoutRouteChildren: PathlessDashboardLayoutRouteChildren =
-  {
-    PathlessDashboardLayoutBillsRoute: PathlessDashboardLayoutBillsRoute,
-    PathlessDashboardLayoutBudgetsRoute: PathlessDashboardLayoutBudgetsRoute,
-    PathlessDashboardLayoutDashboardRoute:
-      PathlessDashboardLayoutDashboardRoute,
-    PathlessDashboardLayoutPotsRoute: PathlessDashboardLayoutPotsRoute,
-    PathlessDashboardLayoutTransactionsRoute:
-      PathlessDashboardLayoutTransactionsRoute,
-  }
-
-const PathlessDashboardLayoutRouteWithChildren =
-  PathlessDashboardLayoutRoute._addFileChildren(
-    PathlessDashboardLayoutRouteChildren,
-  )
-
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   PathlessAuthLayoutRoute: PathlessAuthLayoutRouteWithChildren,
-  PathlessDashboardLayoutRoute: PathlessDashboardLayoutRouteWithChildren,
   RedirectRoute: RedirectRoute,
 }
 export const routeTree = rootRouteImport

@@ -13,11 +13,11 @@
   "iconLibrary": "lucide",
   "rtl": false,
   "aliases": {
-    "components": "#frontend/components",
-    "utils": "#frontend/lib/utils",
-    "ui": "#frontend/components/ui",
-    "lib": "#frontend/lib",
-    "hooks": "#frontend/hooks"
+    "components": "#frontend/shared/components",
+    "utils": "#frontend/shared/lib/utils",
+    "ui": "#frontend/shared/primitives",
+    "lib": "#frontend/shared/lib",
+    "hooks": "#frontend/shared/hooks"
   },
   "menuColor": "default",
   "menuAccent": "subtle",

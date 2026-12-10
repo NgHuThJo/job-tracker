@@ -5,9 +5,9 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
-  const currentLocation = useLocation();
+  // const currentLocation = useLocation();
 
-  return (
-    <Navigate to={currentLocation.pathname === "/" ? "/dashboard" : currentLocation.pathname} />
-  );
+  // return (
+  //   <Navigate to={currentLocation.pathname === "/" ? "/dashboard" : currentLocation.pathname} />
+  // );
 }

@@ -1,12 +1,14 @@
 import { QueryClientProvider } from "@tanstack/react-query";
 import { RouterProvider, createRouter } from "@tanstack/react-router";
+import { StrictMode } from "react";
 import ReactDOM from "react-dom/client";
 import { z } from "zod";
+
 import { routeTree } from "#frontend/routeTree.gen";
 import { queryClient } from "#frontend/shared/api/client";
 import { ErrorBoundary } from "#frontend/shared/app/error-boundary";
-import { capitalizeFirstLetter } from "#frontend/shared/utils/string";
 import "#frontend/assets/styles";
+import { capitalizeFirstLetter } from "#frontend/shared/utils/string";
 
 z.config({
   customError: (issue) => {
@@ -59,11 +61,11 @@ if (!root) {
 }
 
 ReactDOM.createRoot(root, {}).render(
-  // <StrictMode>
-  <ErrorBoundary fallback={<div>Some error happened.</div>}>
-    <QueryClientProvider client={queryClient}>
-      <RouterProvider router={router} />
-    </QueryClientProvider>
-  </ErrorBoundary>,
-  // </StrictMode>,
+  <StrictMode>
+    <ErrorBoundary fallback={<div>Some error happened.</div>}>
+      <QueryClientProvider client={queryClient}>
+        <RouterProvider router={router} />
+      </QueryClientProvider>
+    </ErrorBoundary>
+  </StrictMode>,
 );
