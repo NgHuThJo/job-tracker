@@ -1,52 +1,55 @@
-services:
-  db:
-    image: postgres:latest
-    restart: always
-    environment:
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgres
-      POSTGRES_DB: app
-    ports:
-      - "5432:5432"
-    volumes:
-      - db_data:/var/lib/postgresql
-    networks:
-      - app_net
+name: job-tracker-dev
 
-  backend:
-    # This is bash parameter substitution, i.e. use TAG variable if it exists in the shell,
-    # otherwise use default value "latest"
-    image: financeapp.azurecr.io/backend:${TAG:-latest}
-    build:
-      context: .
-      dockerfile: ./backend/Dockerfile
-    restart: always
-    env_file:
-      - ./backend/Src/.env
-    depends_on:
-      - db
-    networks:
-      - app_net
-    expose:
-      - "8080"
-    volumes:
-      - dp_keys:/root/.aspnet/DataProtection-Keys
+services:
+  # db:
+  #   image: postgres:latest
+  #   restart: always
+  #   environment:
+  #     POSTGRES_USER: postgres
+  #     POSTGRES_PASSWORD: postgres
+  #     POSTGRES_DB: app
+  #   ports:
+  #     - "5432:5432"
+  #   volumes:
+  #     - db_data:/var/lib/postgresql
+  #   networks:
+  #     - app_net
+
+  # backend:
+  #   # This is bash parameter substitution, i.e. use TAG variable if it exists in the shell,
+  #   # otherwise use default value "latest"
+  #   image: financeapp.azurecr.io/backend:${TAG:-latest}
+  #   build:
+  #     context: .
+  #     dockerfile: ./backend/Dockerfile
+  #   restart: always
+  #   env_file:
+  #     - ./backend/Src/.env
+  #   depends_on:
+  #     - db
+  #   networks:
+  #     - app_net
+  #   expose:
+  #     - "8080"
+  #   volumes:
+  #     - dp_keys:/root/.aspnet/DataProtection-Keys
 
   frontend:
-    image: financeapp.azurecr.io/frontend:${TAG:-latest}
+    image: job-tracker-frontend:v0.1
     build:
       context: .
-      dockerfile: ./frontend/Dockerfile
+      dockerfile: Dockerfile.frontend
+      target: dev
     ports:
-      - "80:80"
-    depends_on:
-      - backend
-    networks:
-      - app_net
+      - "5173:5173"
+    # depends_on:
+    #   - backend
+    # networks:
+    #   - app_net
 
-volumes:
-  db_data:
-  dp_keys:
+# volumes:
+#   db_data:
+#   dp_keys:
 
-networks:
-  app_net:
+# networks:
+#   app_net:

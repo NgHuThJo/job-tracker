@@ -1,0 +1,175 @@
+# Schema version
+openapi: 3.1.1
+
+# Docs
+info:
+  title: Job Tracker API
+  description: API specification for Job Tracker API
+  version: 1.0.0
+
+# Optional servers for public APIs
+servers:
+  - url: "https://placeholderdomain/v1"
+    description: Main public-facing URL
+
+# Used to group endpoints
+tags:
+  - name: Users
+    description: User accounts
+  - name: Jobs
+    description: Job applications
+  - name: Interviews
+    description: Interview related information
+  - name: Contacts
+    description: Job related contacts
+
+# Endpoints go here
+paths:
+  /users/{userId}:
+    parameters:
+      - $ref: "#/components/parameters/UserId"
+    get:
+      operationId: getUser
+      summary: Get a user
+      tags: [Users]
+      responses:
+        "200":
+          description: User found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+        "404":
+          $ref: "#/components/responses/NotFound"
+
+# Reusable objects such as schemas, error types, request bodies...
+components:
+  schemas:
+    # Core models
+    User:
+      type: object
+      description: User account
+      additionalProperties: false
+      required: [id, email, password]
+      properties:
+        id:
+          $ref: "#/components/schemas/Id"
+        email:
+          type: string
+          format: email
+        name:
+          type: string
+          minLength: 1
+        password:
+          type: string
+          format: password
+          writeOnly: true
+    Job:
+      type: object
+      description: Job related info
+      required: [id, userId, company, role, status, dateApplied]
+      properties:
+        id:
+          $ref: "#/components/schemas/Id"
+        userId:
+          $ref: "#/components/schemas/Id"
+        company:
+          type: string
+        role:
+          type: string
+        status:
+          type: string
+          enum: [wishlist, applied, interview, offer, rejected]
+        dateApplied:
+          $ref: "#/components/schemas/Timestamp"
+        deadline:
+          $ref: "#/components/schemas/Timestamp"
+        notes:
+          type: string
+        url:
+          type: string
+          format: uri
+        salaryMin:
+          type: integer
+          minimum: 0
+        salaryMax:
+          type: integer
+          minimum: 0
+    Interview:
+      type: object
+      description: Interview related info
+      required: [id, jobId, round]
+      properties:
+        id:
+          $ref: "#/components/schemas/Id"
+        jobId:
+          $ref: "#/components/schemas/Id"
+        round:
+          type: string
+        scheduledDate:
+          $ref: "#/components/schemas/Timestamp"
+        notes:
+          type: string
+        outcome:
+          type: string
+          enum: [pending, passed, failed]
+    Contact:
+      type: object
+      description: Job related contact
+      required: [id, jobId, name, outreachMethod]
+      properties:
+        id:
+          $ref: "#/components/schemas/Id"
+        jobId:
+          $ref: "#/components/schemas/Id"
+        name:
+          type: string
+        outreachMethod:
+          type: string
+          enum: [linkedIn, email, phone, referral, other]
+        role:
+          type: string
+        outreachDate:
+          $ref: "#/components/schemas/Timestamp"
+        responseStatus:
+          type: string
+          enum: [noResponse, responded, scheduled, notInterested]
+        followupDate:
+          $ref: "#/components/schemas/Timestamp"
+        notes:
+          type: string
+    # Primitives
+    Error:
+      type: object
+      description: Generic HTTP error object
+      required: [code, message]
+      properties:
+        code:
+          type: integer
+        message:
+          type: string
+    Id:
+      type: integer
+      minimum: 0
+      description: Unique numeric ID
+    Timestamp:
+      type: string
+      format: date-time
+      description: Datetime timestamp
+
+  parameters:
+    UserId:
+      name: userId
+      description: User ID
+      in: path
+      required: true
+      schema:
+        $ref: "#/components/schemas/Id"
+
+  responses:
+    NotFound:
+      description: Resource not found
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
