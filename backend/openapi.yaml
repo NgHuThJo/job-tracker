@@ -39,6 +39,10 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/User"
+              example:
+                id: 1
+                email: youremail@gmail.com
+                name: JohnDoe
         "404":
           $ref: "#/components/responses/NotFound"
 
@@ -50,94 +54,111 @@ components:
       type: object
       description: User account
       additionalProperties: false
-      required: [id, email, password]
+      required: [id, email]
       properties:
         id:
-          $ref: "#/components/schemas/Id"
+          allOf:
+            - $ref: "#/components/schemas/Id"
+            - readOnly: true
         email:
-          type: string
-          format: email
+          allOf:
+            - $ref: "#/components/schemas/NonEmptyString"
+            - format: email
+            # Always wrap regex patterns in single quotes in YAML,
+            # not double quotes; regex pattern is passed literally
+            - pattern: '.*\S.*'
         name:
-          type: string
-          minLength: 1
-        password:
-          type: string
-          format: password
-          writeOnly: true
+          $ref: "#/components/schemas/NonEmptyString"
+      example:
+        id: 1
+        email: youremail@gmail.com
+        name: JohnDoe
     Job:
       type: object
       description: Job related info
+      # Provide default values only for optional values
       required: [id, userId, company, role, status, dateApplied]
       properties:
         id:
-          $ref: "#/components/schemas/Id"
+          allOf:
+            - $ref: "#/components/schemas/Id"
+            - readOnly: true
         userId:
           $ref: "#/components/schemas/Id"
         company:
-          type: string
+          $ref: "#/components/schemas/NonEmptyString"
         role:
-          type: string
+          $ref: "#/components/schemas/NonEmptyString"
         status:
           type: string
           enum: [wishlist, applied, interview, offer, rejected]
         dateApplied:
-          $ref: "#/components/schemas/Timestamp"
+          $ref: "#/components/schemas/Date"
         deadline:
-          $ref: "#/components/schemas/Timestamp"
+          $ref: "#/components/schemas/Date"
         notes:
-          type: string
+          $ref: "#/components/schemas/EmptyStringDefault"
         url:
           type: string
           format: uri
         salaryMin:
-          type: integer
-          minimum: 0
+          allOf:
+            - $ref: "#/components/schemas/NonNegativeInteger"
+            - default: 0
         salaryMax:
-          type: integer
-          minimum: 0
+          allOf:
+            - $ref: "#/components/schemas/NonNegativeInteger"
+            - default: 0
     Interview:
       type: object
       description: Interview related info
       required: [id, jobId, round]
       properties:
         id:
-          $ref: "#/components/schemas/Id"
+          allOf:
+            - $ref: "#/components/schemas/Id"
+            - readOnly: true
         jobId:
           $ref: "#/components/schemas/Id"
         round:
           type: string
+          enum: ["phone_screen", "technical", "onsite", "final"]
         scheduledDate:
-          $ref: "#/components/schemas/Timestamp"
+          $ref: "#/components/schemas/Date"
         notes:
-          type: string
+          $ref: "#/components/schemas/EmptyStringDefault"
         outcome:
           type: string
           enum: [pending, passed, failed]
+          default: pending
     Contact:
       type: object
       description: Job related contact
       required: [id, jobId, name, outreachMethod]
       properties:
         id:
-          $ref: "#/components/schemas/Id"
+          allOf:
+            - $ref: "#/components/schemas/Id"
+            - readOnly: true
         jobId:
           $ref: "#/components/schemas/Id"
         name:
-          type: string
+          $ref: "#/components/schemas/NonEmptyString"
         outreachMethod:
           type: string
           enum: [linkedIn, email, phone, referral, other]
         role:
-          type: string
+          $ref: "#/components/schemas/EmptyStringDefault"
         outreachDate:
-          $ref: "#/components/schemas/Timestamp"
+          $ref: "#/components/schemas/Date"
         responseStatus:
           type: string
           enum: [noResponse, responded, scheduled, notInterested]
+          default: noResponse
         followupDate:
-          $ref: "#/components/schemas/Timestamp"
+          $ref: "#/components/schemas/Date"
         notes:
-          type: string
+          $ref: "#/components/schemas/EmptyStringDefault"
     # Primitives
     Error:
       type: object
@@ -147,15 +168,34 @@ components:
         code:
           type: integer
         message:
-          type: string
+          $ref: "#/components/schemas/NonEmptyString"
+      example:
+        code: 200
+        message: Request successful
     Id:
       type: integer
-      minimum: 0
+      minimum: 1
       description: Unique numeric ID
+    Date:
+      type: string
+      format: date
+      description: Date without time in ISO 8601 format
     Timestamp:
       type: string
       format: date-time
-      description: Datetime timestamp
+      description: Datetime in ISO 8601 format
+    NonEmptyString:
+      type: string
+      description: Nonempty string
+      minLength: 1
+    EmptyStringDefault:
+      type: string
+      description: Empty string default
+      default: ""
+    NonNegativeInteger:
+      type: integer
+      description: Non-negative integer
+      minimum: 0
 
   parameters:
     UserId:
