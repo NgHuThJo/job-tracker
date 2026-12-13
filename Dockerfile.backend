@@ -1,0 +1,33 @@
+# Base image
+FROM golang:1.27.5-trixie AS base
+WORKDIR /app
+# Cache dependencies
+COPY /backend/go.mod /backend/go.sum ./
+RUN go mod download
+
+# Development image
+FROM base AS dev
+COPY /backend .
+RUN go install github.com/air-verse/air@latest
+CMD ["air", "-c", ".air.toml"]
+
+# Production build stage
+FROM base AS build
+COPY /backend .
+RUN CGO_ENABLED=0 GOOS=linux go build -ldflags="-s -w" -o main .
+
+# Production runtime
+FROM debian:trixie-slim AS prod
+WORKDIR /app
+# Note: . refers to working directory, if it is not set,
+# then . defaults to /
+COPY --from=build /app/main .
+# Note: in Debian systems, "nobody" is built-in system user account 
+# with lowest possible privileges
+USER nobody
+# Note: bind to non-privileged ports >= 1024, as "nobody" and any non-root
+# user for that matter cannot bind to privileged ports like 80 or 443
+EXPOSE 8080
+# Note: since /app is not in "$PATH", use relative path to tell 
+# Linux to search in current working directory rather than "$PATH"
+ENTRYPOINT [ "./main" ]

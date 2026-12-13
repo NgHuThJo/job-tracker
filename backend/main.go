@@ -3,7 +3,9 @@ package main
 import (
 	"context"
 	"fmt"
+	"job-tracker/internal/api"
 	"log/slog"
+	"net/http"
 	"os"
 	"time"
 
@@ -11,6 +13,11 @@ import (
 )
 
 const DefaultPort = "8080"
+
+type ServerHandlers struct {
+	api.UnimplementedHandler
+	dbPool *pgxpool.Pool
+}
 
 func main() {
 	logger, err := initializeLogger()
@@ -20,31 +27,55 @@ func main() {
 	}
 	slog.SetDefault(logger)
 
-	slog.Info("the app is working so far...", slog.String("somekey", "some message"), slog.Bool("boolkey", true))
-	slog.Info("another comment for good measure", slog.String("somekey", "some message"), slog.Bool("boolkey", true))
+	dbConnectionString, isSet := os.LookupEnv("DB_CONNECTIONSTRING")
+	if !isSet {
+		slog.Error("database connection string env var is not set")
+		os.Exit(1)
+	}
 
-	// dbConnectionString, isSet := os.LookupEnv("DB_CONNECTIONSTRING")
-	// if !isSet {
-	// 	slog.Error("database connection string env var is not set")
-	// 	os.Exit(1)
-	// }
+	port, isSet := os.LookupEnv("PORT")
+	if !isSet {
+		port = DefaultPort
+		slog.Info("server port env var is not set, using default",
+			slog.String("port", DefaultPort))
+	}
 
-	// port, isSet := os.LookupEnv("PORT")
-	// if !isSet {
-	// 	port = DefaultPort
-	// 	slog.Info(fmt.Sprintf("server port env var is not set, default port %s used", DefaultPort))
-	// }
+	ctx := context.Background()
 
-	// ctx := context.Background()
+	dbPool, err := openDb(ctx, dbConnectionString)
+	if err != nil {
+		slog.Error("failed to create database pool",
+			slog.Any("error", err))
+		os.Exit(1)
+	}
+	defer dbPool.Close()
 
-	// dbPool, err := openDb(ctx, dbConnectionString)
-	// if err != nil {
-	// 	slog.Error("failed to create database pool",
-	// 		slog.Any("error", err))
-	// 	os.Exit(1)
-	// }
-	// defer dbPool.Close()
+	mux := http.NewServeMux()
+	handlers := &ServerHandlers{
+		dbPool: dbPool,
+	}
 
+	ogenServer, err := api.NewServer(handlers)
+	if err != nil {
+		slog.Error("failed to initialize ogen server",
+			slog.Any("error", err))
+		os.Exit(1)
+	}
+
+	mux.Handle("/api/v1/", http.StripPrefix("/api/v1", ogenServer))
+
+	server := &http.Server{
+		Addr:         ":" + port,
+		Handler:      mux,
+		ReadTimeout:  10 * time.Second,
+		WriteTimeout: 10 * time.Second,
+		IdleTimeout:  60 * time.Second,
+	}
+
+	if err := server.ListenAndServe(); err != nil {
+		slog.Error("failed to create http server",
+			slog.Any("error", err))
+	}
 }
 
 func initializeLogger() (*slog.Logger, error) {

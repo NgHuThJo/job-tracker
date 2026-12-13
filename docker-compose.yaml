@@ -1,19 +1,17 @@
 name: job-tracker-dev
 
 services:
-  # db:
-  #   image: postgres:latest
-  #   restart: always
-  #   environment:
-  #     POSTGRES_USER: postgres
-  #     POSTGRES_PASSWORD: postgres
-  #     POSTGRES_DB: app
-  #   ports:
-  #     - "5432:5432"
-  #   volumes:
-  #     - db_data:/var/lib/postgresql
-  #   networks:
-  #     - app_net
+  postgres:
+    image: postgres:18.7-trixie
+    restart: always
+    env_file:
+      - backend/.env.example
+    ports:
+      - "5432:5432"
+    volumes:
+      - db_data:/var/lib/postgresql
+    networks:
+      - app_net
 
   # backend:
   #   # This is bash parameter substitution, i.e. use TAG variable if it exists in the shell,
@@ -44,12 +42,36 @@ services:
       - "5173:5173"
     # depends_on:
     #   - backend
-    # networks:
-    #   - app_net
+    networks:
+      - app_net
 
-# volumes:
-#   db_data:
+  backend:
+    image: job-tracker-backend:v0.1
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+      target: dev
+    ports:
+      - "8080:8080"
+    env_file:
+      - backend/.env.example
+    volumes:
+      # Use "ro" to restrict container to reading from host filesystem
+      - ./backend:/app
+      # Where Go Air puts the built executable; anonymous volume needed
+      # to protect this directory from changes propagated by the bind
+      # mount defined above
+      # - /app/tmp
+    tmpfs:
+      # "exec" mount flag must be set, file permissions won't help
+      # when "noexec" blocks any binary execution inside that mount
+      - /app/tmp:exec,size=256m,mode=1777
+    networks:
+      - app_net
+
+volumes:
+  db_data:
 #   dp_keys:
 
-# networks:
-#   app_net:
+networks:
+  app_net:

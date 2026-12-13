@@ -1,5 +1,5 @@
 # Base image
-FROM node:26-slim AS base
+FROM node:26.15.0-trixie-slim AS base
 # Every new FROM instruction resets working directory
 # to new FROM block's base image default (usually "/")
 WORKDIR /frontend
