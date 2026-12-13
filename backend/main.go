@@ -20,28 +20,31 @@ func main() {
 	}
 	slog.SetDefault(logger)
 
-	dbConnectionString, isSet := os.LookupEnv("DB_CONNECTIONSTRING")
-	if !isSet {
-		slog.Error("database connection string env var is not set")
-		os.Exit(1)
-	}
+	slog.Info("the app is working so far...", slog.String("somekey", "some message"), slog.Bool("boolkey", true))
+	slog.Info("another comment for good measure", slog.String("somekey", "some message"), slog.Bool("boolkey", true))
 
-	port, isSet := os.LookupEnv("PORT")
-	if !isSet {
-		port = DefaultPort
-		slog.Info(fmt.Sprintf("server port env var is not set, default port %s used", DefaultPort))
-	}
+	// dbConnectionString, isSet := os.LookupEnv("DB_CONNECTIONSTRING")
+	// if !isSet {
+	// 	slog.Error("database connection string env var is not set")
+	// 	os.Exit(1)
+	// }
 
-	ctx := context.Background()
+	// port, isSet := os.LookupEnv("PORT")
+	// if !isSet {
+	// 	port = DefaultPort
+	// 	slog.Info(fmt.Sprintf("server port env var is not set, default port %s used", DefaultPort))
+	// }
 
-	dbPool, err := openDb(ctx, dbConnectionString)
-	defer dbPool.Close()
+	// ctx := context.Background()
 
-	if err != nil {
-		slog.Error("failed to create database pool",
-			slog.Any("error", err))
-		os.Exit(1)
-	}
+	// dbPool, err := openDb(ctx, dbConnectionString)
+	// if err != nil {
+	// 	slog.Error("failed to create database pool",
+	// 		slog.Any("error", err))
+	// 	os.Exit(1)
+	// }
+	// defer dbPool.Close()
+
 }
 
 func initializeLogger() (*slog.Logger, error) {
