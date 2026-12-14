@@ -27,6 +27,9 @@ func main() {
 	}
 	slog.SetDefault(logger)
 
+	slog.Info("some random string to confirm that everything works as intended...",
+		slog.Time("time", time.Now()))
+
 	dbConnectionString, isSet := os.LookupEnv("DB_CONNECTIONSTRING")
 	if !isSet {
 		slog.Error("database connection string env var is not set")
@@ -71,6 +74,9 @@ func main() {
 		WriteTimeout: 10 * time.Second,
 		IdleTimeout:  60 * time.Second,
 	}
+
+	slog.Info("hey",
+		slog.Time("time", time.Now()))
 
 	if err := server.ListenAndServe(); err != nil {
 		slog.Error("failed to create http server",

@@ -8,7 +8,8 @@ tmp_dir = "tmp"
 [build]
 args_bin = []
 bin = "./tmp/main"
-cmd = "go build -o ./tmp/main ."
+# Build without compiler optimizations (-N) and inlining (-l) for Delve
+cmd = "go build -gcflags='all=-N -l' -o ./tmp/main ."
 delay = 1000
 entrypoint = ["./tmp/main"]
 exclude_dir = ["assets", "tmp", "vendor", "testdata"]
@@ -16,12 +17,13 @@ exclude_file = []
 exclude_regex = ["_test.go"]
 exclude_unchanged = false
 follow_symlink = false
-full_bin = ""
+# Run compiled binary inside Delve in headless mode
+full_bin = "dlv exec --listen=:2345 --headless=true --api-version=2 --accept-multiclient --continue ./tmp/main"
 ignore_dangerous_root_dir = false
 include_dir = []
 include_ext = ["go", "tpl", "tmpl", "html"]
 include_file = []
-kill_delay = "0s"
+kill_delay = 500
 log = "build-errors.log"
 poll = true
 poll_interval = 10
@@ -29,7 +31,8 @@ post_cmd = []
 pre_cmd = []
 rerun = false
 rerun_delay = 500
-send_interrupt = false
+# Ensure Air cleanly kills the old Delve process on reload
+send_interrupt = true
 stop_on_error = false
 
 [build.windows]
@@ -55,7 +58,7 @@ silent = false
 time = false
 
 [misc]
-clean_on_exit = false
+clean_on_exit = true
 
 [proxy]
 app_port = 0

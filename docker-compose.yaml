@@ -53,6 +53,14 @@ services:
       target: dev
     ports:
       - "8080:8080"
+      # Delve debugger port
+      - "2345:2345"
+    cap_add:
+      # Required by Delve to pause threads
+      - SYS_PTRACE
+    security_opt:
+      # Required by Delve to trace processes
+      - "seccomp:unconfined"
     env_file:
       - backend/.env.example
     volumes:
