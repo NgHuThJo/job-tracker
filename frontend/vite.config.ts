@@ -26,6 +26,15 @@ export default defineConfig(({ mode }) => {
       // Necessary for running Vite dev server in container since
       // localhost is container itself
       host: true,
+      watch: {
+        // Enable polling to make Vite work in Docker
+        // Filesystem change events are not properly propagated
+        // from Windows host folders into Linux containers if you
+        // use bind mounts on Windows
+        usePolling: true,
+        interval: 2000,
+        ignored: ["**/node_modules/**", "**/.git/**", "**/dist/**"],
+      },
       // https: isDev
       //   ? {
       //       key: fs.readFileSync("./certs/localhost+1-key.pem"),

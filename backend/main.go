@@ -14,7 +14,7 @@ import (
 
 const DefaultPort = "8080"
 
-type ServerHandlers struct {
+type Server struct {
 	api.UnimplementedHandler
 	dbPool *pgxpool.Pool
 }
@@ -54,7 +54,7 @@ func main() {
 	defer dbPool.Close()
 
 	mux := http.NewServeMux()
-	handlers := &ServerHandlers{
+	handlers := &Server{
 		dbPool: dbPool,
 	}
 
@@ -65,6 +65,7 @@ func main() {
 		os.Exit(1)
 	}
 
+	mux.HandleFunc("/healthz", handlers.GetHealth)
 	mux.Handle("/api/v1/", http.StripPrefix("/api/v1", ogenServer))
 
 	server := &http.Server{
@@ -75,13 +76,24 @@ func main() {
 		IdleTimeout:  60 * time.Second,
 	}
 
-	slog.Info("hey",
-		slog.Time("time", time.Now()))
+	slog.Info("starting server",
+		slog.String("addr", server.Addr))
 
 	if err := server.ListenAndServe(); err != nil {
 		slog.Error("failed to create http server",
 			slog.Any("error", err))
 	}
+}
+
+func SayHello() {
+	fmt.Print("hello hello, world!\n")
+}
+
+func (s *Server) GetHealth(w http.ResponseWriter, r *http.Request) {
+	SayHello()
+
+	w.WriteHeader(http.StatusOK)
+	w.Write([]byte("service is healthy\n"))
 }
 
 func initializeLogger() (*slog.Logger, error) {
