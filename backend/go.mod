@@ -1,4 +1,4 @@
-module job-tracker
+module jobtracker
 
 go 1.27.5
 

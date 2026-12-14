@@ -3,7 +3,7 @@ package main
 import (
 	"context"
 	"fmt"
-	"job-tracker/internal/api"
+	"jobtracker/internal/api"
 	"log/slog"
 	"net/http"
 	"os"

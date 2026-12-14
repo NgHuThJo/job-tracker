@@ -11,7 +11,7 @@ import (
 
 // Embedded files do not work with ../ for security reasons
 //
-//go:embed *.sql
+//go:embed migrations/*.sql
 var embedMigrations embed.FS
 
 func RunMigrations(pool *pgxpool.Pool) error {
@@ -31,7 +31,9 @@ func RunMigrations(pool *pgxpool.Pool) error {
 		panic(err)
 	}
 
-	if err := goose.Up(db, "."); err != nil {
+	// Note: embedded filesystem preserves path prefixes, "migrations"
+	// in this case
+	if err := goose.Up(db, "migrations"); err != nil {
 		slog.Error("migration failed",
 			slog.Any("error", err))
 		panic(err)
