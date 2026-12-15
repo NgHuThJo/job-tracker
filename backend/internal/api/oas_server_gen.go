@@ -8,12 +8,34 @@ import (
 
 // Handler handles operations described by OpenAPI v3 specification.
 type Handler interface {
-	// GetUser implements getUser operation.
+	// CreateUser implements CreateUser operation.
 	//
-	// Get a user.
+	// Create new user account, with name, email and password.
 	//
-	// GET /users/{userId}
+	// POST /users
+	CreateUser(ctx context.Context, req *CreateUserReq) (CreateUserRes, error)
+	// DeleteJob implements DeleteJob operation.
+	//
+	// Delete specific job application.
+	//
+	// DELETE /jobs/{id}
+	DeleteJob(ctx context.Context, params DeleteJobParams) (DeleteJobRes, error)
+	// GetJob implements GetJob operation.
+	//
+	// A specific job.
+	//
+	// GET /jobs/{id}
+	GetJob(ctx context.Context, params GetJobParams) (GetJobRes, error)
+	// GetUser implements GetUser operation.
+	//
+	// Get a specific user.
+	//
+	// GET /users/{id}
 	GetUser(ctx context.Context, params GetUserParams) (GetUserRes, error)
+	// NewError creates *BadRequestStatusCode from error returned by handler.
+	//
+	// Used for common default response.
+	NewError(ctx context.Context, err error) *BadRequestStatusCode
 }
 
 // Server implements http server based on OpenAPI v3 specification and

@@ -38,9 +38,20 @@ services:
       context: .
       dockerfile: Dockerfile.frontend
       target: dev
+    # develop:
+    #   # Requires "docker compose up --watch" or "docker compose watch"
+    #   watch:
+    #     - action: sync
+    #       path: ./frontend
+    #       target: /frontend
+    #       ignore:
+    #         # Ignore any folder named like this inside current working directory
+    #         - node_modules/
+    #     - action: rebuild
+    #       path: ./frontend/package.json
     volumes:
       - ./frontend:/frontend
-      - /frontend/node_modules
+      - frontend_node_modules:/frontend/node_modules
     ports:
       - "5173:5173"
     # depends_on:
@@ -82,7 +93,7 @@ services:
 
 volumes:
   db_data:
-#   dp_keys:
+  frontend_node_modules:
 
 networks:
   app_net:

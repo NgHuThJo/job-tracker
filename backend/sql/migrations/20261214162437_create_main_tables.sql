@@ -26,8 +26,8 @@ CREATE TABLE job (
     deadline DATE,
     notes TEXT NOT NULL DEFAULT '',
     url TEXT NOT NULL DEFAULT '',
-    salary_min NUMERIC NOT NULL DEFAULT 0,
-    salary_max NUMERIC NOT NULL DEFAULT 0,
+    salary_min BIGINT NOT NULL DEFAULT 0,
+    salary_max BIGINT NOT NULL DEFAULT 0,
     CONSTRAINT fk_job_user_account FOREIGN KEY (user_id) REFERENCES user_account(id) ON DELETE CASCADE ON UPDATE CASCADE,
     CONSTRAINT ck_job_status CHECK (status IN ('wishlist', 'applied', 'interview', 'offer', 'rejected')),
     CONSTRAINT ck_job_salary_range CHECK (salary_max >= salary_min)

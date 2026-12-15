@@ -61,7 +61,7 @@ function Root() {
   //   return <ColdStartMessage />;
   // }
 
-  console.log("just to test breakpoints set in vs code");
+  console.log("some new message");
 
   return (
     <>

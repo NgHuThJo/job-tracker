@@ -9,7 +9,7 @@ info:
 
 # Optional servers for public APIs
 servers:
-  - url: "https://placeholderdomain/v1"
+  - url: "https://placeholderdomain/api/v1"
     description: Main public-facing URL
 
 # Used to group endpoints
@@ -25,12 +25,65 @@ tags:
 
 # Endpoints go here
 paths:
-  /users/{userId}:
+  # User endpoints
+  /users:
+    post:
+      operationId: CreateUser
+      summary: Create user
+      tags: [Users]
+      description: >
+        Create new user account, with name, email and password
+      requestBody:
+        description: Create user payload
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name, email, password]
+              properties:
+                name:
+                  $ref: "#/components/schemas/NonEmptyString"
+                email:
+                  $ref: "#/components/schemas/Email"
+                password:
+                  type: string
+                  minLength: 8
+              example:
+                name: JohnDoe
+                email: youremail@gmail.com
+                password: yourpassword
+      responses:
+        "201":
+          description: Get created user payload
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [id, name, email]
+                properties:
+                  id:
+                    $ref: "#/components/schemas/NumericId"
+                  name:
+                    $ref: "#/components/schemas/NonEmptyString"
+                  email:
+                    $ref: "#/components/schemas/Email"
+                example:
+                  id: 1
+                  name: JohnDoe
+                  email: youremail@gmail.com
+        "409":
+          $ref: "#/components/responses/Conflict"
+        default:
+          $ref: "#/components/responses/BadRequest"
+  /users/{id}:
     parameters:
-      - $ref: "#/components/parameters/UserId"
+      - $ref: "#/components/parameters/Id"
     get:
-      operationId: getUser
+      operationId: GetUser
       summary: Get a user
+      description: >
+        Get a specific user
       tags: [Users]
       responses:
         "200":
@@ -45,6 +98,48 @@ paths:
                 name: JohnDoe
         "404":
           $ref: "#/components/responses/NotFound"
+        default:
+          $ref: "#/components/responses/BadRequest"
+  # Job endpoints
+  /jobs/{id}:
+    parameters:
+      - $ref: "#/components/parameters/Id"
+    get:
+      operationId: GetJob
+      summary: Get a job
+      description: >
+        A specific job
+      tags: [Jobs]
+      responses:
+        "200":
+          description: Job found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Job"
+              example:
+                id: 1
+                userId: 1
+                company: somecompany
+                role: somerole
+                status: wishlist
+                dateApplied: somedatestring
+        "404":
+          $ref: "#/components/responses/NotFound"
+        default:
+          $ref: "#/components/responses/BadRequest"
+    delete:
+      operationId: DeleteJob
+      summary: Delete job
+      description: Delete specific job application
+      tags: [Jobs]
+      responses:
+        "204":
+          description: Deletion of job successful
+        "404":
+          $ref: "#/components/responses/NotFound"
+        default:
+          $ref: "#/components/responses/BadRequest"
 
 # Reusable objects such as schemas, error types, request bodies...
 components:
@@ -58,15 +153,10 @@ components:
       properties:
         id:
           allOf:
-            - $ref: "#/components/schemas/Id"
+            - $ref: "#/components/schemas/NumericId"
             - readOnly: true
         email:
-          allOf:
-            - $ref: "#/components/schemas/NonEmptyString"
-            - format: email
-            # Always wrap regex patterns in single quotes in YAML,
-            # not double quotes; regex pattern is passed literally
-            - pattern: '.*\S.*'
+          $ref: "#/components/schemas/Email"
         name:
           $ref: "#/components/schemas/NonEmptyString"
       example:
@@ -81,10 +171,10 @@ components:
       properties:
         id:
           allOf:
-            - $ref: "#/components/schemas/Id"
+            - $ref: "#/components/schemas/NumericId"
             - readOnly: true
         userId:
-          $ref: "#/components/schemas/Id"
+          $ref: "#/components/schemas/NumericId"
         company:
           $ref: "#/components/schemas/NonEmptyString"
         role:
@@ -105,10 +195,12 @@ components:
           allOf:
             - $ref: "#/components/schemas/NonNegativeInteger"
             - default: 0
+              format: int64
         salaryMax:
           allOf:
             - $ref: "#/components/schemas/NonNegativeInteger"
             - default: 0
+              format: int64
     Interview:
       type: object
       description: Interview related info
@@ -116,10 +208,10 @@ components:
       properties:
         id:
           allOf:
-            - $ref: "#/components/schemas/Id"
+            - $ref: "#/components/schemas/NumericId"
             - readOnly: true
         jobId:
-          $ref: "#/components/schemas/Id"
+          $ref: "#/components/schemas/NumericId"
         round:
           type: string
           enum: ["phone_screen", "technical", "onsite", "final"]
@@ -138,10 +230,10 @@ components:
       properties:
         id:
           allOf:
-            - $ref: "#/components/schemas/Id"
+            - $ref: "#/components/schemas/NumericId"
             - readOnly: true
         jobId:
-          $ref: "#/components/schemas/Id"
+          $ref: "#/components/schemas/NumericId"
         name:
           $ref: "#/components/schemas/NonEmptyString"
         outreachMethod:
@@ -160,7 +252,7 @@ components:
         notes:
           $ref: "#/components/schemas/EmptyStringDefault"
     # Primitives
-    Error:
+    HTTPError:
       type: object
       description: Generic HTTP error object
       required: [code, message]
@@ -172,18 +264,19 @@ components:
       example:
         code: 200
         message: Request successful
-    Id:
+    NumericId:
       type: integer
       minimum: 1
+      format: int64
       description: Unique numeric ID
     Date:
       type: string
       format: date
       description: Date without time in ISO 8601 format
-    Timestamp:
-      type: string
-      format: date-time
-      description: Datetime in ISO 8601 format
+    # Timestamp:
+    #   type: string
+    #   format: date-time
+    #   description: Datetime in ISO 8601 format
     NonEmptyString:
       type: string
       description: Nonempty string
@@ -196,20 +289,47 @@ components:
       type: integer
       description: Non-negative integer
       minimum: 0
+    Email:
+      description: Email string
+      allOf:
+        - $ref: "#/components/schemas/NonEmptyString"
+        - format: email
+          # Always wrap regex patterns in single quotes in YAML,
+          # not double quotes; regex pattern is passed literally
+          pattern: '.*\S.*'
 
   parameters:
-    UserId:
-      name: userId
-      description: User ID
+    Id:
+      name: id
+      description: Unique ID
       in: path
       required: true
       schema:
-        $ref: "#/components/schemas/Id"
+        $ref: "#/components/schemas/NumericId"
 
   responses:
+    # Error response bodies
+    BadRequest:
+      description: Payload failed syntax validation
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/HTTPError"
     NotFound:
       description: Resource not found
       content:
         application/json:
           schema:
-            $ref: "#/components/schemas/Error"
+            $ref: "#/components/schemas/HTTPError"
+    Conflict:
+      description: Uniqueness conflict
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/HTTPError"
+    UnprocessableContent:
+      description: Payload failed schema validation
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/HTTPError"

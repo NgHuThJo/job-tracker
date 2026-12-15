@@ -13,11 +13,46 @@ type UnimplementedHandler struct{}
 
 var _ Handler = UnimplementedHandler{}
 
-// GetUser implements getUser operation.
+// CreateUser implements CreateUser operation.
 //
-// Get a user.
+// Create new user account, with name, email and password.
 //
-// GET /users/{userId}
+// POST /users
+func (UnimplementedHandler) CreateUser(ctx context.Context, req *CreateUserReq) (r CreateUserRes, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
+// DeleteJob implements DeleteJob operation.
+//
+// Delete specific job application.
+//
+// DELETE /jobs/{id}
+func (UnimplementedHandler) DeleteJob(ctx context.Context, params DeleteJobParams) (r DeleteJobRes, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
+// GetJob implements GetJob operation.
+//
+// A specific job.
+//
+// GET /jobs/{id}
+func (UnimplementedHandler) GetJob(ctx context.Context, params GetJobParams) (r GetJobRes, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
+// GetUser implements GetUser operation.
+//
+// Get a specific user.
+//
+// GET /users/{id}
 func (UnimplementedHandler) GetUser(ctx context.Context, params GetUserParams) (r GetUserRes, _ error) {
 	return r, ht.ErrNotImplemented
+}
+
+// NewError creates *BadRequestStatusCode from error returned by handler.
+//
+// Used for common default response.
+func (UnimplementedHandler) NewError(ctx context.Context, err error) (r *BadRequestStatusCode) {
+	r = new(BadRequestStatusCode)
+	return r
 }

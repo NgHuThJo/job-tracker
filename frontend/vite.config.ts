@@ -32,7 +32,7 @@ export default defineConfig(({ mode }) => {
         // from Windows host folders into Linux containers if you
         // use bind mounts on Windows
         usePolling: true,
-        interval: 2000,
+        interval: 500,
         ignored: ["**/node_modules/**", "**/.git/**", "**/dist/**"],
       },
       // https: isDev

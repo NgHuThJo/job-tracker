@@ -6,5 +6,8 @@ package api
 type OperationName = string
 
 const (
-	GetUserOperation OperationName = "GetUser"
+	CreateUserOperation OperationName = "CreateUser"
+	DeleteJobOperation  OperationName = "DeleteJob"
+	GetJobOperation     OperationName = "GetJob"
+	GetUserOperation    OperationName = "GetUser"
 )
