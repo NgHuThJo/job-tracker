@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"jobtracker/internal/api"
+	"jobtracker/internal/handler"
 	"log/slog"
 	"net/http"
 	"os"
@@ -83,6 +84,17 @@ func main() {
 		slog.Error("failed to create http server",
 			slog.Any("error", err))
 	}
+}
+
+func initializeRootHandler(db *pgxpool.Pool, logger *slog.Logger) *handler.RootHandler {
+	userSvc := handler.NewUserService(db, logger)
+	jobSvc := handler.NewJobService(db, logger)
+
+	userHandler := handler.NewUserHandler(userSvc)
+	jobHandler := handler.NewJobHandler(jobSvc)
+	rootHandler := handler.NewRootHandler(userHandler, jobHandler)
+
+	return rootHandler
 }
 
 func SayHello() {

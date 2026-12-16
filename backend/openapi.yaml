@@ -28,8 +28,8 @@ paths:
   # User endpoints
   /users:
     post:
-      operationId: CreateUser
-      summary: Create user
+      operationId: createUser
+      summary: Create user account
       tags: [Users]
       description: >
         Create new user account, with name, email and password
@@ -40,22 +40,24 @@ paths:
           application/json:
             schema:
               type: object
-              required: [name, email, password]
+              required: [id, name, email, password]
               properties:
+                id:
+                  $ref: "#/components/schemas/NumericId"
                 name:
                   $ref: "#/components/schemas/NonEmptyString"
                 email:
                   $ref: "#/components/schemas/Email"
                 password:
-                  type: string
-                  minLength: 8
+                  $ref: "#/components/schemas/Password"
               example:
+                id: 1
                 name: JohnDoe
-                email: youremail@gmail.com
-                password: yourpassword
+                email: email@gmail.com
+                password: password
       responses:
         "201":
-          description: Get created user payload
+          description: GetUserCreated JSON payload
           content:
             application/json:
               schema:
@@ -71,16 +73,16 @@ paths:
                 example:
                   id: 1
                   name: JohnDoe
-                  email: youremail@gmail.com
+                  email: email@gmail.com
         "409":
           $ref: "#/components/responses/Conflict"
         default:
           $ref: "#/components/responses/BadRequest"
   /users/{id}:
     parameters:
-      - $ref: "#/components/parameters/Id"
+      - $ref: "#/components/parameters/RouteId"
     get:
-      operationId: GetUser
+      operationId: getUser
       summary: Get a user
       description: >
         Get a specific user
@@ -91,10 +93,11 @@ paths:
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/User"
+                type: object
+                required: [id, name, email]
               example:
                 id: 1
-                email: youremail@gmail.com
+                email: email@gmail.com
                 name: JohnDoe
         "404":
           $ref: "#/components/responses/NotFound"
@@ -103,7 +106,7 @@ paths:
   # Job endpoints
   /jobs/{id}:
     parameters:
-      - $ref: "#/components/parameters/Id"
+      - $ref: "#/components/parameters/RouteId"
     get:
       operationId: GetJob
       summary: Get a job
@@ -116,14 +119,49 @@ paths:
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/Job"
-              example:
-                id: 1
-                userId: 1
-                company: somecompany
-                role: somerole
-                status: wishlist
-                dateApplied: somedatestring
+                type: object
+                # Provide default values only for optional values
+                required: [id, userId, company, role, status, dateApplied]
+                properties:
+                  id:
+                    allOf:
+                      - $ref: "#/components/schemas/NumericId"
+                      - readOnly: true
+                  userId:
+                    $ref: "#/components/schemas/NumericId"
+                  company:
+                    $ref: "#/components/schemas/NonEmptyString"
+                  role:
+                    $ref: "#/components/schemas/NonEmptyString"
+                  status:
+                    type: string
+                    enum: [wishlist, applied, interview, offer, rejected]
+                  dateApplied:
+                    $ref: "#/components/schemas/Date"
+                  deadline:
+                    $ref: "#/components/schemas/Date"
+                  notes:
+                    $ref: "#/components/schemas/EmptyStringDefault"
+                  url:
+                    type: string
+                    format: uri
+                  salaryMin:
+                    allOf:
+                      - $ref: "#/components/schemas/NonNegativeInteger"
+                      - default: 0
+                        format: int64
+                  salaryMax:
+                    allOf:
+                      - $ref: "#/components/schemas/NonNegativeInteger"
+                      - default: 0
+                        format: int64
+                        example:
+                          id: 1
+                          userId: 1
+                          company: companyname
+                          role: rolename
+                          status: wishlist
+                          dateApplied: 2026-01-01
         "404":
           $ref: "#/components/responses/NotFound"
         default:
@@ -145,24 +183,24 @@ paths:
 components:
   schemas:
     # Core models
-    User:
-      type: object
-      description: User account
-      additionalProperties: false
-      required: [id, email]
-      properties:
-        id:
-          allOf:
-            - $ref: "#/components/schemas/NumericId"
-            - readOnly: true
-        email:
-          $ref: "#/components/schemas/Email"
-        name:
-          $ref: "#/components/schemas/NonEmptyString"
-      example:
-        id: 1
-        email: youremail@gmail.com
-        name: JohnDoe
+    # User:
+    #   type: object
+    #   description: User account
+    #   additionalProperties: false
+    #   required: [id, email]
+    #   properties:
+    #     id:
+    #       allOf:
+    #         - $ref: "#/components/schemas/NumericId"
+    #         - readOnly: true
+    #     email:
+    #       $ref: "#/components/schemas/Email"
+    #     name:
+    #       $ref: "#/components/schemas/NonEmptyString"
+    #   example:
+    #     id: 1
+    #     email: youremail@gmail.com
+    #     name: JohnDoe
     Job:
       type: object
       description: Job related info
@@ -266,9 +304,9 @@ components:
         message: Request successful
     NumericId:
       type: integer
-      minimum: 1
       format: int64
       description: Unique numeric ID
+      minimum: 1
     Date:
       type: string
       format: date
@@ -289,6 +327,9 @@ components:
       type: integer
       description: Non-negative integer
       minimum: 0
+    Password:
+      description: Password
+      minLength: 8
     Email:
       description: Email string
       allOf:
@@ -299,7 +340,7 @@ components:
           pattern: '.*\S.*'
 
   parameters:
-    Id:
+    RouteId:
       name: id
       description: Unique ID
       in: path

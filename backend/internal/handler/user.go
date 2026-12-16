@@ -3,27 +3,49 @@ package handler
 import (
 	"context"
 	"jobtracker/internal/api"
+	"log/slog"
+
+	"github.com/jackc/pgx/v5/pgxpool"
 )
 
-type UserService interface {
-	Create(ctx context.Context, req *api.CreateUserReq) (api.CreateUserRes, error)
-	GetByID(ctx context.Context, id int64) (api.GetUserRes, error)
+type UserService struct {
+	db     *pgxpool.Pool
+	logger *slog.Logger
 }
 
 type UserHandler struct {
-	svc UserService
+	svc *UserService
 }
 
-func NewUserHandler(svc UserService) *UserHandler {
+func NewUserHandler(svc *UserService) *UserHandler {
 	return &UserHandler{
 		svc: svc,
 	}
 }
 
+func NewUserService(db *pgxpool.Pool, logger *slog.Logger) *UserService {
+	return &UserService{
+		db:     db,
+		logger: logger,
+	}
+}
+
 func (h *UserHandler) CreateUser(ctx context.Context, req *api.CreateUserReq) (api.CreateUserRes, error) {
-	return h.svc.Create(ctx, req)
+	h.svc.logger.Info("create user")
+
+	return &api.CreateUserCreated{
+		ID:    api.NumericId(8),
+		Name:  api.NonEmptyString("somestring"),
+		Email: api.Email("someemail@gmail.com"),
+	}, nil
 }
 
 func (h *UserHandler) GetUser(ctx context.Context, params api.GetUserParams) (api.GetUserRes, error) {
-	return h.svc.GetByID(ctx, int64(params.ID))
+	h.svc.logger.Info("create user")
+
+	return &api.User{
+		ID:    api.NumericId(8),
+		Name:  api.NonEmptyString("somestring"),
+		Email: api.Email("someemail@gmail.com"),
+	}, nil
 }
