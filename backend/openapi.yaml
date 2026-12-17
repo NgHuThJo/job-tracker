@@ -124,9 +124,7 @@ paths:
                 required: [id, userId, company, role, status, dateApplied]
                 properties:
                   id:
-                    allOf:
-                      - $ref: "#/components/schemas/NumericId"
-                      - readOnly: true
+                    $ref: "#/components/schemas/NumericId"
                   userId:
                     $ref: "#/components/schemas/NumericId"
                   company:
