@@ -18,5 +18,6 @@
 # Misc
 *.log
 *.pem
+!pub-cert.pem
 .DS_Store
 Thumbs.db

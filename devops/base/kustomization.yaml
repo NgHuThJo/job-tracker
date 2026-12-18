@@ -3,3 +3,4 @@ kind: Kustomization
 resources:
   - frontend.yaml
   - gateway.yaml
+  - backend-sealed.yaml
