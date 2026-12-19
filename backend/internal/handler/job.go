@@ -30,9 +30,16 @@ func NewJobService(db *pgxpool.Pool, logger *slog.Logger) *JobService {
 }
 
 func (h *JobHandler) GetJob(ctx context.Context, params api.GetJobParams) (api.GetJobRes, error) {
-	h.svc.logger.Info("get job handler")
-	return api.GetJobRes{}
+	h.svc.logger.Info("in get job handler")
+	return api.GetJobOK{}
+}
+
+func (h *JobHandler) CreateJob(ctx context.Context, req api.CreateJobReq) (api.CreateJobRes, error) {
+	h.svc.logger.Info("in create job handler")
+	return api.CreateJobCreated{}
 }
 
 func (h *JobHandler) DeleteJob(ctx context.Context, params api.DeleteJobParams) (api.DeleteJobRes, error) {
+	h.svc.logger.Info("in delete job handler")
+	return api.DeleteJobNoContent{}
 }

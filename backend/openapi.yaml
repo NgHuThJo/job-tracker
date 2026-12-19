@@ -589,11 +589,11 @@ components:
     # Contact data types
     OutreachMethod:
       type: string
-      enum: [linkedIn, email, phone, referral, other]
+      enum: [linkedin, email, phone, referral, other]
       description: Recruiter outreach method
     ResponseStatus:
       type: string
-      enum: [noResponse, responded, scheduled, notInterested]
+      enum: [no_response, responded, scheduled, not_interested]
       description: Recruiter response status
     # Interview data types
     Round:
