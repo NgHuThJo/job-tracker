@@ -13,7 +13,34 @@ type UnimplementedHandler struct{}
 
 var _ Handler = UnimplementedHandler{}
 
-// CreateUser implements CreateUser operation.
+// CreateContact implements createContact operation.
+//
+// Create new recruiter contact.
+//
+// POST /contacts
+func (UnimplementedHandler) CreateContact(ctx context.Context) (r *CreateContactCreated, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
+// CreateInterview implements createInterview operation.
+//
+// Create new interview.
+//
+// POST /interviews
+func (UnimplementedHandler) CreateInterview(ctx context.Context, req *CreateInterviewReq) (r CreateInterviewRes, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
+// CreateJob implements createJob operation.
+//
+// Create new job offer.
+//
+// POST /jobs
+func (UnimplementedHandler) CreateJob(ctx context.Context, req *CreateJobReq) (r CreateJobRes, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
+// CreateUser implements createUser operation.
 //
 // Create new user account, with name, email and password.
 //
@@ -22,7 +49,25 @@ func (UnimplementedHandler) CreateUser(ctx context.Context, req *CreateUserReq) 
 	return r, ht.ErrNotImplemented
 }
 
-// DeleteJob implements DeleteJob operation.
+// DeleteContact implements deleteContact operation.
+//
+// Delete specific contact.
+//
+// DELETE /contacts/{id}
+func (UnimplementedHandler) DeleteContact(ctx context.Context, params DeleteContactParams) (r DeleteContactRes, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
+// DeleteInterview implements deleteInterview operation.
+//
+// Delete specific interview.
+//
+// DELETE /interviews/{id}
+func (UnimplementedHandler) DeleteInterview(ctx context.Context, params DeleteInterviewParams) (r DeleteInterviewRes, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
+// DeleteJob implements deleteJob operation.
 //
 // Delete specific job application.
 //
@@ -31,18 +76,45 @@ func (UnimplementedHandler) DeleteJob(ctx context.Context, params DeleteJobParam
 	return r, ht.ErrNotImplemented
 }
 
-// GetJob implements GetJob operation.
+// DeleteUser implements deleteUser operation.
 //
-// A specific job.
+// Delete specific user with routeID.
+//
+// DELETE /users/{id}
+func (UnimplementedHandler) DeleteUser(ctx context.Context, params DeleteUserParams) (r DeleteUserRes, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
+// GetContact implements getContact operation.
+//
+// Get specific contact.
+//
+// GET /contacts/{id}
+func (UnimplementedHandler) GetContact(ctx context.Context, params GetContactParams) (r GetContactRes, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
+// GetInterview implements getInterview operation.
+//
+// Get specific interview.
+//
+// GET /interviews/{id}
+func (UnimplementedHandler) GetInterview(ctx context.Context, params GetInterviewParams) (r GetInterviewRes, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
+// GetJob implements getJob operation.
+//
+// Get a specific job.
 //
 // GET /jobs/{id}
 func (UnimplementedHandler) GetJob(ctx context.Context, params GetJobParams) (r GetJobRes, _ error) {
 	return r, ht.ErrNotImplemented
 }
 
-// GetUser implements GetUser operation.
+// GetUser implements getUser operation.
 //
-// Get a specific user.
+// Get a specific user, including id, name and email.
 //
 // GET /users/{id}
 func (UnimplementedHandler) GetUser(ctx context.Context, params GetUserParams) (r GetUserRes, _ error) {

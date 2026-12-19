@@ -40,10 +40,8 @@ paths:
           application/json:
             schema:
               type: object
-              required: [id, name, email, password]
+              required: [name, email, password]
               properties:
-                id:
-                  $ref: "#/components/schemas/NumericId"
                 name:
                   $ref: "#/components/schemas/NonEmptyString"
                 email:
@@ -51,13 +49,12 @@ paths:
                 password:
                   $ref: "#/components/schemas/Password"
               example:
-                id: 1
                 name: JohnDoe
                 email: email@gmail.com
                 password: password
       responses:
         "201":
-          description: GetUserCreated JSON payload
+          description: GetUserCreated JSON response payload
           content:
             application/json:
               schema:
@@ -83,9 +80,9 @@ paths:
       - $ref: "#/components/parameters/RouteId"
     get:
       operationId: getUser
-      summary: Get a user
+      summary: Get a specific user
       description: >
-        Get a specific user
+        Get a specific user, including id, name and email
       tags: [Users]
       responses:
         "200":
@@ -103,25 +100,78 @@ paths:
           $ref: "#/components/responses/NotFound"
         default:
           $ref: "#/components/responses/BadRequest"
-  # Job endpoints
-  /jobs/{id}:
-    parameters:
-      - $ref: "#/components/parameters/RouteId"
-    get:
-      operationId: GetJob
-      summary: Get a job
+    delete:
+      operationId: deleteUser
+      summary: Delete user
       description: >
-        A specific job
-      tags: [Jobs]
+        Delete specific user with routeID
+      tags: [Users]
       responses:
-        "200":
-          description: Job found
+        "204":
+          description: Deletion of user successful
+        "404":
+          $ref: "#/components/responses/NotFound"
+        default:
+          $ref: "#/components/responses/BadRequest"
+  # Job endpoints
+  /jobs:
+    post:
+      operationId: createJob
+      summary: Create job
+      description: >
+        Create new job offer
+      tags: [Jobs]
+      requestBody:
+        description: >
+          Create job request JSON payload
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [userId, company, role, status, dateApplied]
+              properties:
+                userId:
+                  $ref: "#/components/schemas/NumericId"
+                company:
+                  $ref: "#/components/schemas/NonEmptyString"
+                role:
+                  $ref: "#/components/schemas/NonEmptyString"
+                status:
+                  $ref: "#/components/schemas/JobStatus"
+                dateApplied:
+                  $ref: "#/components/schemas/Date"
+                deadline:
+                  $ref: "#/components/schemas/Date"
+                notes:
+                  $ref: "#/components/schemas/EmptyStringDefault"
+                url:
+                  $ref: "#/components/schemas/URI"
+                salaryMin:
+                  $ref: "#/components/schemas/Salary"
+                salaryMax:
+                  $ref: "#/components/schemas/Salary"
+      responses:
+        "201":
+          description: Job created
           content:
             application/json:
               schema:
                 type: object
-                # Provide default values only for optional values
-                required: [id, userId, company, role, status, dateApplied]
+                required:
+                  [
+                    id,
+                    userId,
+                    company,
+                    role,
+                    status,
+                    dateApplied,
+                    deadline,
+                    notes,
+                    url,
+                    salaryMin,
+                    salaryMax,
+                  ]
                 properties:
                   id:
                     $ref: "#/components/schemas/NumericId"
@@ -132,8 +182,7 @@ paths:
                   role:
                     $ref: "#/components/schemas/NonEmptyString"
                   status:
-                    type: string
-                    enum: [wishlist, applied, interview, offer, rejected]
+                    $ref: "#/components/schemas/JobStatus"
                   dateApplied:
                     $ref: "#/components/schemas/Date"
                   deadline:
@@ -141,31 +190,92 @@ paths:
                   notes:
                     $ref: "#/components/schemas/EmptyStringDefault"
                   url:
-                    type: string
-                    format: uri
+                    $ref: "#/components/schemas/URI"
+                  salaryMin:
+                    $ref: "#/components/schemas/Salary"
+                  salaryMax:
+                    $ref: "#/components/schemas/Salary"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        default:
+          $ref: "#/components/responses/BadRequest"
+  /jobs/{id}:
+    parameters:
+      - $ref: "#/components/parameters/RouteId"
+    get:
+      operationId: getJob
+      summary: Get a job
+      description: >
+        Get a specific job
+      tags: [Jobs]
+      responses:
+        "200":
+          description: Job found
+          content:
+            application/json:
+              schema:
+                type: object
+                # Provide default values only for optional values
+                required:
+                  [
+                    id,
+                    userId,
+                    company,
+                    role,
+                    status,
+                    dateApplied,
+                    deadline,
+                    notes,
+                    url,
+                    salaryMin,
+                    salaryMax,
+                  ]
+                properties:
+                  id:
+                    $ref: "#/components/schemas/NumericId"
+                  userId:
+                    $ref: "#/components/schemas/NumericId"
+                  company:
+                    $ref: "#/components/schemas/NonEmptyString"
+                  role:
+                    $ref: "#/components/schemas/NonEmptyString"
+                  status:
+                    $ref: "#/components/schemas/JobStatus"
+                  dateApplied:
+                    $ref: "#/components/schemas/Date"
+                  deadline:
+                    $ref: "#/components/schemas/Date"
+                  notes:
+                    $ref: "#/components/schemas/EmptyStringDefault"
+                  url:
+                    $ref: "#/components/schemas/URI"
                   salaryMin:
                     allOf:
-                      - $ref: "#/components/schemas/NonNegativeInteger"
+                      - $ref: "#/components/schemas/Salary"
                       - default: 0
-                        format: int64
                   salaryMax:
                     allOf:
-                      - $ref: "#/components/schemas/NonNegativeInteger"
+                      - $ref: "#/components/schemas/Salary"
                       - default: 0
                         format: int64
-                        example:
-                          id: 1
-                          userId: 1
-                          company: companyname
-                          role: rolename
-                          status: wishlist
-                          dateApplied: 2026-01-01
+                example:
+                  id: 1
+                  userId: 1
+                  company: companyname
+                  role: rolename
+                  status: wishlist
+                  dateApplied: "2026-01-01"
+                  deadline: "2026-02-02"
+                  notes: some random notes
+                  url: https://somerandomdomain.com:8080
+                  salaryMin: 20000
+                  salaryMax: 40000
         "404":
           $ref: "#/components/responses/NotFound"
         default:
           $ref: "#/components/responses/BadRequest"
     delete:
-      operationId: DeleteJob
+      operationId: deleteJob
       summary: Delete job
       description: Delete specific job application
       tags: [Jobs]
@@ -176,117 +286,244 @@ paths:
           $ref: "#/components/responses/NotFound"
         default:
           $ref: "#/components/responses/BadRequest"
+  # Interview endpoints
+  /interviews:
+    post:
+      operationId: createInterview
+      summary: Create interview
+      description: >
+        Create new interview
+      tags: [Interviews]
+      requestBody:
+        description: >
+          Create interview request JSON payload
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [jobId, round, outcome]
+              properties:
+                jobId:
+                  $ref: "#/components/schemas/NumericId"
+                round:
+                  $ref: "#/components/schemas/Round"
+                notes:
+                  $ref: "#/components/schemas/EmptyStringDefault"
+                outcome:
+                  $ref: "#/components/schemas/Outcome"
+            example:
+              jobId: 1
+              round: onsite
+              notes: some random notes
+              outcome: pending
+      responses:
+        "201":
+          description: Interview created
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [id, jobId, round, scheduledDate, notes, outcome]
+                properties:
+                  id:
+                    $ref: "#/components/schemas/NumericId"
+                  jobId:
+                    $ref: "#/components/schemas/NumericId"
+                  round:
+                    $ref: "#/components/schemas/Round"
+                  scheduledDate:
+                    $ref: "#/components/schemas/Date"
+                  notes:
+                    $ref: "#/components/schemas/EmptyStringDefault"
+                  outcome:
+                    $ref: "#/components/schemas/Outcome"
+              example:
+                id: 1
+                jobId: 1
+                round: onsite
+                scheduledDate: "2026-01-01"
+                notes: some random notes
+                outcome: pending
+        "404":
+          $ref: "#/components/responses/NotFound"
+        default:
+          $ref: "#/components/responses/BadRequest"
+  /interviews/{id}:
+    parameters:
+      - $ref: "#/components/parameters/RouteId"
+    get:
+      operationId: getInterview
+      summary: Get interview
+      description: >
+        Get specific interview
+      tags: [Interviews]
+      responses:
+        "200":
+          description: Interview found
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [id, jobId, round, scheduledDate, notes, outcome]
+                properties:
+                  id:
+                    $ref: "#/components/schemas/NumericId"
+                  jobId:
+                    $ref: "#/components/schemas/NumericId"
+                  round:
+                    $ref: "#/components/schemas/Round"
+                  scheduledDate:
+                    $ref: "#/components/schemas/Date"
+                  notes:
+                    $ref: "#/components/schemas/EmptyStringDefault"
+                  outcome:
+                    $ref: "#/components/schemas/Outcome"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        default:
+          $ref: "#/components/responses/BadRequest"
+    delete:
+      operationId: deleteInterview
+      summary: Delete interview
+      description: >
+        Delete specific interview
+      tags: [Interviews]
+      responses:
+        "204":
+          description: Interview successfully deleted
+        "404":
+          $ref: "#/components/responses/NotFound"
+        default:
+          $ref: "#/components/responses/BadRequest"
+
+  /contacts:
+    post:
+      operationId: createContact
+      summary: Create contact
+      description: >
+        Create new recruiter contact
+      tags: [Contacts]
+      responses:
+        "201":
+          description: Contact created
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  [
+                    id,
+                    jobId,
+                    name,
+                    role,
+                    outreachMethod,
+                    outreachDate,
+                    responseStatus,
+                    followupDate,
+                    notes,
+                  ]
+                properties:
+                  id:
+                    $ref: "#/components/schemas/NumericId"
+                  name:
+                    $ref: "#/components/schemas/NonEmptyString"
+                  role:
+                    $ref: "#/components/schemas/NonEmptyString"
+                  outreachMethod:
+                    $ref: "#/components/schemas/OutreachMethod"
+                  outreachDate:
+                    $ref: "#/components/schemas/Date"
+                  responseStatus:
+                    $ref: "#/components/schemas/ResponseStatus"
+                  followupDate:
+                    $ref: "#/components/schemas/Date"
+                  notes:
+                    $ref: "#/components/schemas/EmptyStringDefault"
+        default:
+          $ref: "#/components/responses/BadRequest"
+  /contacts/{id}:
+    parameters:
+      - $ref: "#/components/parameters/RouteId"
+    get:
+      operationId: getContact
+      summary: Get contact
+      description: Get specific contact
+      tags: [Contacts]
+      responses:
+        "200":
+          description: >
+            Contact found
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  [
+                    id,
+                    jobId,
+                    name,
+                    outreachMethod,
+                    role,
+                    outreachDate,
+                    followupDate,
+                    createdAt,
+                    responseStatus,
+                    notes,
+                  ]
+                properties:
+                  id:
+                    $ref: "#/components/schemas/NumericId"
+                  jobId:
+                    $ref: "#/components/schemas/NumericId"
+                  name:
+                    $ref: "#/components/schemas/EmptyStringDefault"
+                  outreachMethod:
+                    $ref: "#/components/schemas/OutreachMethod"
+                  role:
+                    $ref: "#/components/schemas/NonEmptyString"
+                  outreachDate:
+                    $ref: "#/components/schemas/Date"
+                  followupDate:
+                    $ref: "#/components/schemas/Date"
+                  createdAt:
+                    $ref: "#/components/schemas/Date"
+                  responseStatus:
+                    $ref: "#/components/schemas/ResponseStatus"
+                  notes:
+                    $ref: "#/components/schemas/EmptyStringDefault"
+              example:
+                id: 1
+                jobId: 1
+                name: somename
+                outreachMethod: email
+                role: somerole
+                outreachDate: "2026-01-01"
+                followupDate: "2026-02-02"
+                createdAt: "2026-01-01"
+                responseStatus: responded
+                notes: some random notes
+        "404":
+          $ref: "#/components/responses/NotFound"
+        default:
+          $ref: "#/components/responses/BadRequest"
+    delete:
+      operationId: deleteContact
+      summary: Delete contact
+      description: >
+        Delete specific contact
+      tags: [Contacts]
+      responses:
+        "204":
+          description: Contact successfully deleted
+        "404":
+          $ref: "#/components/responses/NotFound"
+        default:
+          $ref: "#/components/responses/BadRequest"
 
 # Reusable objects such as schemas, error types, request bodies...
 components:
   schemas:
-    # Core models
-    # User:
-    #   type: object
-    #   description: User account
-    #   additionalProperties: false
-    #   required: [id, email]
-    #   properties:
-    #     id:
-    #       allOf:
-    #         - $ref: "#/components/schemas/NumericId"
-    #         - readOnly: true
-    #     email:
-    #       $ref: "#/components/schemas/Email"
-    #     name:
-    #       $ref: "#/components/schemas/NonEmptyString"
-    #   example:
-    #     id: 1
-    #     email: youremail@gmail.com
-    #     name: JohnDoe
-    Job:
-      type: object
-      description: Job related info
-      # Provide default values only for optional values
-      required: [id, userId, company, role, status, dateApplied]
-      properties:
-        id:
-          allOf:
-            - $ref: "#/components/schemas/NumericId"
-            - readOnly: true
-        userId:
-          $ref: "#/components/schemas/NumericId"
-        company:
-          $ref: "#/components/schemas/NonEmptyString"
-        role:
-          $ref: "#/components/schemas/NonEmptyString"
-        status:
-          type: string
-          enum: [wishlist, applied, interview, offer, rejected]
-        dateApplied:
-          $ref: "#/components/schemas/Date"
-        deadline:
-          $ref: "#/components/schemas/Date"
-        notes:
-          $ref: "#/components/schemas/EmptyStringDefault"
-        url:
-          type: string
-          format: uri
-        salaryMin:
-          allOf:
-            - $ref: "#/components/schemas/NonNegativeInteger"
-            - default: 0
-              format: int64
-        salaryMax:
-          allOf:
-            - $ref: "#/components/schemas/NonNegativeInteger"
-            - default: 0
-              format: int64
-    Interview:
-      type: object
-      description: Interview related info
-      required: [id, jobId, round]
-      properties:
-        id:
-          allOf:
-            - $ref: "#/components/schemas/NumericId"
-            - readOnly: true
-        jobId:
-          $ref: "#/components/schemas/NumericId"
-        round:
-          type: string
-          enum: ["phone_screen", "technical", "onsite", "final"]
-        scheduledDate:
-          $ref: "#/components/schemas/Date"
-        notes:
-          $ref: "#/components/schemas/EmptyStringDefault"
-        outcome:
-          type: string
-          enum: [pending, passed, failed]
-          default: pending
-    Contact:
-      type: object
-      description: Job related contact
-      required: [id, jobId, name, outreachMethod]
-      properties:
-        id:
-          allOf:
-            - $ref: "#/components/schemas/NumericId"
-            - readOnly: true
-        jobId:
-          $ref: "#/components/schemas/NumericId"
-        name:
-          $ref: "#/components/schemas/NonEmptyString"
-        outreachMethod:
-          type: string
-          enum: [linkedIn, email, phone, referral, other]
-        role:
-          $ref: "#/components/schemas/EmptyStringDefault"
-        outreachDate:
-          $ref: "#/components/schemas/Date"
-        responseStatus:
-          type: string
-          enum: [noResponse, responded, scheduled, notInterested]
-          default: noResponse
-        followupDate:
-          $ref: "#/components/schemas/Date"
-        notes:
-          $ref: "#/components/schemas/EmptyStringDefault"
     # Primitives
     HTTPError:
       type: object
@@ -295,6 +532,7 @@ components:
       properties:
         code:
           type: integer
+          example: 200
         message:
           $ref: "#/components/schemas/NonEmptyString"
       example:
@@ -305,14 +543,14 @@ components:
       format: int64
       description: Unique numeric ID
       minimum: 1
+    URI:
+      type: string
+      description: Any URL/URI
+      format: uri
     Date:
       type: string
       format: date
       description: Date without time in ISO 8601 format
-    # Timestamp:
-    #   type: string
-    #   format: date-time
-    #   description: Datetime in ISO 8601 format
     NonEmptyString:
       type: string
       description: Nonempty string
@@ -326,6 +564,7 @@ components:
       description: Non-negative integer
       minimum: 0
     Password:
+      type: string
       description: Password
       minLength: 8
     Email:
@@ -336,6 +575,37 @@ components:
           # Always wrap regex patterns in single quotes in YAML,
           # not double quotes; regex pattern is passed literally
           pattern: '.*\S.*'
+    # Job data types
+    JobStatus:
+      type: string
+      enum: [wishlist, applied, interview, offer, rejected]
+      description: Job application status
+    Salary:
+      description: Salary range
+      allOf:
+        - $ref: "#/components/schemas/NonNegativeInteger"
+        - format: int64
+          default: 0
+    # Contact data types
+    OutreachMethod:
+      type: string
+      enum: [linkedIn, email, phone, referral, other]
+      description: Recruiter outreach method
+    ResponseStatus:
+      type: string
+      enum: [noResponse, responded, scheduled, notInterested]
+      description: Recruiter response status
+    # Interview data types
+    Round:
+      type: string
+      description: >
+        Enum of interview scheduled
+      enum: ["phone_screen", "technical", "onsite", "final"]
+    Outcome:
+      type: string
+      description: >
+        Enum of interview outcome 
+      enum: [pending, passed, failed]
 
   parameters:
     RouteId:

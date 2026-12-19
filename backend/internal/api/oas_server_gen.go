@@ -8,27 +8,75 @@ import (
 
 // Handler handles operations described by OpenAPI v3 specification.
 type Handler interface {
-	// CreateUser implements CreateUser operation.
+	// CreateContact implements createContact operation.
+	//
+	// Create new recruiter contact.
+	//
+	// POST /contacts
+	CreateContact(ctx context.Context) (*CreateContactCreated, error)
+	// CreateInterview implements createInterview operation.
+	//
+	// Create new interview.
+	//
+	// POST /interviews
+	CreateInterview(ctx context.Context, req *CreateInterviewReq) (CreateInterviewRes, error)
+	// CreateJob implements createJob operation.
+	//
+	// Create new job offer.
+	//
+	// POST /jobs
+	CreateJob(ctx context.Context, req *CreateJobReq) (CreateJobRes, error)
+	// CreateUser implements createUser operation.
 	//
 	// Create new user account, with name, email and password.
 	//
 	// POST /users
 	CreateUser(ctx context.Context, req *CreateUserReq) (CreateUserRes, error)
-	// DeleteJob implements DeleteJob operation.
+	// DeleteContact implements deleteContact operation.
+	//
+	// Delete specific contact.
+	//
+	// DELETE /contacts/{id}
+	DeleteContact(ctx context.Context, params DeleteContactParams) (DeleteContactRes, error)
+	// DeleteInterview implements deleteInterview operation.
+	//
+	// Delete specific interview.
+	//
+	// DELETE /interviews/{id}
+	DeleteInterview(ctx context.Context, params DeleteInterviewParams) (DeleteInterviewRes, error)
+	// DeleteJob implements deleteJob operation.
 	//
 	// Delete specific job application.
 	//
 	// DELETE /jobs/{id}
 	DeleteJob(ctx context.Context, params DeleteJobParams) (DeleteJobRes, error)
-	// GetJob implements GetJob operation.
+	// DeleteUser implements deleteUser operation.
 	//
-	// A specific job.
+	// Delete specific user with routeID.
+	//
+	// DELETE /users/{id}
+	DeleteUser(ctx context.Context, params DeleteUserParams) (DeleteUserRes, error)
+	// GetContact implements getContact operation.
+	//
+	// Get specific contact.
+	//
+	// GET /contacts/{id}
+	GetContact(ctx context.Context, params GetContactParams) (GetContactRes, error)
+	// GetInterview implements getInterview operation.
+	//
+	// Get specific interview.
+	//
+	// GET /interviews/{id}
+	GetInterview(ctx context.Context, params GetInterviewParams) (GetInterviewRes, error)
+	// GetJob implements getJob operation.
+	//
+	// Get a specific job.
 	//
 	// GET /jobs/{id}
 	GetJob(ctx context.Context, params GetJobParams) (GetJobRes, error)
-	// GetUser implements GetUser operation.
+	// GetUser implements getUser operation.
 	//
-	// Get a specific user.
+	// Get a specific user, including id, name and email.
 	//
 	// GET /users/{id}
 	GetUser(ctx context.Context, params GetUserParams) (GetUserRes, error)

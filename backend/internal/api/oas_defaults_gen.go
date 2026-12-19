@@ -3,9 +3,69 @@
 package api
 
 // setDefaults set default value of fields.
-func (s *Job) setDefaults() {
+func (s *CreateContactCreated) setDefaults() {
+	{
+		val := string("")
+		s.Notes = EmptyStringDefault(val)
+	}
+}
+
+// setDefaults set default value of fields.
+func (s *CreateInterviewCreated) setDefaults() {
+	{
+		val := string("")
+		s.Notes = EmptyStringDefault(val)
+	}
+}
+
+// setDefaults set default value of fields.
+func (s *CreateInterviewReq) setDefaults() {
 	{
 		val := string("")
 		s.Notes.SetTo(EmptyStringDefault(val))
+	}
+}
+
+// setDefaults set default value of fields.
+func (s *CreateJobCreated) setDefaults() {
+	{
+		val := string("")
+		s.Notes = EmptyStringDefault(val)
+	}
+}
+
+// setDefaults set default value of fields.
+func (s *CreateJobReq) setDefaults() {
+	{
+		val := string("")
+		s.Notes.SetTo(EmptyStringDefault(val))
+	}
+}
+
+// setDefaults set default value of fields.
+func (s *GetContactOK) setDefaults() {
+	{
+		val := string("")
+		s.Name = EmptyStringDefault(val)
+	}
+	{
+		val := string("")
+		s.Notes = EmptyStringDefault(val)
+	}
+}
+
+// setDefaults set default value of fields.
+func (s *GetInterviewOK) setDefaults() {
+	{
+		val := string("")
+		s.Notes = EmptyStringDefault(val)
+	}
+}
+
+// setDefaults set default value of fields.
+func (s *GetJobOK) setDefaults() {
+	{
+		val := string("")
+		s.Notes = EmptyStringDefault(val)
 	}
 }

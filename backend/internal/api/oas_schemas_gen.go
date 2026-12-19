@@ -40,6 +40,454 @@ func (s *BadRequestStatusCode) SetResponse(val HTTPError) {
 	s.Response = val
 }
 
+type CreateContactCreated struct {
+	ID             NumericId          `json:"id"`
+	Name           NonEmptyString     `json:"name"`
+	Role           NonEmptyString     `json:"role"`
+	OutreachMethod OutreachMethod     `json:"outreachMethod"`
+	OutreachDate   Date               `json:"outreachDate"`
+	ResponseStatus ResponseStatus     `json:"responseStatus"`
+	FollowupDate   Date               `json:"followupDate"`
+	Notes          EmptyStringDefault `json:"notes"`
+}
+
+// GetID returns the value of ID.
+func (s *CreateContactCreated) GetID() NumericId {
+	return s.ID
+}
+
+// GetName returns the value of Name.
+func (s *CreateContactCreated) GetName() NonEmptyString {
+	return s.Name
+}
+
+// GetRole returns the value of Role.
+func (s *CreateContactCreated) GetRole() NonEmptyString {
+	return s.Role
+}
+
+// GetOutreachMethod returns the value of OutreachMethod.
+func (s *CreateContactCreated) GetOutreachMethod() OutreachMethod {
+	return s.OutreachMethod
+}
+
+// GetOutreachDate returns the value of OutreachDate.
+func (s *CreateContactCreated) GetOutreachDate() Date {
+	return s.OutreachDate
+}
+
+// GetResponseStatus returns the value of ResponseStatus.
+func (s *CreateContactCreated) GetResponseStatus() ResponseStatus {
+	return s.ResponseStatus
+}
+
+// GetFollowupDate returns the value of FollowupDate.
+func (s *CreateContactCreated) GetFollowupDate() Date {
+	return s.FollowupDate
+}
+
+// GetNotes returns the value of Notes.
+func (s *CreateContactCreated) GetNotes() EmptyStringDefault {
+	return s.Notes
+}
+
+// SetID sets the value of ID.
+func (s *CreateContactCreated) SetID(val NumericId) {
+	s.ID = val
+}
+
+// SetName sets the value of Name.
+func (s *CreateContactCreated) SetName(val NonEmptyString) {
+	s.Name = val
+}
+
+// SetRole sets the value of Role.
+func (s *CreateContactCreated) SetRole(val NonEmptyString) {
+	s.Role = val
+}
+
+// SetOutreachMethod sets the value of OutreachMethod.
+func (s *CreateContactCreated) SetOutreachMethod(val OutreachMethod) {
+	s.OutreachMethod = val
+}
+
+// SetOutreachDate sets the value of OutreachDate.
+func (s *CreateContactCreated) SetOutreachDate(val Date) {
+	s.OutreachDate = val
+}
+
+// SetResponseStatus sets the value of ResponseStatus.
+func (s *CreateContactCreated) SetResponseStatus(val ResponseStatus) {
+	s.ResponseStatus = val
+}
+
+// SetFollowupDate sets the value of FollowupDate.
+func (s *CreateContactCreated) SetFollowupDate(val Date) {
+	s.FollowupDate = val
+}
+
+// SetNotes sets the value of Notes.
+func (s *CreateContactCreated) SetNotes(val EmptyStringDefault) {
+	s.Notes = val
+}
+
+type CreateInterviewCreated struct {
+	ID            NumericId          `json:"id"`
+	JobId         NumericId          `json:"jobId"`
+	Round         Round              `json:"round"`
+	ScheduledDate Date               `json:"scheduledDate"`
+	Notes         EmptyStringDefault `json:"notes"`
+	Outcome       Outcome            `json:"outcome"`
+}
+
+// GetID returns the value of ID.
+func (s *CreateInterviewCreated) GetID() NumericId {
+	return s.ID
+}
+
+// GetJobId returns the value of JobId.
+func (s *CreateInterviewCreated) GetJobId() NumericId {
+	return s.JobId
+}
+
+// GetRound returns the value of Round.
+func (s *CreateInterviewCreated) GetRound() Round {
+	return s.Round
+}
+
+// GetScheduledDate returns the value of ScheduledDate.
+func (s *CreateInterviewCreated) GetScheduledDate() Date {
+	return s.ScheduledDate
+}
+
+// GetNotes returns the value of Notes.
+func (s *CreateInterviewCreated) GetNotes() EmptyStringDefault {
+	return s.Notes
+}
+
+// GetOutcome returns the value of Outcome.
+func (s *CreateInterviewCreated) GetOutcome() Outcome {
+	return s.Outcome
+}
+
+// SetID sets the value of ID.
+func (s *CreateInterviewCreated) SetID(val NumericId) {
+	s.ID = val
+}
+
+// SetJobId sets the value of JobId.
+func (s *CreateInterviewCreated) SetJobId(val NumericId) {
+	s.JobId = val
+}
+
+// SetRound sets the value of Round.
+func (s *CreateInterviewCreated) SetRound(val Round) {
+	s.Round = val
+}
+
+// SetScheduledDate sets the value of ScheduledDate.
+func (s *CreateInterviewCreated) SetScheduledDate(val Date) {
+	s.ScheduledDate = val
+}
+
+// SetNotes sets the value of Notes.
+func (s *CreateInterviewCreated) SetNotes(val EmptyStringDefault) {
+	s.Notes = val
+}
+
+// SetOutcome sets the value of Outcome.
+func (s *CreateInterviewCreated) SetOutcome(val Outcome) {
+	s.Outcome = val
+}
+
+func (*CreateInterviewCreated) createInterviewRes() {}
+
+type CreateInterviewReq struct {
+	JobId   NumericId             `json:"jobId"`
+	Round   Round                 `json:"round"`
+	Notes   OptEmptyStringDefault `json:"notes"`
+	Outcome Outcome               `json:"outcome"`
+}
+
+// GetJobId returns the value of JobId.
+func (s *CreateInterviewReq) GetJobId() NumericId {
+	return s.JobId
+}
+
+// GetRound returns the value of Round.
+func (s *CreateInterviewReq) GetRound() Round {
+	return s.Round
+}
+
+// GetNotes returns the value of Notes.
+func (s *CreateInterviewReq) GetNotes() OptEmptyStringDefault {
+	return s.Notes
+}
+
+// GetOutcome returns the value of Outcome.
+func (s *CreateInterviewReq) GetOutcome() Outcome {
+	return s.Outcome
+}
+
+// SetJobId sets the value of JobId.
+func (s *CreateInterviewReq) SetJobId(val NumericId) {
+	s.JobId = val
+}
+
+// SetRound sets the value of Round.
+func (s *CreateInterviewReq) SetRound(val Round) {
+	s.Round = val
+}
+
+// SetNotes sets the value of Notes.
+func (s *CreateInterviewReq) SetNotes(val OptEmptyStringDefault) {
+	s.Notes = val
+}
+
+// SetOutcome sets the value of Outcome.
+func (s *CreateInterviewReq) SetOutcome(val Outcome) {
+	s.Outcome = val
+}
+
+type CreateJobCreated struct {
+	ID          NumericId          `json:"id"`
+	UserId      NumericId          `json:"userId"`
+	Company     NonEmptyString     `json:"company"`
+	Role        NonEmptyString     `json:"role"`
+	Status      JobStatus          `json:"status"`
+	DateApplied Date               `json:"dateApplied"`
+	Deadline    Date               `json:"deadline"`
+	Notes       EmptyStringDefault `json:"notes"`
+	URL         URI                `json:"url"`
+	SalaryMin   Salary             `json:"salaryMin"`
+	SalaryMax   Salary             `json:"salaryMax"`
+}
+
+// GetID returns the value of ID.
+func (s *CreateJobCreated) GetID() NumericId {
+	return s.ID
+}
+
+// GetUserId returns the value of UserId.
+func (s *CreateJobCreated) GetUserId() NumericId {
+	return s.UserId
+}
+
+// GetCompany returns the value of Company.
+func (s *CreateJobCreated) GetCompany() NonEmptyString {
+	return s.Company
+}
+
+// GetRole returns the value of Role.
+func (s *CreateJobCreated) GetRole() NonEmptyString {
+	return s.Role
+}
+
+// GetStatus returns the value of Status.
+func (s *CreateJobCreated) GetStatus() JobStatus {
+	return s.Status
+}
+
+// GetDateApplied returns the value of DateApplied.
+func (s *CreateJobCreated) GetDateApplied() Date {
+	return s.DateApplied
+}
+
+// GetDeadline returns the value of Deadline.
+func (s *CreateJobCreated) GetDeadline() Date {
+	return s.Deadline
+}
+
+// GetNotes returns the value of Notes.
+func (s *CreateJobCreated) GetNotes() EmptyStringDefault {
+	return s.Notes
+}
+
+// GetURL returns the value of URL.
+func (s *CreateJobCreated) GetURL() URI {
+	return s.URL
+}
+
+// GetSalaryMin returns the value of SalaryMin.
+func (s *CreateJobCreated) GetSalaryMin() Salary {
+	return s.SalaryMin
+}
+
+// GetSalaryMax returns the value of SalaryMax.
+func (s *CreateJobCreated) GetSalaryMax() Salary {
+	return s.SalaryMax
+}
+
+// SetID sets the value of ID.
+func (s *CreateJobCreated) SetID(val NumericId) {
+	s.ID = val
+}
+
+// SetUserId sets the value of UserId.
+func (s *CreateJobCreated) SetUserId(val NumericId) {
+	s.UserId = val
+}
+
+// SetCompany sets the value of Company.
+func (s *CreateJobCreated) SetCompany(val NonEmptyString) {
+	s.Company = val
+}
+
+// SetRole sets the value of Role.
+func (s *CreateJobCreated) SetRole(val NonEmptyString) {
+	s.Role = val
+}
+
+// SetStatus sets the value of Status.
+func (s *CreateJobCreated) SetStatus(val JobStatus) {
+	s.Status = val
+}
+
+// SetDateApplied sets the value of DateApplied.
+func (s *CreateJobCreated) SetDateApplied(val Date) {
+	s.DateApplied = val
+}
+
+// SetDeadline sets the value of Deadline.
+func (s *CreateJobCreated) SetDeadline(val Date) {
+	s.Deadline = val
+}
+
+// SetNotes sets the value of Notes.
+func (s *CreateJobCreated) SetNotes(val EmptyStringDefault) {
+	s.Notes = val
+}
+
+// SetURL sets the value of URL.
+func (s *CreateJobCreated) SetURL(val URI) {
+	s.URL = val
+}
+
+// SetSalaryMin sets the value of SalaryMin.
+func (s *CreateJobCreated) SetSalaryMin(val Salary) {
+	s.SalaryMin = val
+}
+
+// SetSalaryMax sets the value of SalaryMax.
+func (s *CreateJobCreated) SetSalaryMax(val Salary) {
+	s.SalaryMax = val
+}
+
+func (*CreateJobCreated) createJobRes() {}
+
+type CreateJobReq struct {
+	UserId      NumericId             `json:"userId"`
+	Company     NonEmptyString        `json:"company"`
+	Role        NonEmptyString        `json:"role"`
+	Status      JobStatus             `json:"status"`
+	DateApplied Date                  `json:"dateApplied"`
+	Deadline    OptDate               `json:"deadline"`
+	Notes       OptEmptyStringDefault `json:"notes"`
+	URL         OptURI                `json:"url"`
+	SalaryMin   OptSalary             `json:"salaryMin"`
+	SalaryMax   OptSalary             `json:"salaryMax"`
+}
+
+// GetUserId returns the value of UserId.
+func (s *CreateJobReq) GetUserId() NumericId {
+	return s.UserId
+}
+
+// GetCompany returns the value of Company.
+func (s *CreateJobReq) GetCompany() NonEmptyString {
+	return s.Company
+}
+
+// GetRole returns the value of Role.
+func (s *CreateJobReq) GetRole() NonEmptyString {
+	return s.Role
+}
+
+// GetStatus returns the value of Status.
+func (s *CreateJobReq) GetStatus() JobStatus {
+	return s.Status
+}
+
+// GetDateApplied returns the value of DateApplied.
+func (s *CreateJobReq) GetDateApplied() Date {
+	return s.DateApplied
+}
+
+// GetDeadline returns the value of Deadline.
+func (s *CreateJobReq) GetDeadline() OptDate {
+	return s.Deadline
+}
+
+// GetNotes returns the value of Notes.
+func (s *CreateJobReq) GetNotes() OptEmptyStringDefault {
+	return s.Notes
+}
+
+// GetURL returns the value of URL.
+func (s *CreateJobReq) GetURL() OptURI {
+	return s.URL
+}
+
+// GetSalaryMin returns the value of SalaryMin.
+func (s *CreateJobReq) GetSalaryMin() OptSalary {
+	return s.SalaryMin
+}
+
+// GetSalaryMax returns the value of SalaryMax.
+func (s *CreateJobReq) GetSalaryMax() OptSalary {
+	return s.SalaryMax
+}
+
+// SetUserId sets the value of UserId.
+func (s *CreateJobReq) SetUserId(val NumericId) {
+	s.UserId = val
+}
+
+// SetCompany sets the value of Company.
+func (s *CreateJobReq) SetCompany(val NonEmptyString) {
+	s.Company = val
+}
+
+// SetRole sets the value of Role.
+func (s *CreateJobReq) SetRole(val NonEmptyString) {
+	s.Role = val
+}
+
+// SetStatus sets the value of Status.
+func (s *CreateJobReq) SetStatus(val JobStatus) {
+	s.Status = val
+}
+
+// SetDateApplied sets the value of DateApplied.
+func (s *CreateJobReq) SetDateApplied(val Date) {
+	s.DateApplied = val
+}
+
+// SetDeadline sets the value of Deadline.
+func (s *CreateJobReq) SetDeadline(val OptDate) {
+	s.Deadline = val
+}
+
+// SetNotes sets the value of Notes.
+func (s *CreateJobReq) SetNotes(val OptEmptyStringDefault) {
+	s.Notes = val
+}
+
+// SetURL sets the value of URL.
+func (s *CreateJobReq) SetURL(val OptURI) {
+	s.URL = val
+}
+
+// SetSalaryMin sets the value of SalaryMin.
+func (s *CreateJobReq) SetSalaryMin(val OptSalary) {
+	s.SalaryMin = val
+}
+
+// SetSalaryMax sets the value of SalaryMax.
+func (s *CreateJobReq) SetSalaryMax(val OptSalary) {
+	s.SalaryMax = val
+}
+
 type CreateUserCreated struct {
 	ID    NumericId      `json:"id"`
 	Name  NonEmptyString `json:"name"`
@@ -81,7 +529,7 @@ func (*CreateUserCreated) createUserRes() {}
 type CreateUserReq struct {
 	Name     NonEmptyString `json:"name"`
 	Email    Email          `json:"email"`
-	Password string         `json:"password"`
+	Password Password       `json:"password"`
 }
 
 // GetName returns the value of Name.
@@ -95,7 +543,7 @@ func (s *CreateUserReq) GetEmail() Email {
 }
 
 // GetPassword returns the value of Password.
-func (s *CreateUserReq) GetPassword() string {
+func (s *CreateUserReq) GetPassword() Password {
 	return s.Password
 }
 
@@ -110,20 +558,351 @@ func (s *CreateUserReq) SetEmail(val Email) {
 }
 
 // SetPassword sets the value of Password.
-func (s *CreateUserReq) SetPassword(val string) {
+func (s *CreateUserReq) SetPassword(val Password) {
 	s.Password = val
 }
 
 type Date time.Time
+
+// DeleteContactNoContent is response for DeleteContact operation.
+type DeleteContactNoContent struct{}
+
+func (*DeleteContactNoContent) deleteContactRes() {}
+
+// DeleteInterviewNoContent is response for DeleteInterview operation.
+type DeleteInterviewNoContent struct{}
+
+func (*DeleteInterviewNoContent) deleteInterviewRes() {}
 
 // DeleteJobNoContent is response for DeleteJob operation.
 type DeleteJobNoContent struct{}
 
 func (*DeleteJobNoContent) deleteJobRes() {}
 
+// DeleteUserNoContent is response for DeleteUser operation.
+type DeleteUserNoContent struct{}
+
+func (*DeleteUserNoContent) deleteUserRes() {}
+
 type Email string
 
 type EmptyStringDefault string
+
+type GetContactOK struct {
+	ID             NumericId          `json:"id"`
+	JobId          NumericId          `json:"jobId"`
+	Name           EmptyStringDefault `json:"name"`
+	OutreachMethod OutreachMethod     `json:"outreachMethod"`
+	Role           NonEmptyString     `json:"role"`
+	OutreachDate   Date               `json:"outreachDate"`
+	FollowupDate   Date               `json:"followupDate"`
+	CreatedAt      Date               `json:"createdAt"`
+	ResponseStatus ResponseStatus     `json:"responseStatus"`
+	Notes          EmptyStringDefault `json:"notes"`
+}
+
+// GetID returns the value of ID.
+func (s *GetContactOK) GetID() NumericId {
+	return s.ID
+}
+
+// GetJobId returns the value of JobId.
+func (s *GetContactOK) GetJobId() NumericId {
+	return s.JobId
+}
+
+// GetName returns the value of Name.
+func (s *GetContactOK) GetName() EmptyStringDefault {
+	return s.Name
+}
+
+// GetOutreachMethod returns the value of OutreachMethod.
+func (s *GetContactOK) GetOutreachMethod() OutreachMethod {
+	return s.OutreachMethod
+}
+
+// GetRole returns the value of Role.
+func (s *GetContactOK) GetRole() NonEmptyString {
+	return s.Role
+}
+
+// GetOutreachDate returns the value of OutreachDate.
+func (s *GetContactOK) GetOutreachDate() Date {
+	return s.OutreachDate
+}
+
+// GetFollowupDate returns the value of FollowupDate.
+func (s *GetContactOK) GetFollowupDate() Date {
+	return s.FollowupDate
+}
+
+// GetCreatedAt returns the value of CreatedAt.
+func (s *GetContactOK) GetCreatedAt() Date {
+	return s.CreatedAt
+}
+
+// GetResponseStatus returns the value of ResponseStatus.
+func (s *GetContactOK) GetResponseStatus() ResponseStatus {
+	return s.ResponseStatus
+}
+
+// GetNotes returns the value of Notes.
+func (s *GetContactOK) GetNotes() EmptyStringDefault {
+	return s.Notes
+}
+
+// SetID sets the value of ID.
+func (s *GetContactOK) SetID(val NumericId) {
+	s.ID = val
+}
+
+// SetJobId sets the value of JobId.
+func (s *GetContactOK) SetJobId(val NumericId) {
+	s.JobId = val
+}
+
+// SetName sets the value of Name.
+func (s *GetContactOK) SetName(val EmptyStringDefault) {
+	s.Name = val
+}
+
+// SetOutreachMethod sets the value of OutreachMethod.
+func (s *GetContactOK) SetOutreachMethod(val OutreachMethod) {
+	s.OutreachMethod = val
+}
+
+// SetRole sets the value of Role.
+func (s *GetContactOK) SetRole(val NonEmptyString) {
+	s.Role = val
+}
+
+// SetOutreachDate sets the value of OutreachDate.
+func (s *GetContactOK) SetOutreachDate(val Date) {
+	s.OutreachDate = val
+}
+
+// SetFollowupDate sets the value of FollowupDate.
+func (s *GetContactOK) SetFollowupDate(val Date) {
+	s.FollowupDate = val
+}
+
+// SetCreatedAt sets the value of CreatedAt.
+func (s *GetContactOK) SetCreatedAt(val Date) {
+	s.CreatedAt = val
+}
+
+// SetResponseStatus sets the value of ResponseStatus.
+func (s *GetContactOK) SetResponseStatus(val ResponseStatus) {
+	s.ResponseStatus = val
+}
+
+// SetNotes sets the value of Notes.
+func (s *GetContactOK) SetNotes(val EmptyStringDefault) {
+	s.Notes = val
+}
+
+func (*GetContactOK) getContactRes() {}
+
+type GetInterviewOK struct {
+	ID            NumericId          `json:"id"`
+	JobId         NumericId          `json:"jobId"`
+	Round         Round              `json:"round"`
+	ScheduledDate Date               `json:"scheduledDate"`
+	Notes         EmptyStringDefault `json:"notes"`
+	Outcome       Outcome            `json:"outcome"`
+}
+
+// GetID returns the value of ID.
+func (s *GetInterviewOK) GetID() NumericId {
+	return s.ID
+}
+
+// GetJobId returns the value of JobId.
+func (s *GetInterviewOK) GetJobId() NumericId {
+	return s.JobId
+}
+
+// GetRound returns the value of Round.
+func (s *GetInterviewOK) GetRound() Round {
+	return s.Round
+}
+
+// GetScheduledDate returns the value of ScheduledDate.
+func (s *GetInterviewOK) GetScheduledDate() Date {
+	return s.ScheduledDate
+}
+
+// GetNotes returns the value of Notes.
+func (s *GetInterviewOK) GetNotes() EmptyStringDefault {
+	return s.Notes
+}
+
+// GetOutcome returns the value of Outcome.
+func (s *GetInterviewOK) GetOutcome() Outcome {
+	return s.Outcome
+}
+
+// SetID sets the value of ID.
+func (s *GetInterviewOK) SetID(val NumericId) {
+	s.ID = val
+}
+
+// SetJobId sets the value of JobId.
+func (s *GetInterviewOK) SetJobId(val NumericId) {
+	s.JobId = val
+}
+
+// SetRound sets the value of Round.
+func (s *GetInterviewOK) SetRound(val Round) {
+	s.Round = val
+}
+
+// SetScheduledDate sets the value of ScheduledDate.
+func (s *GetInterviewOK) SetScheduledDate(val Date) {
+	s.ScheduledDate = val
+}
+
+// SetNotes sets the value of Notes.
+func (s *GetInterviewOK) SetNotes(val EmptyStringDefault) {
+	s.Notes = val
+}
+
+// SetOutcome sets the value of Outcome.
+func (s *GetInterviewOK) SetOutcome(val Outcome) {
+	s.Outcome = val
+}
+
+func (*GetInterviewOK) getInterviewRes() {}
+
+type GetJobOK struct {
+	ID          NumericId          `json:"id"`
+	UserId      NumericId          `json:"userId"`
+	Company     NonEmptyString     `json:"company"`
+	Role        NonEmptyString     `json:"role"`
+	Status      JobStatus          `json:"status"`
+	DateApplied Date               `json:"dateApplied"`
+	Deadline    Date               `json:"deadline"`
+	Notes       EmptyStringDefault `json:"notes"`
+	URL         URI                `json:"url"`
+	SalaryMin   int64              `json:"salaryMin"`
+	SalaryMax   int64              `json:"salaryMax"`
+}
+
+// GetID returns the value of ID.
+func (s *GetJobOK) GetID() NumericId {
+	return s.ID
+}
+
+// GetUserId returns the value of UserId.
+func (s *GetJobOK) GetUserId() NumericId {
+	return s.UserId
+}
+
+// GetCompany returns the value of Company.
+func (s *GetJobOK) GetCompany() NonEmptyString {
+	return s.Company
+}
+
+// GetRole returns the value of Role.
+func (s *GetJobOK) GetRole() NonEmptyString {
+	return s.Role
+}
+
+// GetStatus returns the value of Status.
+func (s *GetJobOK) GetStatus() JobStatus {
+	return s.Status
+}
+
+// GetDateApplied returns the value of DateApplied.
+func (s *GetJobOK) GetDateApplied() Date {
+	return s.DateApplied
+}
+
+// GetDeadline returns the value of Deadline.
+func (s *GetJobOK) GetDeadline() Date {
+	return s.Deadline
+}
+
+// GetNotes returns the value of Notes.
+func (s *GetJobOK) GetNotes() EmptyStringDefault {
+	return s.Notes
+}
+
+// GetURL returns the value of URL.
+func (s *GetJobOK) GetURL() URI {
+	return s.URL
+}
+
+// GetSalaryMin returns the value of SalaryMin.
+func (s *GetJobOK) GetSalaryMin() int64 {
+	return s.SalaryMin
+}
+
+// GetSalaryMax returns the value of SalaryMax.
+func (s *GetJobOK) GetSalaryMax() int64 {
+	return s.SalaryMax
+}
+
+// SetID sets the value of ID.
+func (s *GetJobOK) SetID(val NumericId) {
+	s.ID = val
+}
+
+// SetUserId sets the value of UserId.
+func (s *GetJobOK) SetUserId(val NumericId) {
+	s.UserId = val
+}
+
+// SetCompany sets the value of Company.
+func (s *GetJobOK) SetCompany(val NonEmptyString) {
+	s.Company = val
+}
+
+// SetRole sets the value of Role.
+func (s *GetJobOK) SetRole(val NonEmptyString) {
+	s.Role = val
+}
+
+// SetStatus sets the value of Status.
+func (s *GetJobOK) SetStatus(val JobStatus) {
+	s.Status = val
+}
+
+// SetDateApplied sets the value of DateApplied.
+func (s *GetJobOK) SetDateApplied(val Date) {
+	s.DateApplied = val
+}
+
+// SetDeadline sets the value of Deadline.
+func (s *GetJobOK) SetDeadline(val Date) {
+	s.Deadline = val
+}
+
+// SetNotes sets the value of Notes.
+func (s *GetJobOK) SetNotes(val EmptyStringDefault) {
+	s.Notes = val
+}
+
+// SetURL sets the value of URL.
+func (s *GetJobOK) SetURL(val URI) {
+	s.URL = val
+}
+
+// SetSalaryMin sets the value of SalaryMin.
+func (s *GetJobOK) SetSalaryMin(val int64) {
+	s.SalaryMin = val
+}
+
+// SetSalaryMax sets the value of SalaryMax.
+func (s *GetJobOK) SetSalaryMax(val int64) {
+	s.SalaryMax = val
+}
+
+func (*GetJobOK) getJobRes() {}
+
+type GetUserOK struct{}
+
+func (*GetUserOK) getUserRes() {}
 
 // Generic HTTP error object.
 // Ref: #/components/schemas/HTTPError
@@ -152,139 +931,20 @@ func (s *HTTPError) SetMessage(val NonEmptyString) {
 	s.Message = val
 }
 
-func (*HTTPError) createUserRes() {}
-func (*HTTPError) deleteJobRes()  {}
-func (*HTTPError) getJobRes()     {}
-func (*HTTPError) getUserRes()    {}
+func (*HTTPError) createInterviewRes() {}
+func (*HTTPError) createJobRes()       {}
+func (*HTTPError) createUserRes()      {}
+func (*HTTPError) deleteContactRes()   {}
+func (*HTTPError) deleteInterviewRes() {}
+func (*HTTPError) deleteJobRes()       {}
+func (*HTTPError) deleteUserRes()      {}
+func (*HTTPError) getContactRes()      {}
+func (*HTTPError) getInterviewRes()    {}
+func (*HTTPError) getJobRes()          {}
+func (*HTTPError) getUserRes()         {}
 
-// Job related info.
-// Ref: #/components/schemas/Job
-type Job struct {
-	ID          int64                 `json:"id"`
-	UserId      NumericId             `json:"userId"`
-	Company     NonEmptyString        `json:"company"`
-	Role        NonEmptyString        `json:"role"`
-	Status      JobStatus             `json:"status"`
-	DateApplied Date                  `json:"dateApplied"`
-	Deadline    OptDate               `json:"deadline"`
-	Notes       OptEmptyStringDefault `json:"notes"`
-	URL         OptURI                `json:"url"`
-	SalaryMin   OptInt64              `json:"salaryMin"`
-	SalaryMax   OptInt64              `json:"salaryMax"`
-}
-
-// GetID returns the value of ID.
-func (s *Job) GetID() int64 {
-	return s.ID
-}
-
-// GetUserId returns the value of UserId.
-func (s *Job) GetUserId() NumericId {
-	return s.UserId
-}
-
-// GetCompany returns the value of Company.
-func (s *Job) GetCompany() NonEmptyString {
-	return s.Company
-}
-
-// GetRole returns the value of Role.
-func (s *Job) GetRole() NonEmptyString {
-	return s.Role
-}
-
-// GetStatus returns the value of Status.
-func (s *Job) GetStatus() JobStatus {
-	return s.Status
-}
-
-// GetDateApplied returns the value of DateApplied.
-func (s *Job) GetDateApplied() Date {
-	return s.DateApplied
-}
-
-// GetDeadline returns the value of Deadline.
-func (s *Job) GetDeadline() OptDate {
-	return s.Deadline
-}
-
-// GetNotes returns the value of Notes.
-func (s *Job) GetNotes() OptEmptyStringDefault {
-	return s.Notes
-}
-
-// GetURL returns the value of URL.
-func (s *Job) GetURL() OptURI {
-	return s.URL
-}
-
-// GetSalaryMin returns the value of SalaryMin.
-func (s *Job) GetSalaryMin() OptInt64 {
-	return s.SalaryMin
-}
-
-// GetSalaryMax returns the value of SalaryMax.
-func (s *Job) GetSalaryMax() OptInt64 {
-	return s.SalaryMax
-}
-
-// SetID sets the value of ID.
-func (s *Job) SetID(val int64) {
-	s.ID = val
-}
-
-// SetUserId sets the value of UserId.
-func (s *Job) SetUserId(val NumericId) {
-	s.UserId = val
-}
-
-// SetCompany sets the value of Company.
-func (s *Job) SetCompany(val NonEmptyString) {
-	s.Company = val
-}
-
-// SetRole sets the value of Role.
-func (s *Job) SetRole(val NonEmptyString) {
-	s.Role = val
-}
-
-// SetStatus sets the value of Status.
-func (s *Job) SetStatus(val JobStatus) {
-	s.Status = val
-}
-
-// SetDateApplied sets the value of DateApplied.
-func (s *Job) SetDateApplied(val Date) {
-	s.DateApplied = val
-}
-
-// SetDeadline sets the value of Deadline.
-func (s *Job) SetDeadline(val OptDate) {
-	s.Deadline = val
-}
-
-// SetNotes sets the value of Notes.
-func (s *Job) SetNotes(val OptEmptyStringDefault) {
-	s.Notes = val
-}
-
-// SetURL sets the value of URL.
-func (s *Job) SetURL(val OptURI) {
-	s.URL = val
-}
-
-// SetSalaryMin sets the value of SalaryMin.
-func (s *Job) SetSalaryMin(val OptInt64) {
-	s.SalaryMin = val
-}
-
-// SetSalaryMax sets the value of SalaryMax.
-func (s *Job) SetSalaryMax(val OptInt64) {
-	s.SalaryMax = val
-}
-
-func (*Job) getJobRes() {}
-
+// Job application status.
+// Ref: #/components/schemas/JobStatus
 type JobStatus string
 
 const (
@@ -443,38 +1103,38 @@ func (o OptEmptyStringDefault) Or(d EmptyStringDefault) EmptyStringDefault {
 	return d
 }
 
-// NewOptInt64 returns new OptInt64 with value set to v.
-func NewOptInt64(v int64) OptInt64 {
-	return OptInt64{
+// NewOptSalary returns new OptSalary with value set to v.
+func NewOptSalary(v Salary) OptSalary {
+	return OptSalary{
 		Value: v,
 		Set:   true,
 	}
 }
 
-// OptInt64 is optional int64.
-type OptInt64 struct {
-	Value int64
+// OptSalary is optional Salary.
+type OptSalary struct {
+	Value Salary
 	Set   bool
 }
 
-// IsSet returns true if OptInt64 was set.
-func (o OptInt64) IsSet() bool { return o.Set }
+// IsSet returns true if OptSalary was set.
+func (o OptSalary) IsSet() bool { return o.Set }
 
 // Reset unsets value.
-func (o *OptInt64) Reset() {
-	var v int64
+func (o *OptSalary) Reset() {
+	var v Salary
 	o.Value = v
 	o.Set = false
 }
 
 // SetTo sets value to v.
-func (o *OptInt64) SetTo(v int64) {
+func (o *OptSalary) SetTo(v Salary) {
 	o.Set = true
 	o.Value = v
 }
 
 // Get returns value and boolean that denotes whether value was set.
-func (o OptInt64) Get() (v int64, ok bool) {
+func (o OptSalary) Get() (v Salary, ok bool) {
 	if !o.Set {
 		return v, false
 	}
@@ -482,53 +1142,7 @@ func (o OptInt64) Get() (v int64, ok bool) {
 }
 
 // Or returns value if set, or given parameter if does not.
-func (o OptInt64) Or(d int64) int64 {
-	if v, ok := o.Get(); ok {
-		return v
-	}
-	return d
-}
-
-// NewOptNonEmptyString returns new OptNonEmptyString with value set to v.
-func NewOptNonEmptyString(v NonEmptyString) OptNonEmptyString {
-	return OptNonEmptyString{
-		Value: v,
-		Set:   true,
-	}
-}
-
-// OptNonEmptyString is optional NonEmptyString.
-type OptNonEmptyString struct {
-	Value NonEmptyString
-	Set   bool
-}
-
-// IsSet returns true if OptNonEmptyString was set.
-func (o OptNonEmptyString) IsSet() bool { return o.Set }
-
-// Reset unsets value.
-func (o *OptNonEmptyString) Reset() {
-	var v NonEmptyString
-	o.Value = v
-	o.Set = false
-}
-
-// SetTo sets value to v.
-func (o *OptNonEmptyString) SetTo(v NonEmptyString) {
-	o.Set = true
-	o.Value = v
-}
-
-// Get returns value and boolean that denotes whether value was set.
-func (o OptNonEmptyString) Get() (v NonEmptyString, ok bool) {
-	if !o.Set {
-		return v, false
-	}
-	return o.Value, true
-}
-
-// Or returns value if set, or given parameter if does not.
-func (o OptNonEmptyString) Or(d NonEmptyString) NonEmptyString {
+func (o OptSalary) Or(d Salary) Salary {
 	if v, ok := o.Get(); ok {
 		return v
 	}
@@ -536,16 +1150,16 @@ func (o OptNonEmptyString) Or(d NonEmptyString) NonEmptyString {
 }
 
 // NewOptURI returns new OptURI with value set to v.
-func NewOptURI(v url.URL) OptURI {
+func NewOptURI(v URI) OptURI {
 	return OptURI{
 		Value: v,
 		Set:   true,
 	}
 }
 
-// OptURI is optional url.URL.
+// OptURI is optional URI.
 type OptURI struct {
-	Value url.URL
+	Value URI
 	Set   bool
 }
 
@@ -554,19 +1168,19 @@ func (o OptURI) IsSet() bool { return o.Set }
 
 // Reset unsets value.
 func (o *OptURI) Reset() {
-	var v url.URL
+	var v URI
 	o.Value = v
 	o.Set = false
 }
 
 // SetTo sets value to v.
-func (o *OptURI) SetTo(v url.URL) {
+func (o *OptURI) SetTo(v URI) {
 	o.Set = true
 	o.Value = v
 }
 
 // Get returns value and boolean that denotes whether value was set.
-func (o OptURI) Get() (v url.URL, ok bool) {
+func (o OptURI) Get() (v URI, ok bool) {
 	if !o.Set {
 		return v, false
 	}
@@ -574,49 +1188,243 @@ func (o OptURI) Get() (v url.URL, ok bool) {
 }
 
 // Or returns value if set, or given parameter if does not.
-func (o OptURI) Or(d url.URL) url.URL {
+func (o OptURI) Or(d URI) URI {
 	if v, ok := o.Get(); ok {
 		return v
 	}
 	return d
 }
 
-// User account.
-// Ref: #/components/schemas/User
-type User struct {
-	ID    int64             `json:"id"`
-	Email Email             `json:"email"`
-	Name  OptNonEmptyString `json:"name"`
+// Enum of interview outcome.
+// Ref: #/components/schemas/Outcome
+type Outcome string
+
+const (
+	OutcomePending Outcome = "pending"
+	OutcomePassed  Outcome = "passed"
+	OutcomeFailed  Outcome = "failed"
+)
+
+// AllValues returns all Outcome values.
+func (Outcome) AllValues() []Outcome {
+	return []Outcome{
+		OutcomePending,
+		OutcomePassed,
+		OutcomeFailed,
+	}
 }
 
-// GetID returns the value of ID.
-func (s *User) GetID() int64 {
-	return s.ID
+// MarshalText implements encoding.TextMarshaler.
+func (s Outcome) MarshalText() ([]byte, error) {
+	switch s {
+	case OutcomePending:
+		return []byte(s), nil
+	case OutcomePassed:
+		return []byte(s), nil
+	case OutcomeFailed:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
 }
 
-// GetEmail returns the value of Email.
-func (s *User) GetEmail() Email {
-	return s.Email
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *Outcome) UnmarshalText(data []byte) error {
+	switch Outcome(data) {
+	case OutcomePending:
+		*s = OutcomePending
+		return nil
+	case OutcomePassed:
+		*s = OutcomePassed
+		return nil
+	case OutcomeFailed:
+		*s = OutcomeFailed
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
 }
 
-// GetName returns the value of Name.
-func (s *User) GetName() OptNonEmptyString {
-	return s.Name
+// Recruiter outreach method.
+// Ref: #/components/schemas/OutreachMethod
+type OutreachMethod string
+
+const (
+	OutreachMethodLinkedIn OutreachMethod = "linkedIn"
+	OutreachMethodEmail    OutreachMethod = "email"
+	OutreachMethodPhone    OutreachMethod = "phone"
+	OutreachMethodReferral OutreachMethod = "referral"
+	OutreachMethodOther    OutreachMethod = "other"
+)
+
+// AllValues returns all OutreachMethod values.
+func (OutreachMethod) AllValues() []OutreachMethod {
+	return []OutreachMethod{
+		OutreachMethodLinkedIn,
+		OutreachMethodEmail,
+		OutreachMethodPhone,
+		OutreachMethodReferral,
+		OutreachMethodOther,
+	}
 }
 
-// SetID sets the value of ID.
-func (s *User) SetID(val int64) {
-	s.ID = val
+// MarshalText implements encoding.TextMarshaler.
+func (s OutreachMethod) MarshalText() ([]byte, error) {
+	switch s {
+	case OutreachMethodLinkedIn:
+		return []byte(s), nil
+	case OutreachMethodEmail:
+		return []byte(s), nil
+	case OutreachMethodPhone:
+		return []byte(s), nil
+	case OutreachMethodReferral:
+		return []byte(s), nil
+	case OutreachMethodOther:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
 }
 
-// SetEmail sets the value of Email.
-func (s *User) SetEmail(val Email) {
-	s.Email = val
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *OutreachMethod) UnmarshalText(data []byte) error {
+	switch OutreachMethod(data) {
+	case OutreachMethodLinkedIn:
+		*s = OutreachMethodLinkedIn
+		return nil
+	case OutreachMethodEmail:
+		*s = OutreachMethodEmail
+		return nil
+	case OutreachMethodPhone:
+		*s = OutreachMethodPhone
+		return nil
+	case OutreachMethodReferral:
+		*s = OutreachMethodReferral
+		return nil
+	case OutreachMethodOther:
+		*s = OutreachMethodOther
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
 }
 
-// SetName sets the value of Name.
-func (s *User) SetName(val OptNonEmptyString) {
-	s.Name = val
+type Password string
+
+// Recruiter response status.
+// Ref: #/components/schemas/ResponseStatus
+type ResponseStatus string
+
+const (
+	ResponseStatusNoResponse    ResponseStatus = "noResponse"
+	ResponseStatusResponded     ResponseStatus = "responded"
+	ResponseStatusScheduled     ResponseStatus = "scheduled"
+	ResponseStatusNotInterested ResponseStatus = "notInterested"
+)
+
+// AllValues returns all ResponseStatus values.
+func (ResponseStatus) AllValues() []ResponseStatus {
+	return []ResponseStatus{
+		ResponseStatusNoResponse,
+		ResponseStatusResponded,
+		ResponseStatusScheduled,
+		ResponseStatusNotInterested,
+	}
 }
 
-func (*User) getUserRes() {}
+// MarshalText implements encoding.TextMarshaler.
+func (s ResponseStatus) MarshalText() ([]byte, error) {
+	switch s {
+	case ResponseStatusNoResponse:
+		return []byte(s), nil
+	case ResponseStatusResponded:
+		return []byte(s), nil
+	case ResponseStatusScheduled:
+		return []byte(s), nil
+	case ResponseStatusNotInterested:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *ResponseStatus) UnmarshalText(data []byte) error {
+	switch ResponseStatus(data) {
+	case ResponseStatusNoResponse:
+		*s = ResponseStatusNoResponse
+		return nil
+	case ResponseStatusResponded:
+		*s = ResponseStatusResponded
+		return nil
+	case ResponseStatusScheduled:
+		*s = ResponseStatusScheduled
+		return nil
+	case ResponseStatusNotInterested:
+		*s = ResponseStatusNotInterested
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+// Enum of interview scheduled.
+// Ref: #/components/schemas/Round
+type Round string
+
+const (
+	RoundPhoneScreen Round = "phone_screen"
+	RoundTechnical   Round = "technical"
+	RoundOnsite      Round = "onsite"
+	RoundFinal       Round = "final"
+)
+
+// AllValues returns all Round values.
+func (Round) AllValues() []Round {
+	return []Round{
+		RoundPhoneScreen,
+		RoundTechnical,
+		RoundOnsite,
+		RoundFinal,
+	}
+}
+
+// MarshalText implements encoding.TextMarshaler.
+func (s Round) MarshalText() ([]byte, error) {
+	switch s {
+	case RoundPhoneScreen:
+		return []byte(s), nil
+	case RoundTechnical:
+		return []byte(s), nil
+	case RoundOnsite:
+		return []byte(s), nil
+	case RoundFinal:
+		return []byte(s), nil
+	default:
+		return nil, errors.Errorf("invalid value: %q", s)
+	}
+}
+
+// UnmarshalText implements encoding.TextUnmarshaler.
+func (s *Round) UnmarshalText(data []byte) error {
+	switch Round(data) {
+	case RoundPhoneScreen:
+		*s = RoundPhoneScreen
+		return nil
+	case RoundTechnical:
+		*s = RoundTechnical
+		return nil
+	case RoundOnsite:
+		*s = RoundOnsite
+		return nil
+	case RoundFinal:
+		*s = RoundFinal
+		return nil
+	default:
+		return errors.Errorf("invalid value: %q", data)
+	}
+}
+
+type Salary int64
+
+type URI url.URL
