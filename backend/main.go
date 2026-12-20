@@ -3,8 +3,10 @@ package main
 import (
 	"context"
 	"fmt"
+	"jobtracker/db"
 	"jobtracker/internal/api"
 	"jobtracker/internal/handler"
+	"jobtracker/internal/service"
 	"log/slog"
 	"net/http"
 	"os"
@@ -86,9 +88,11 @@ func main() {
 	}
 }
 
-func initializeRootHandler(db *pgxpool.Pool, logger *slog.Logger) *handler.RootHandler {
-	userSvc := handler.NewUserService(db, logger)
-	jobSvc := handler.NewJobService(db, logger)
+func initializeRootHandler(pool *pgxpool.Pool, logger *slog.Logger) *handler.RootHandler {
+	queries := db.New(pool)
+
+	userSvc := service.NewUserService(pool, logger, queries)
+	jobSvc := service.NewJobService(pool, logger, queries)
 
 	userHandler := handler.NewUserHandler(userSvc)
 	jobHandler := handler.NewJobHandler(jobSvc)
