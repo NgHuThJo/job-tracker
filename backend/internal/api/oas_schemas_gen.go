@@ -14,10 +14,37 @@ func (s *BadRequestStatusCode) Error() string {
 	return fmt.Sprintf("code %d: %+v", s.StatusCode, s.Response)
 }
 
-// BadRequestStatusCode wraps HTTPError with StatusCode.
+// Generic HTTP error object.
+// Ref: #/components/schemas/BadRequest
+type BadRequest struct {
+	Code    int            `json:"code"`
+	Message NonEmptyString `json:"message"`
+}
+
+// GetCode returns the value of Code.
+func (s *BadRequest) GetCode() int {
+	return s.Code
+}
+
+// GetMessage returns the value of Message.
+func (s *BadRequest) GetMessage() NonEmptyString {
+	return s.Message
+}
+
+// SetCode sets the value of Code.
+func (s *BadRequest) SetCode(val int) {
+	s.Code = val
+}
+
+// SetMessage sets the value of Message.
+func (s *BadRequest) SetMessage(val NonEmptyString) {
+	s.Message = val
+}
+
+// BadRequestStatusCode wraps BadRequest with StatusCode.
 type BadRequestStatusCode struct {
 	StatusCode int
-	Response   HTTPError
+	Response   BadRequest
 }
 
 // GetStatusCode returns the value of StatusCode.
@@ -26,7 +53,7 @@ func (s *BadRequestStatusCode) GetStatusCode() int {
 }
 
 // GetResponse returns the value of Response.
-func (s *BadRequestStatusCode) GetResponse() HTTPError {
+func (s *BadRequestStatusCode) GetResponse() BadRequest {
 	return s.Response
 }
 
@@ -36,9 +63,38 @@ func (s *BadRequestStatusCode) SetStatusCode(val int) {
 }
 
 // SetResponse sets the value of Response.
-func (s *BadRequestStatusCode) SetResponse(val HTTPError) {
+func (s *BadRequestStatusCode) SetResponse(val BadRequest) {
 	s.Response = val
 }
+
+// Generic HTTP error object.
+// Ref: #/components/schemas/Conflict
+type Conflict struct {
+	Code    int            `json:"code"`
+	Message NonEmptyString `json:"message"`
+}
+
+// GetCode returns the value of Code.
+func (s *Conflict) GetCode() int {
+	return s.Code
+}
+
+// GetMessage returns the value of Message.
+func (s *Conflict) GetMessage() NonEmptyString {
+	return s.Message
+}
+
+// SetCode sets the value of Code.
+func (s *Conflict) SetCode(val int) {
+	s.Code = val
+}
+
+// SetMessage sets the value of Message.
+func (s *Conflict) SetMessage(val NonEmptyString) {
+	s.Message = val
+}
+
+func (*Conflict) createUserRes() {}
 
 type CreateContactCreated struct {
 	ID             NumericId          `json:"id"`
@@ -488,44 +544,6 @@ func (s *CreateJobReq) SetSalaryMax(val OptSalary) {
 	s.SalaryMax = val
 }
 
-type CreateUserCreated struct {
-	ID    NumericId      `json:"id"`
-	Name  NonEmptyString `json:"name"`
-	Email Email          `json:"email"`
-}
-
-// GetID returns the value of ID.
-func (s *CreateUserCreated) GetID() NumericId {
-	return s.ID
-}
-
-// GetName returns the value of Name.
-func (s *CreateUserCreated) GetName() NonEmptyString {
-	return s.Name
-}
-
-// GetEmail returns the value of Email.
-func (s *CreateUserCreated) GetEmail() Email {
-	return s.Email
-}
-
-// SetID sets the value of ID.
-func (s *CreateUserCreated) SetID(val NumericId) {
-	s.ID = val
-}
-
-// SetName sets the value of Name.
-func (s *CreateUserCreated) SetName(val NonEmptyString) {
-	s.Name = val
-}
-
-// SetEmail sets the value of Email.
-func (s *CreateUserCreated) SetEmail(val Email) {
-	s.Email = val
-}
-
-func (*CreateUserCreated) createUserRes() {}
-
 type CreateUserReq struct {
 	Name     NonEmptyString `json:"name"`
 	Email    Email          `json:"email"`
@@ -561,6 +579,34 @@ func (s *CreateUserReq) SetEmail(val Email) {
 func (s *CreateUserReq) SetPassword(val Password) {
 	s.Password = val
 }
+
+// Generic HTTP error object.
+type Created struct {
+	Code    int            `json:"code"`
+	Message NonEmptyString `json:"message"`
+}
+
+// GetCode returns the value of Code.
+func (s *Created) GetCode() int {
+	return s.Code
+}
+
+// GetMessage returns the value of Message.
+func (s *Created) GetMessage() NonEmptyString {
+	return s.Message
+}
+
+// SetCode sets the value of Code.
+func (s *Created) SetCode(val int) {
+	s.Code = val
+}
+
+// SetMessage sets the value of Message.
+func (s *Created) SetMessage(val NonEmptyString) {
+	s.Message = val
+}
+
+func (*Created) createUserRes() {}
 
 type Date time.Time
 
@@ -904,45 +950,6 @@ type GetUserOK struct{}
 
 func (*GetUserOK) getUserRes() {}
 
-// Generic HTTP error object.
-// Ref: #/components/schemas/HTTPError
-type HTTPError struct {
-	Code    int            `json:"code"`
-	Message NonEmptyString `json:"message"`
-}
-
-// GetCode returns the value of Code.
-func (s *HTTPError) GetCode() int {
-	return s.Code
-}
-
-// GetMessage returns the value of Message.
-func (s *HTTPError) GetMessage() NonEmptyString {
-	return s.Message
-}
-
-// SetCode sets the value of Code.
-func (s *HTTPError) SetCode(val int) {
-	s.Code = val
-}
-
-// SetMessage sets the value of Message.
-func (s *HTTPError) SetMessage(val NonEmptyString) {
-	s.Message = val
-}
-
-func (*HTTPError) createInterviewRes() {}
-func (*HTTPError) createJobRes()       {}
-func (*HTTPError) createUserRes()      {}
-func (*HTTPError) deleteContactRes()   {}
-func (*HTTPError) deleteInterviewRes() {}
-func (*HTTPError) deleteJobRes()       {}
-func (*HTTPError) deleteUserRes()      {}
-func (*HTTPError) getContactRes()      {}
-func (*HTTPError) getInterviewRes()    {}
-func (*HTTPError) getJobRes()          {}
-func (*HTTPError) getUserRes()         {}
-
 // Job application status.
 // Ref: #/components/schemas/JobStatus
 type JobStatus string
@@ -1008,6 +1015,44 @@ func (s *JobStatus) UnmarshalText(data []byte) error {
 }
 
 type NonEmptyString string
+
+// Generic HTTP error object.
+// Ref: #/components/schemas/NotFound
+type NotFound struct {
+	Code    int            `json:"code"`
+	Message NonEmptyString `json:"message"`
+}
+
+// GetCode returns the value of Code.
+func (s *NotFound) GetCode() int {
+	return s.Code
+}
+
+// GetMessage returns the value of Message.
+func (s *NotFound) GetMessage() NonEmptyString {
+	return s.Message
+}
+
+// SetCode sets the value of Code.
+func (s *NotFound) SetCode(val int) {
+	s.Code = val
+}
+
+// SetMessage sets the value of Message.
+func (s *NotFound) SetMessage(val NonEmptyString) {
+	s.Message = val
+}
+
+func (*NotFound) createInterviewRes() {}
+func (*NotFound) createJobRes()       {}
+func (*NotFound) deleteContactRes()   {}
+func (*NotFound) deleteInterviewRes() {}
+func (*NotFound) deleteJobRes()       {}
+func (*NotFound) deleteUserRes()      {}
+func (*NotFound) getContactRes()      {}
+func (*NotFound) getInterviewRes()    {}
+func (*NotFound) getJobRes()          {}
+func (*NotFound) getUserRes()         {}
 
 type NumericId int64
 
@@ -1250,7 +1295,7 @@ func (s *Outcome) UnmarshalText(data []byte) error {
 type OutreachMethod string
 
 const (
-	OutreachMethodLinkedIn OutreachMethod = "linkedIn"
+	OutreachMethodLinkedin OutreachMethod = "linkedin"
 	OutreachMethodEmail    OutreachMethod = "email"
 	OutreachMethodPhone    OutreachMethod = "phone"
 	OutreachMethodReferral OutreachMethod = "referral"
@@ -1260,7 +1305,7 @@ const (
 // AllValues returns all OutreachMethod values.
 func (OutreachMethod) AllValues() []OutreachMethod {
 	return []OutreachMethod{
-		OutreachMethodLinkedIn,
+		OutreachMethodLinkedin,
 		OutreachMethodEmail,
 		OutreachMethodPhone,
 		OutreachMethodReferral,
@@ -1271,7 +1316,7 @@ func (OutreachMethod) AllValues() []OutreachMethod {
 // MarshalText implements encoding.TextMarshaler.
 func (s OutreachMethod) MarshalText() ([]byte, error) {
 	switch s {
-	case OutreachMethodLinkedIn:
+	case OutreachMethodLinkedin:
 		return []byte(s), nil
 	case OutreachMethodEmail:
 		return []byte(s), nil
@@ -1289,8 +1334,8 @@ func (s OutreachMethod) MarshalText() ([]byte, error) {
 // UnmarshalText implements encoding.TextUnmarshaler.
 func (s *OutreachMethod) UnmarshalText(data []byte) error {
 	switch OutreachMethod(data) {
-	case OutreachMethodLinkedIn:
-		*s = OutreachMethodLinkedIn
+	case OutreachMethodLinkedin:
+		*s = OutreachMethodLinkedin
 		return nil
 	case OutreachMethodEmail:
 		*s = OutreachMethodEmail
@@ -1316,10 +1361,10 @@ type Password string
 type ResponseStatus string
 
 const (
-	ResponseStatusNoResponse    ResponseStatus = "noResponse"
+	ResponseStatusNoResponse    ResponseStatus = "no_response"
 	ResponseStatusResponded     ResponseStatus = "responded"
 	ResponseStatusScheduled     ResponseStatus = "scheduled"
-	ResponseStatusNotInterested ResponseStatus = "notInterested"
+	ResponseStatusNotInterested ResponseStatus = "not_interested"
 )
 
 // AllValues returns all ResponseStatus values.

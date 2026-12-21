@@ -74,7 +74,7 @@ func decodeCreateContactResponse(resp *http.Response) (res *CreateContactCreated
 			}
 			d := jx.DecodeBytes(buf)
 
-			var response HTTPError
+			var response BadRequest
 			if err := func() error {
 				if err := response.Decode(d); err != nil {
 					return err
@@ -174,7 +174,7 @@ func decodeCreateInterviewResponse(resp *http.Response) (res CreateInterviewRes,
 			}
 			d := jx.DecodeBytes(buf)
 
-			var response HTTPError
+			var response NotFound
 			if err := func() error {
 				if err := response.Decode(d); err != nil {
 					return err
@@ -219,7 +219,7 @@ func decodeCreateInterviewResponse(resp *http.Response) (res CreateInterviewRes,
 			}
 			d := jx.DecodeBytes(buf)
 
-			var response HTTPError
+			var response BadRequest
 			if err := func() error {
 				if err := response.Decode(d); err != nil {
 					return err
@@ -319,7 +319,7 @@ func decodeCreateJobResponse(resp *http.Response) (res CreateJobRes, _ error) {
 			}
 			d := jx.DecodeBytes(buf)
 
-			var response HTTPError
+			var response NotFound
 			if err := func() error {
 				if err := response.Decode(d); err != nil {
 					return err
@@ -364,7 +364,7 @@ func decodeCreateJobResponse(resp *http.Response) (res CreateJobRes, _ error) {
 			}
 			d := jx.DecodeBytes(buf)
 
-			var response HTTPError
+			var response BadRequest
 			if err := func() error {
 				if err := response.Decode(d); err != nil {
 					return err
@@ -420,7 +420,7 @@ func decodeCreateUserResponse(resp *http.Response) (res CreateUserRes, _ error) 
 			}
 			d := jx.DecodeBytes(buf)
 
-			var response CreateUserCreated
+			var response Created
 			if err := func() error {
 				if err := response.Decode(d); err != nil {
 					return err
@@ -464,7 +464,7 @@ func decodeCreateUserResponse(resp *http.Response) (res CreateUserRes, _ error) 
 			}
 			d := jx.DecodeBytes(buf)
 
-			var response HTTPError
+			var response Conflict
 			if err := func() error {
 				if err := response.Decode(d); err != nil {
 					return err
@@ -509,7 +509,7 @@ func decodeCreateUserResponse(resp *http.Response) (res CreateUserRes, _ error) 
 			}
 			d := jx.DecodeBytes(buf)
 
-			var response HTTPError
+			var response BadRequest
 			if err := func() error {
 				if err := response.Decode(d); err != nil {
 					return err
@@ -568,7 +568,7 @@ func decodeDeleteContactResponse(resp *http.Response) (res DeleteContactRes, _ e
 			}
 			d := jx.DecodeBytes(buf)
 
-			var response HTTPError
+			var response NotFound
 			if err := func() error {
 				if err := response.Decode(d); err != nil {
 					return err
@@ -613,7 +613,7 @@ func decodeDeleteContactResponse(resp *http.Response) (res DeleteContactRes, _ e
 			}
 			d := jx.DecodeBytes(buf)
 
-			var response HTTPError
+			var response BadRequest
 			if err := func() error {
 				if err := response.Decode(d); err != nil {
 					return err
@@ -672,7 +672,7 @@ func decodeDeleteInterviewResponse(resp *http.Response) (res DeleteInterviewRes,
 			}
 			d := jx.DecodeBytes(buf)
 
-			var response HTTPError
+			var response NotFound
 			if err := func() error {
 				if err := response.Decode(d); err != nil {
 					return err
@@ -717,7 +717,7 @@ func decodeDeleteInterviewResponse(resp *http.Response) (res DeleteInterviewRes,
 			}
 			d := jx.DecodeBytes(buf)
 
-			var response HTTPError
+			var response BadRequest
 			if err := func() error {
 				if err := response.Decode(d); err != nil {
 					return err
@@ -776,7 +776,7 @@ func decodeDeleteJobResponse(resp *http.Response) (res DeleteJobRes, _ error) {
 			}
 			d := jx.DecodeBytes(buf)
 
-			var response HTTPError
+			var response NotFound
 			if err := func() error {
 				if err := response.Decode(d); err != nil {
 					return err
@@ -821,7 +821,7 @@ func decodeDeleteJobResponse(resp *http.Response) (res DeleteJobRes, _ error) {
 			}
 			d := jx.DecodeBytes(buf)
 
-			var response HTTPError
+			var response BadRequest
 			if err := func() error {
 				if err := response.Decode(d); err != nil {
 					return err
@@ -880,7 +880,7 @@ func decodeDeleteUserResponse(resp *http.Response) (res DeleteUserRes, _ error) 
 			}
 			d := jx.DecodeBytes(buf)
 
-			var response HTTPError
+			var response NotFound
 			if err := func() error {
 				if err := response.Decode(d); err != nil {
 					return err
@@ -925,7 +925,7 @@ func decodeDeleteUserResponse(resp *http.Response) (res DeleteUserRes, _ error) 
 			}
 			d := jx.DecodeBytes(buf)
 
-			var response HTTPError
+			var response BadRequest
 			if err := func() error {
 				if err := response.Decode(d); err != nil {
 					return err
@@ -1025,7 +1025,7 @@ func decodeGetContactResponse(resp *http.Response) (res GetContactRes, _ error) 
 			}
 			d := jx.DecodeBytes(buf)
 
-			var response HTTPError
+			var response NotFound
 			if err := func() error {
 				if err := response.Decode(d); err != nil {
 					return err
@@ -1070,7 +1070,7 @@ func decodeGetContactResponse(resp *http.Response) (res GetContactRes, _ error) 
 			}
 			d := jx.DecodeBytes(buf)
 
-			var response HTTPError
+			var response BadRequest
 			if err := func() error {
 				if err := response.Decode(d); err != nil {
 					return err
@@ -1170,7 +1170,7 @@ func decodeGetInterviewResponse(resp *http.Response) (res GetInterviewRes, _ err
 			}
 			d := jx.DecodeBytes(buf)
 
-			var response HTTPError
+			var response NotFound
 			if err := func() error {
 				if err := response.Decode(d); err != nil {
 					return err
@@ -1215,7 +1215,7 @@ func decodeGetInterviewResponse(resp *http.Response) (res GetInterviewRes, _ err
 			}
 			d := jx.DecodeBytes(buf)
 
-			var response HTTPError
+			var response BadRequest
 			if err := func() error {
 				if err := response.Decode(d); err != nil {
 					return err
@@ -1315,7 +1315,7 @@ func decodeGetJobResponse(resp *http.Response) (res GetJobRes, _ error) {
 			}
 			d := jx.DecodeBytes(buf)
 
-			var response HTTPError
+			var response NotFound
 			if err := func() error {
 				if err := response.Decode(d); err != nil {
 					return err
@@ -1360,7 +1360,7 @@ func decodeGetJobResponse(resp *http.Response) (res GetJobRes, _ error) {
 			}
 			d := jx.DecodeBytes(buf)
 
-			var response HTTPError
+			var response BadRequest
 			if err := func() error {
 				if err := response.Decode(d); err != nil {
 					return err
@@ -1451,7 +1451,7 @@ func decodeGetUserResponse(resp *http.Response) (res GetUserRes, _ error) {
 			}
 			d := jx.DecodeBytes(buf)
 
-			var response HTTPError
+			var response NotFound
 			if err := func() error {
 				if err := response.Decode(d); err != nil {
 					return err
@@ -1496,7 +1496,7 @@ func decodeGetUserResponse(resp *http.Response) (res GetUserRes, _ error) {
 			}
 			d := jx.DecodeBytes(buf)
 
-			var response HTTPError
+			var response BadRequest
 			if err := func() error {
 				if err := response.Decode(d); err != nil {
 					return err

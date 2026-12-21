@@ -525,7 +525,7 @@ paths:
 components:
   schemas:
     # Primitives
-    HTTPError:
+    HTTPError: &http_error
       type: object
       description: Generic HTTP error object
       required: [code, message]
@@ -606,6 +606,15 @@ components:
       description: >
         Enum of interview outcome 
       enum: [pending, passed, failed]
+    # 4XX response types
+    BadRequest:
+      <<: *http_error
+    NotFound:
+      <<: *http_error
+    Conflict:
+      <<: *http_error
+    UnprocessableContent:
+      <<: *http_error
 
   parameters:
     RouteId:
@@ -623,22 +632,22 @@ components:
       content:
         application/json:
           schema:
-            $ref: "#/components/schemas/HTTPError"
+            $ref: "#/components/schemas/BadRequest"
     NotFound:
       description: Resource not found
       content:
         application/json:
           schema:
-            $ref: "#/components/schemas/HTTPError"
+            $ref: "#/components/schemas/NotFound"
     Conflict:
       description: Uniqueness conflict
       content:
         application/json:
           schema:
-            $ref: "#/components/schemas/HTTPError"
+            $ref: "#/components/schemas/Conflict"
     UnprocessableContent:
       description: Payload failed schema validation
       content:
         application/json:
           schema:
-            $ref: "#/components/schemas/HTTPError"
+            $ref: "#/components/schemas/UnprocessableContent"

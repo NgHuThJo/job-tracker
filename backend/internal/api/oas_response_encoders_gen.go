@@ -39,7 +39,7 @@ func encodeCreateInterviewResponse(response CreateInterviewRes, w http.ResponseW
 
 		return nil
 
-	case *HTTPError:
+	case *NotFound:
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(404)
 
@@ -70,7 +70,7 @@ func encodeCreateJobResponse(response CreateJobRes, w http.ResponseWriter, span 
 
 		return nil
 
-	case *HTTPError:
+	case *NotFound:
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(404)
 
@@ -89,7 +89,7 @@ func encodeCreateJobResponse(response CreateJobRes, w http.ResponseWriter, span 
 
 func encodeCreateUserResponse(response CreateUserRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
-	case *CreateUserCreated:
+	case *Created:
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(201)
 
@@ -101,7 +101,7 @@ func encodeCreateUserResponse(response CreateUserRes, w http.ResponseWriter, spa
 
 		return nil
 
-	case *HTTPError:
+	case *Conflict:
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(409)
 
@@ -125,7 +125,7 @@ func encodeDeleteContactResponse(response DeleteContactRes, w http.ResponseWrite
 
 		return nil
 
-	case *HTTPError:
+	case *NotFound:
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(404)
 
@@ -149,7 +149,7 @@ func encodeDeleteInterviewResponse(response DeleteInterviewRes, w http.ResponseW
 
 		return nil
 
-	case *HTTPError:
+	case *NotFound:
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(404)
 
@@ -173,7 +173,7 @@ func encodeDeleteJobResponse(response DeleteJobRes, w http.ResponseWriter, span 
 
 		return nil
 
-	case *HTTPError:
+	case *NotFound:
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(404)
 
@@ -197,7 +197,7 @@ func encodeDeleteUserResponse(response DeleteUserRes, w http.ResponseWriter, spa
 
 		return nil
 
-	case *HTTPError:
+	case *NotFound:
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(404)
 
@@ -228,7 +228,7 @@ func encodeGetContactResponse(response GetContactRes, w http.ResponseWriter, spa
 
 		return nil
 
-	case *HTTPError:
+	case *NotFound:
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(404)
 
@@ -259,7 +259,7 @@ func encodeGetInterviewResponse(response GetInterviewRes, w http.ResponseWriter,
 
 		return nil
 
-	case *HTTPError:
+	case *NotFound:
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(404)
 
@@ -290,7 +290,7 @@ func encodeGetJobResponse(response GetJobRes, w http.ResponseWriter, span trace.
 
 		return nil
 
-	case *HTTPError:
+	case *NotFound:
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(404)
 
@@ -321,7 +321,7 @@ func encodeGetUserResponse(response GetUserRes, w http.ResponseWriter, span trac
 
 		return nil
 
-	case *HTTPError:
+	case *NotFound:
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(404)
 

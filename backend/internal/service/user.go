@@ -9,15 +9,15 @@ import (
 )
 
 type UserService struct {
-	db     *pgxpool.Pool
-	q      *db.Queries
+	Db     *pgxpool.Pool
+	Q      *db.Queries
 	Logger *slog.Logger
 }
 
 func NewUserService(db *pgxpool.Pool, logger *slog.Logger, queries *db.Queries) *UserService {
 	return &UserService{
-		db:     db,
-		q:      queries,
+		Db:     db,
+		Q:      queries,
 		Logger: logger,
 	}
 }
