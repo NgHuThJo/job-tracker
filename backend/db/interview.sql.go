@@ -13,7 +13,16 @@ import (
 
 const createInterview = `-- name: CreateInterview :one
 INSERT INTO interview(job_id, round, scheduled_date, notes, outcome)
-    VALUES ($1, $2, $3, $4, $5)
+SELECT
+    $1,
+    $2,
+    $3,
+    $4,
+    $5
+FROM
+    job j
+WHERE
+    j.id = $1
 RETURNING
     id, job_id, round, scheduled_date, notes, outcome, created_at, updated_at
 `
@@ -49,10 +58,16 @@ func (q *Queries) CreateInterview(ctx context.Context, arg CreateInterviewParams
 }
 
 const deleteInterview = `-- name: DeleteInterview :execrows
-DELETE FROM interview i USING job j
-WHERE j.id = i.job_id
-    AND i.id = $1
-    AND j.user_id = $2
+DELETE FROM interview i
+WHERE i.id = $1
+    AND EXISTS (
+        SELECT
+            1
+        FROM
+            job j
+        WHERE
+            j.id = i.job_id
+            AND j.user_id = $2)
 `
 
 type DeleteInterviewParams struct {
@@ -68,7 +83,7 @@ func (q *Queries) DeleteInterview(ctx context.Context, arg DeleteInterviewParams
 	return result.RowsAffected(), nil
 }
 
-const getInterviewById = `-- name: GetInterviewById :one
+const getInterview = `-- name: GetInterview :one
 SELECT
     i.id,
     i.job_id,
@@ -81,15 +96,9 @@ FROM
     INNER JOIN job j ON j.id = i.job_id
 WHERE
     i.id = $1
-    AND j.user_id = $2
 `
 
-type GetInterviewByIdParams struct {
-	ID     int64
-	UserID int64
-}
-
-type GetInterviewByIdRow struct {
+type GetInterviewRow struct {
 	ID            int64
 	JobID         int64
 	Round         string
@@ -98,9 +107,9 @@ type GetInterviewByIdRow struct {
 	Outcome       string
 }
 
-func (q *Queries) GetInterviewById(ctx context.Context, arg GetInterviewByIdParams) (GetInterviewByIdRow, error) {
-	row := q.db.QueryRow(ctx, getInterviewById, arg.ID, arg.UserID)
-	var i GetInterviewByIdRow
+func (q *Queries) GetInterview(ctx context.Context, id int64) (GetInterviewRow, error) {
+	row := q.db.QueryRow(ctx, getInterview, id)
+	var i GetInterviewRow
 	err := row.Scan(
 		&i.ID,
 		&i.JobID,

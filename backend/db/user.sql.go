@@ -111,7 +111,7 @@ func (q *Queries) DeleteUser(ctx context.Context, id int64) (int64, error) {
 	return result.RowsAffected(), nil
 }
 
-const getUserById = `-- name: GetUserById :one
+const getUser = `-- name: GetUser :one
 SELECT
     id,
     name,
@@ -122,15 +122,15 @@ WHERE
     id = $1
 `
 
-type GetUserByIdRow struct {
+type GetUserRow struct {
 	ID    int64
 	Name  string
 	Email string
 }
 
-func (q *Queries) GetUserById(ctx context.Context, id int64) (GetUserByIdRow, error) {
-	row := q.db.QueryRow(ctx, getUserById, id)
-	var i GetUserByIdRow
+func (q *Queries) GetUser(ctx context.Context, id int64) (GetUserRow, error) {
+	row := q.db.QueryRow(ctx, getUser, id)
+	var i GetUserRow
 	err := row.Scan(&i.ID, &i.Name, &i.Email)
 	return i, err
 }

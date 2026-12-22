@@ -1,4 +1,4 @@
--- name: GetJobById :one
+-- name: GetJob :one
 SELECT
     id,
     user_id,
@@ -14,18 +14,29 @@ SELECT
 FROM
     job
 WHERE
-    id = $1
-    AND user_id = $2;
-
+    id = $1;
 
 -- name: CreateJob :one
-INSERT INTO job(user_id, company, role, status, date_applied, deadline, notes, url, salary_min, salary_max)
-    VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
+INSERT INTO job(user_id, company, role, status, date_applied, deadline, notes,
+    url, salary_min, salary_max)
+SELECT
+    $1,
+    $2,
+    $3,
+    $4,
+    $5,
+    $6,
+    $7,
+    $8,
+    $9,
+    $10
+FROM
+    user_account u
+WHERE
+    u.id = $1
 RETURNING
     *;
 
 -- name: DeleteJob :execrows
 DELETE FROM job
-WHERE id = $1
-    AND user_id = $2;
-
+WHERE id = $1;

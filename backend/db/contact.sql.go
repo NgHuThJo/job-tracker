@@ -11,7 +11,98 @@ import (
 	"github.com/jackc/pgx/v5/pgtype"
 )
 
-const getContactById = `-- name: GetContactById :one
+const createContact = `-- name: CreateContact :one
+INSERT INTO contact(job_id, name, outreach_method, role, followup_date,
+    response_status, notes)
+SELECT
+    $1,
+    $2,
+    $3,
+    $4,
+    $5,
+    $6,
+    $7
+FROM
+    job j
+WHERE
+    j.id = $1
+RETURNING
+    id,
+    job_id,
+    name,
+    outreach_method,
+    ROLE,
+    followup_date,
+    response_status,
+    notes
+`
+
+type CreateContactParams struct {
+	JobID          int64
+	Name           string
+	OutreachMethod string
+	Role           string
+	FollowupDate   pgtype.Date
+	ResponseStatus string
+	Notes          string
+}
+
+type CreateContactRow struct {
+	ID             int64
+	JobID          int64
+	Name           string
+	OutreachMethod string
+	Role           string
+	FollowupDate   pgtype.Date
+	ResponseStatus string
+	Notes          string
+}
+
+func (q *Queries) CreateContact(ctx context.Context, arg CreateContactParams) (CreateContactRow, error) {
+	row := q.db.QueryRow(ctx, createContact,
+		arg.JobID,
+		arg.Name,
+		arg.OutreachMethod,
+		arg.Role,
+		arg.FollowupDate,
+		arg.ResponseStatus,
+		arg.Notes,
+	)
+	var i CreateContactRow
+	err := row.Scan(
+		&i.ID,
+		&i.JobID,
+		&i.Name,
+		&i.OutreachMethod,
+		&i.Role,
+		&i.FollowupDate,
+		&i.ResponseStatus,
+		&i.Notes,
+	)
+	return i, err
+}
+
+const deleteContact = `-- name: DeleteContact :execrows
+DELETE FROM contact c
+WHERE c.id = $1
+    AND EXISTS (
+        SELECT
+            1
+        FROM
+            job j
+        WHERE
+            j.id = c.job_id)
+`
+
+func (q *Queries) DeleteContact(ctx context.Context, id int64) (int64, error) {
+	result, err := q.db.Exec(ctx, deleteContact, id)
+	if err != nil {
+		return 0, err
+	}
+	return result.RowsAffected(), nil
+}
+
+const getContact = `-- name: GetContact :one
 SELECT
     c.id,
     c.job_id,
@@ -27,15 +118,9 @@ FROM
     INNER JOIN job j ON j.id = c.job_id
 WHERE
     c.id = $1
-    AND j.user_id = $2
 `
 
-type GetContactByIdParams struct {
-	ID     int64
-	UserID int64
-}
-
-type GetContactByIdRow struct {
+type GetContactRow struct {
 	ID             int64
 	JobID          int64
 	Name           string
@@ -47,9 +132,9 @@ type GetContactByIdRow struct {
 	Notes          string
 }
 
-func (q *Queries) GetContactById(ctx context.Context, arg GetContactByIdParams) (GetContactByIdRow, error) {
-	row := q.db.QueryRow(ctx, getContactById, arg.ID, arg.UserID)
-	var i GetContactByIdRow
+func (q *Queries) GetContact(ctx context.Context, id int64) (GetContactRow, error) {
+	row := q.db.QueryRow(ctx, getContact, id)
+	var i GetContactRow
 	err := row.Scan(
 		&i.ID,
 		&i.JobID,

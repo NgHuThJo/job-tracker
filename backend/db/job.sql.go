@@ -12,8 +12,23 @@ import (
 )
 
 const createJob = `-- name: CreateJob :one
-INSERT INTO job(user_id, company, role, status, date_applied, deadline, notes, url, salary_min, salary_max)
-    VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
+INSERT INTO job(user_id, company, role, status, date_applied, deadline, notes,
+    url, salary_min, salary_max)
+SELECT
+    $1,
+    $2,
+    $3,
+    $4,
+    $5,
+    $6,
+    $7,
+    $8,
+    $9,
+    $10
+FROM
+    user_account u
+WHERE
+    u.id = $1
 RETURNING
     id, user_id, company, role, status, date_applied, deadline, notes, url, salary_min, salary_max, created_at, updated_at
 `
@@ -66,23 +81,17 @@ func (q *Queries) CreateJob(ctx context.Context, arg CreateJobParams) (Job, erro
 const deleteJob = `-- name: DeleteJob :execrows
 DELETE FROM job
 WHERE id = $1
-    AND user_id = $2
 `
 
-type DeleteJobParams struct {
-	ID     int64
-	UserID int64
-}
-
-func (q *Queries) DeleteJob(ctx context.Context, arg DeleteJobParams) (int64, error) {
-	result, err := q.db.Exec(ctx, deleteJob, arg.ID, arg.UserID)
+func (q *Queries) DeleteJob(ctx context.Context, id int64) (int64, error) {
+	result, err := q.db.Exec(ctx, deleteJob, id)
 	if err != nil {
 		return 0, err
 	}
 	return result.RowsAffected(), nil
 }
 
-const getJobById = `-- name: GetJobById :one
+const getJob = `-- name: GetJob :one
 SELECT
     id,
     user_id,
@@ -99,15 +108,9 @@ FROM
     job
 WHERE
     id = $1
-    AND user_id = $2
 `
 
-type GetJobByIdParams struct {
-	ID     int64
-	UserID int64
-}
-
-type GetJobByIdRow struct {
+type GetJobRow struct {
 	ID          int64
 	UserID      int64
 	Company     string
@@ -121,9 +124,9 @@ type GetJobByIdRow struct {
 	SalaryMax   pgtype.Numeric
 }
 
-func (q *Queries) GetJobById(ctx context.Context, arg GetJobByIdParams) (GetJobByIdRow, error) {
-	row := q.db.QueryRow(ctx, getJobById, arg.ID, arg.UserID)
-	var i GetJobByIdRow
+func (q *Queries) GetJob(ctx context.Context, id int64) (GetJobRow, error) {
+	row := q.db.QueryRow(ctx, getJob, id)
+	var i GetJobRow
 	err := row.Scan(
 		&i.ID,
 		&i.UserID,

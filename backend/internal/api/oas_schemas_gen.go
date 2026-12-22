@@ -544,6 +544,44 @@ func (s *CreateJobReq) SetSalaryMax(val OptSalary) {
 	s.SalaryMax = val
 }
 
+type CreateUserCreated struct {
+	ID    NumericId      `json:"id"`
+	Name  NonEmptyString `json:"name"`
+	Email Email          `json:"email"`
+}
+
+// GetID returns the value of ID.
+func (s *CreateUserCreated) GetID() NumericId {
+	return s.ID
+}
+
+// GetName returns the value of Name.
+func (s *CreateUserCreated) GetName() NonEmptyString {
+	return s.Name
+}
+
+// GetEmail returns the value of Email.
+func (s *CreateUserCreated) GetEmail() Email {
+	return s.Email
+}
+
+// SetID sets the value of ID.
+func (s *CreateUserCreated) SetID(val NumericId) {
+	s.ID = val
+}
+
+// SetName sets the value of Name.
+func (s *CreateUserCreated) SetName(val NonEmptyString) {
+	s.Name = val
+}
+
+// SetEmail sets the value of Email.
+func (s *CreateUserCreated) SetEmail(val Email) {
+	s.Email = val
+}
+
+func (*CreateUserCreated) createUserRes() {}
+
 type CreateUserReq struct {
 	Name     NonEmptyString `json:"name"`
 	Email    Email          `json:"email"`
@@ -579,34 +617,6 @@ func (s *CreateUserReq) SetEmail(val Email) {
 func (s *CreateUserReq) SetPassword(val Password) {
 	s.Password = val
 }
-
-// Generic HTTP error object.
-type Created struct {
-	Code    int            `json:"code"`
-	Message NonEmptyString `json:"message"`
-}
-
-// GetCode returns the value of Code.
-func (s *Created) GetCode() int {
-	return s.Code
-}
-
-// GetMessage returns the value of Message.
-func (s *Created) GetMessage() NonEmptyString {
-	return s.Message
-}
-
-// SetCode sets the value of Code.
-func (s *Created) SetCode(val int) {
-	s.Code = val
-}
-
-// SetMessage sets the value of Message.
-func (s *Created) SetMessage(val NonEmptyString) {
-	s.Message = val
-}
-
-func (*Created) createUserRes() {}
 
 type Date time.Time
 

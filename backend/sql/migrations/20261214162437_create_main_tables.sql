@@ -4,10 +4,9 @@ CREATE TABLE user_account(
     email TEXT NOT NULL,
     name TEXT NOT NULL DEFAULT '',
     created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    updated_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT uq_user_account_email UNIQUE (email)
 );
-
-CREATE UNIQUE INDEX uq_user_account_email_lower ON user_account(lower(email));
 
 CREATE TABLE user_credentials(
     id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
@@ -125,6 +124,41 @@ CREATE TRIGGER set_timestamp_interview
     BEFORE UPDATE ON interview
     FOR EACH ROW
     EXECUTE FUNCTION trigger_set_timestamp();
+
+ALTER TABLE job ENABLE ROW LEVEL SECURITY;
+
+CREATE POLICY job_owner_policy ON job
+    FOR ALL
+    USING (user_id = current_setting('app.current_user_id', TRUE)::BIGINT)
+    WITH CHECK (user_id = current_setting('app.current_user_id', TRUE)::BIGINT);
+
+ALTER TABLE contact ENABLE ROW LEVEL SECURITY;
+
+CREATE POLICY contact_owner_policy ON contact
+    FOR ALL
+    USING (EXISTS (
+        SELECT
+            1
+        FROM
+            job
+        WHERE
+            job.id = contact.job_id
+            AND job.user_id = current_setting('app.current_user_id', TRUE)::BIGINT))
+    WITH CHECK (EXISTS (
+        SELECT
+            1
+        FROM
+            job
+        WHERE
+            job.id = contact.job_id
+            AND job.user_id = current_setting('app.current_user_id', TRUE)::BIGINT));
+
+ALTER TABLE user_account ENABLE ROW LEVEL SECURITY;
+
+CREATE POLICY user_account_self_policy ON user_account
+    FOR ALL
+    USING (user_id = current_setting('app.current_user_id', TRUE)::BIGINT)
+    WITH CHECK (user_id = current_setting('app.current_user_id', TRUE)::BIGINT);
 
 -- +goose Down
 DROP TABLE IF EXISTS interview, contact, job, user_account, user_credentials;

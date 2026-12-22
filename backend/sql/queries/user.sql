@@ -1,4 +1,4 @@
--- name: GetUserById :one
+-- name: GetUser :one
 SELECT
     id,
     name,

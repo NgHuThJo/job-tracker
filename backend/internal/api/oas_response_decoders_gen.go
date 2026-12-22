@@ -420,7 +420,7 @@ func decodeCreateUserResponse(resp *http.Response) (res CreateUserRes, _ error) 
 			}
 			d := jx.DecodeBytes(buf)
 
-			var response Created
+			var response CreateUserCreated
 			if err := func() error {
 				if err := response.Decode(d); err != nil {
 					return err

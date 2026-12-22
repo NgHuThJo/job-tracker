@@ -23,7 +23,7 @@ func NewRootHandler(users *UserHandler, jobs *JobHandler) *RootHandler {
 func (h *RootHandler) NewError(ctx context.Context, err error) *api.BadRequestStatusCode {
 	return &api.BadRequestStatusCode{
 		StatusCode: http.StatusBadRequest,
-		Response: api.HTTPError{
+		Response: api.BadRequest{
 			Code:    http.StatusBadRequest,
 			Message: api.NonEmptyString(err.Error()),
 		},

@@ -1,0 +1,22 @@
+package service
+
+import (
+	"jobtracker/db"
+	"log/slog"
+
+	"github.com/jackc/pgx/v5/pgxpool"
+)
+
+type ContactService struct {
+	db     *pgxpool.Pool
+	q      *db.Queries
+	Logger *slog.Logger
+}
+
+func NewContactService(db *pgxpool.Pool, q *db.Queries, logger *slog.Logger) *ContactService {
+	return &ContactService{
+		db:     db,
+		q:      q,
+		Logger: logger,
+	}
+}

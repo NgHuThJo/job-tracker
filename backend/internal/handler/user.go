@@ -34,9 +34,7 @@ func (h *UserHandler) CreateUser(ctx context.Context, req *api.CreateUserReq) (a
 		var pgErr *pgconn.PgError
 
 		if errors.As(err, &pgErr) && pgErr.Code == "23505" {
-			api.
 		}
-
 	}
 
 	return &api.CreateUserCreated{
@@ -52,6 +50,5 @@ func (h *UserHandler) GetUser(ctx context.Context, params api.GetUserParams) (ap
 	return &api.GetUserOK{
 		// ID:    api.NumericId(8),
 		// Name:  api.NonEmptyString("somestring"),
-		// Email: api.Email("someemail@gmail.com"),
 	}, nil
 }

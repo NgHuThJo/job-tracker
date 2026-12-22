@@ -89,7 +89,7 @@ func encodeCreateJobResponse(response CreateJobRes, w http.ResponseWriter, span 
 
 func encodeCreateUserResponse(response CreateUserRes, w http.ResponseWriter, span trace.Span) error {
 	switch response := response.(type) {
-	case *Created:
+	case *CreateUserCreated:
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
 		w.WriteHeader(201)
 

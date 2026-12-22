@@ -1,7 +1,6 @@
 package service
 
 import (
-	"context"
 	"jobtracker/db"
 	"log/slog"
 
@@ -20,7 +19,4 @@ func NewUserService(db *pgxpool.Pool, logger *slog.Logger, queries *db.Queries) 
 		Q:      queries,
 		Logger: logger,
 	}
-}
-
-func (s *UserService) RegisterUser(ctx context.Context, email, name, plainPassword string) (db.UserAccount, error) {
 }
