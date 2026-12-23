@@ -148,9 +148,9 @@ paths:
                 url:
                   $ref: "#/components/schemas/URI"
                 salaryMin:
-                  $ref: "#/components/schemas/Salary"
+                  $ref: "#/components/schemas/Money"
                 salaryMax:
-                  $ref: "#/components/schemas/Salary"
+                  $ref: "#/components/schemas/Money"
       responses:
         "201":
           description: Job created
@@ -192,9 +192,9 @@ paths:
                   url:
                     $ref: "#/components/schemas/URI"
                   salaryMin:
-                    $ref: "#/components/schemas/Salary"
+                    $ref: "#/components/schemas/Money"
                   salaryMax:
-                    $ref: "#/components/schemas/Salary"
+                    $ref: "#/components/schemas/Money"
         "404":
           $ref: "#/components/responses/NotFound"
         default:
@@ -251,13 +251,12 @@ paths:
                     $ref: "#/components/schemas/URI"
                   salaryMin:
                     allOf:
-                      - $ref: "#/components/schemas/Salary"
-                      - default: 0
+                      - $ref: "#/components/schemas/Money"
+                      - default: "0.00"
                   salaryMax:
                     allOf:
-                      - $ref: "#/components/schemas/Salary"
-                      - default: 0
-                        format: int64
+                      - $ref: "#/components/schemas/Money"
+                      - default: "0.00"
                 example:
                   id: 1
                   userId: 1
@@ -268,8 +267,8 @@ paths:
                   deadline: "2026-02-02"
                   notes: some random notes
                   url: https://somerandomdomain.com:8080
-                  salaryMin: 20000
-                  salaryMax: 40000
+                  salaryMin: "20000.00"
+                  salaryMax: "40000.00"
         "404":
           $ref: "#/components/responses/NotFound"
         default:
@@ -575,17 +574,16 @@ components:
           # Always wrap regex patterns in single quotes in YAML,
           # not double quotes; regex pattern is passed literally
           pattern: '.*\S.*'
+    Money:
+      type: string
+      description: Money string, with two fraction digits
+      pattern: '^-?\d+(\.\d+)?$'
+      example: "200.00"
     # Job data types
     JobStatus:
       type: string
       enum: [wishlist, applied, interview, offer, rejected]
       description: Job application status
-    Salary:
-      description: Salary range
-      allOf:
-        - $ref: "#/components/schemas/NonNegativeInteger"
-        - format: int64
-          default: 0
     # Contact data types
     OutreachMethod:
       type: string

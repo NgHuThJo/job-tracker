@@ -315,8 +315,8 @@ type CreateJobCreated struct {
 	Deadline    Date               `json:"deadline"`
 	Notes       EmptyStringDefault `json:"notes"`
 	URL         URI                `json:"url"`
-	SalaryMin   Salary             `json:"salaryMin"`
-	SalaryMax   Salary             `json:"salaryMax"`
+	SalaryMin   Money              `json:"salaryMin"`
+	SalaryMax   Money              `json:"salaryMax"`
 }
 
 // GetID returns the value of ID.
@@ -365,12 +365,12 @@ func (s *CreateJobCreated) GetURL() URI {
 }
 
 // GetSalaryMin returns the value of SalaryMin.
-func (s *CreateJobCreated) GetSalaryMin() Salary {
+func (s *CreateJobCreated) GetSalaryMin() Money {
 	return s.SalaryMin
 }
 
 // GetSalaryMax returns the value of SalaryMax.
-func (s *CreateJobCreated) GetSalaryMax() Salary {
+func (s *CreateJobCreated) GetSalaryMax() Money {
 	return s.SalaryMax
 }
 
@@ -420,12 +420,12 @@ func (s *CreateJobCreated) SetURL(val URI) {
 }
 
 // SetSalaryMin sets the value of SalaryMin.
-func (s *CreateJobCreated) SetSalaryMin(val Salary) {
+func (s *CreateJobCreated) SetSalaryMin(val Money) {
 	s.SalaryMin = val
 }
 
 // SetSalaryMax sets the value of SalaryMax.
-func (s *CreateJobCreated) SetSalaryMax(val Salary) {
+func (s *CreateJobCreated) SetSalaryMax(val Money) {
 	s.SalaryMax = val
 }
 
@@ -440,8 +440,8 @@ type CreateJobReq struct {
 	Deadline    OptDate               `json:"deadline"`
 	Notes       OptEmptyStringDefault `json:"notes"`
 	URL         OptURI                `json:"url"`
-	SalaryMin   OptSalary             `json:"salaryMin"`
-	SalaryMax   OptSalary             `json:"salaryMax"`
+	SalaryMin   OptMoney              `json:"salaryMin"`
+	SalaryMax   OptMoney              `json:"salaryMax"`
 }
 
 // GetUserId returns the value of UserId.
@@ -485,12 +485,12 @@ func (s *CreateJobReq) GetURL() OptURI {
 }
 
 // GetSalaryMin returns the value of SalaryMin.
-func (s *CreateJobReq) GetSalaryMin() OptSalary {
+func (s *CreateJobReq) GetSalaryMin() OptMoney {
 	return s.SalaryMin
 }
 
 // GetSalaryMax returns the value of SalaryMax.
-func (s *CreateJobReq) GetSalaryMax() OptSalary {
+func (s *CreateJobReq) GetSalaryMax() OptMoney {
 	return s.SalaryMax
 }
 
@@ -535,12 +535,12 @@ func (s *CreateJobReq) SetURL(val OptURI) {
 }
 
 // SetSalaryMin sets the value of SalaryMin.
-func (s *CreateJobReq) SetSalaryMin(val OptSalary) {
+func (s *CreateJobReq) SetSalaryMin(val OptMoney) {
 	s.SalaryMin = val
 }
 
 // SetSalaryMax sets the value of SalaryMax.
-func (s *CreateJobReq) SetSalaryMax(val OptSalary) {
+func (s *CreateJobReq) SetSalaryMax(val OptMoney) {
 	s.SalaryMax = val
 }
 
@@ -840,8 +840,8 @@ type GetJobOK struct {
 	Deadline    Date               `json:"deadline"`
 	Notes       EmptyStringDefault `json:"notes"`
 	URL         URI                `json:"url"`
-	SalaryMin   int64              `json:"salaryMin"`
-	SalaryMax   int64              `json:"salaryMax"`
+	SalaryMin   string             `json:"salaryMin"`
+	SalaryMax   string             `json:"salaryMax"`
 }
 
 // GetID returns the value of ID.
@@ -890,12 +890,12 @@ func (s *GetJobOK) GetURL() URI {
 }
 
 // GetSalaryMin returns the value of SalaryMin.
-func (s *GetJobOK) GetSalaryMin() int64 {
+func (s *GetJobOK) GetSalaryMin() string {
 	return s.SalaryMin
 }
 
 // GetSalaryMax returns the value of SalaryMax.
-func (s *GetJobOK) GetSalaryMax() int64 {
+func (s *GetJobOK) GetSalaryMax() string {
 	return s.SalaryMax
 }
 
@@ -945,12 +945,12 @@ func (s *GetJobOK) SetURL(val URI) {
 }
 
 // SetSalaryMin sets the value of SalaryMin.
-func (s *GetJobOK) SetSalaryMin(val int64) {
+func (s *GetJobOK) SetSalaryMin(val string) {
 	s.SalaryMin = val
 }
 
 // SetSalaryMax sets the value of SalaryMax.
-func (s *GetJobOK) SetSalaryMax(val int64) {
+func (s *GetJobOK) SetSalaryMax(val string) {
 	s.SalaryMax = val
 }
 
@@ -1023,6 +1023,8 @@ func (s *JobStatus) UnmarshalText(data []byte) error {
 		return errors.Errorf("invalid value: %q", data)
 	}
 }
+
+type Money string
 
 type NonEmptyString string
 
@@ -1158,38 +1160,38 @@ func (o OptEmptyStringDefault) Or(d EmptyStringDefault) EmptyStringDefault {
 	return d
 }
 
-// NewOptSalary returns new OptSalary with value set to v.
-func NewOptSalary(v Salary) OptSalary {
-	return OptSalary{
+// NewOptMoney returns new OptMoney with value set to v.
+func NewOptMoney(v Money) OptMoney {
+	return OptMoney{
 		Value: v,
 		Set:   true,
 	}
 }
 
-// OptSalary is optional Salary.
-type OptSalary struct {
-	Value Salary
+// OptMoney is optional Money.
+type OptMoney struct {
+	Value Money
 	Set   bool
 }
 
-// IsSet returns true if OptSalary was set.
-func (o OptSalary) IsSet() bool { return o.Set }
+// IsSet returns true if OptMoney was set.
+func (o OptMoney) IsSet() bool { return o.Set }
 
 // Reset unsets value.
-func (o *OptSalary) Reset() {
-	var v Salary
+func (o *OptMoney) Reset() {
+	var v Money
 	o.Value = v
 	o.Set = false
 }
 
 // SetTo sets value to v.
-func (o *OptSalary) SetTo(v Salary) {
+func (o *OptMoney) SetTo(v Money) {
 	o.Set = true
 	o.Value = v
 }
 
 // Get returns value and boolean that denotes whether value was set.
-func (o OptSalary) Get() (v Salary, ok bool) {
+func (o OptMoney) Get() (v Money, ok bool) {
 	if !o.Set {
 		return v, false
 	}
@@ -1197,7 +1199,7 @@ func (o OptSalary) Get() (v Salary, ok bool) {
 }
 
 // Or returns value if set, or given parameter if does not.
-func (o OptSalary) Or(d Salary) Salary {
+func (o OptMoney) Or(d Money) Money {
 	if v, ok := o.Get(); ok {
 		return v
 	}
@@ -1479,7 +1481,5 @@ func (s *Round) UnmarshalText(data []byte) error {
 		return errors.Errorf("invalid value: %q", data)
 	}
 }
-
-type Salary int64
 
 type URI url.URL

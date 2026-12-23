@@ -22,8 +22,9 @@ func NewJobService(db *pgxpool.Pool, logger *slog.Logger, queries *db.Queries) *
 	}
 }
 
-func (svc *JobService) GetJob(ctx context.Context, id int64) db.GetJobByIdRow {
-	db.getjob
-
-	svc.q.CreateJob(ctx)
+func (svc *JobService) GetJob(ctx context.Context, id int64) (db.GetJobRow, error) {
+	row, err := svc.q.GetJob(ctx, id)
+	if err != nil {
+		// if errors.Is(err, pgx.ErrNoRows)
+	}
 }

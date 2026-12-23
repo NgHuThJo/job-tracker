@@ -2051,11 +2051,11 @@ func (s *GetJobOK) encodeFields(e *jx.Encoder) {
 	}
 	{
 		e.FieldStart("salaryMin")
-		e.Int64(s.SalaryMin)
+		e.Str(s.SalaryMin)
 	}
 	{
 		e.FieldStart("salaryMax")
-		e.Int64(s.SalaryMax)
+		e.Str(s.SalaryMax)
 	}
 }
 
@@ -2176,8 +2176,8 @@ func (s *GetJobOK) Decode(d *jx.Decoder) error {
 		case "salaryMin":
 			requiredBitSet[1] |= 1 << 1
 			if err := func() error {
-				v, err := d.Int64()
-				s.SalaryMin = int64(v)
+				v, err := d.Str()
+				s.SalaryMin = string(v)
 				if err != nil {
 					return err
 				}
@@ -2188,8 +2188,8 @@ func (s *GetJobOK) Decode(d *jx.Decoder) error {
 		case "salaryMax":
 			requiredBitSet[1] |= 1 << 2
 			if err := func() error {
-				v, err := d.Int64()
-				s.SalaryMax = int64(v)
+				v, err := d.Str()
+				s.SalaryMax = string(v)
 				if err != nil {
 					return err
 				}
@@ -2340,6 +2340,46 @@ func (s JobStatus) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *JobStatus) UnmarshalJSON(data []byte) error {
+	d := jx.DecodeBytes(data)
+	return s.Decode(d)
+}
+
+// Encode encodes Money as json.
+func (s Money) Encode(e *jx.Encoder) {
+	unwrapped := string(s)
+
+	e.Str(unwrapped)
+}
+
+// Decode decodes Money from json.
+func (s *Money) Decode(d *jx.Decoder) error {
+	if s == nil {
+		return errors.New("invalid: unable to decode Money to nil")
+	}
+	var unwrapped string
+	if err := func() error {
+		v, err := d.Str()
+		unwrapped = string(v)
+		if err != nil {
+			return err
+		}
+		return nil
+	}(); err != nil {
+		return errors.Wrap(err, "alias")
+	}
+	*s = Money(unwrapped)
+	return nil
+}
+
+// MarshalJSON implements stdjson.Marshaler.
+func (s Money) MarshalJSON() ([]byte, error) {
+	e := jx.Encoder{}
+	s.Encode(&e)
+	return e.Bytes(), nil
+}
+
+// UnmarshalJSON implements stdjson.Unmarshaler.
+func (s *Money) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }
@@ -2615,18 +2655,18 @@ func (s *OptEmptyStringDefault) UnmarshalJSON(data []byte) error {
 	return s.Decode(d)
 }
 
-// Encode encodes Salary as json.
-func (o OptSalary) Encode(e *jx.Encoder) {
+// Encode encodes Money as json.
+func (o OptMoney) Encode(e *jx.Encoder) {
 	if !o.Set {
 		return
 	}
 	o.Value.Encode(e)
 }
 
-// Decode decodes Salary from json.
-func (o *OptSalary) Decode(d *jx.Decoder) error {
+// Decode decodes Money from json.
+func (o *OptMoney) Decode(d *jx.Decoder) error {
 	if o == nil {
-		return errors.New("invalid: unable to decode OptSalary to nil")
+		return errors.New("invalid: unable to decode OptMoney to nil")
 	}
 	o.Set = true
 	if err := o.Value.Decode(d); err != nil {
@@ -2636,7 +2676,7 @@ func (o *OptSalary) Decode(d *jx.Decoder) error {
 }
 
 // MarshalJSON implements stdjson.Marshaler.
-func (s OptSalary) MarshalJSON() ([]byte, error) {
+func (s OptMoney) MarshalJSON() ([]byte, error) {
 	if !s.Set {
 		return []byte("null"), nil
 	}
@@ -2646,9 +2686,9 @@ func (s OptSalary) MarshalJSON() ([]byte, error) {
 }
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *OptSalary) UnmarshalJSON(data []byte) error {
+func (s *OptMoney) UnmarshalJSON(data []byte) error {
 	if string(data) == "null" {
-		*s = OptSalary{}
+		*s = OptMoney{}
 		return nil
 	}
 	d := jx.DecodeBytes(data)
@@ -2907,46 +2947,6 @@ func (s Round) MarshalJSON() ([]byte, error) {
 
 // UnmarshalJSON implements stdjson.Unmarshaler.
 func (s *Round) UnmarshalJSON(data []byte) error {
-	d := jx.DecodeBytes(data)
-	return s.Decode(d)
-}
-
-// Encode encodes Salary as json.
-func (s Salary) Encode(e *jx.Encoder) {
-	unwrapped := int64(s)
-
-	e.Int64(unwrapped)
-}
-
-// Decode decodes Salary from json.
-func (s *Salary) Decode(d *jx.Decoder) error {
-	if s == nil {
-		return errors.New("invalid: unable to decode Salary to nil")
-	}
-	var unwrapped int64
-	if err := func() error {
-		v, err := d.Int64()
-		unwrapped = int64(v)
-		if err != nil {
-			return err
-		}
-		return nil
-	}(); err != nil {
-		return errors.Wrap(err, "alias")
-	}
-	*s = Salary(unwrapped)
-	return nil
-}
-
-// MarshalJSON implements stdjson.Marshaler.
-func (s Salary) MarshalJSON() ([]byte, error) {
-	e := jx.Encoder{}
-	s.Encode(&e)
-	return e.Bytes(), nil
-}
-
-// UnmarshalJSON implements stdjson.Unmarshaler.
-func (s *Salary) UnmarshalJSON(data []byte) error {
 	d := jx.DecodeBytes(data)
 	return s.Decode(d)
 }

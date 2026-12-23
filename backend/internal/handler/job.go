@@ -12,6 +12,7 @@ import (
 
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgconn"
+	"github.com/jackc/pgx/v5/pgtype"
 )
 
 type JobHandler struct {
@@ -82,12 +83,17 @@ func (h *JobHandler) GetJob(ctx context.Context, params api.GetJobParams) (api.G
 }
 
 func (h *JobHandler) CreateJob(ctx context.Context, req api.CreateJobReq) (api.CreateJobRes, error) {
-	data := db.CreateJobParams {
-		UserID: int64(req.UserId),
-		Company: string(req.Company),
-	Role: string(req.Role),	
-	Status: string(req.Status),
-	DateApplied: ,
+	data := db.CreateJobParams{
+		UserID:      int64(req.UserId),
+		Company:     string(req.Company),
+		Role:        string(req.Role),
+		Status:      string(req.Status),
+		DateApplied: Date(req.DateApplied),
+		Deadline:    pgtype.Date{},
+		Notes:       string(req.Notes.Or("")),
+		Url:         string(req.URL.Or("")),
+		SalaryMin:   toOptDecimal(req.SalaryMin),
+		SalaryMax:   toOptDecimal(req.SalaryMax),
 	}
 
 	return api.CreateJobCreated{}

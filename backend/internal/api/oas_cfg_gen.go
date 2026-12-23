@@ -18,7 +18,8 @@ import (
 )
 
 var regexMap = map[string]ogenregex.Regexp{
-	".*\\S.*": ogenregex.MustCompile(".*\\S.*"),
+	".*\\S.*":            ogenregex.MustCompile(".*\\S.*"),
+	"^-?\\d+(\\.\\d+)?$": ogenregex.MustCompile("^-?\\d+(\\.\\d+)?$"),
 }
 var (
 	// Allocate option closure once.
