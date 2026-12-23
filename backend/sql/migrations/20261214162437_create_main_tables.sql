@@ -30,13 +30,12 @@ CREATE TABLE job(
     deadline DATE,
     notes TEXT NOT NULL DEFAULT '',
     url TEXT NOT NULL DEFAULT '',
-    salary_min NUMERIC NOT NULL DEFAULT 0,
-    salary_max NUMERIC NOT NULL DEFAULT 0,
+    salary_min NUMERIC(12, 2) NOT NULL DEFAULT 0,
+    salary_max NUMERIC(12, 2) NOT NULL DEFAULT 0,
     created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
     CONSTRAINT fk_job_user_account FOREIGN KEY (user_id) REFERENCES
 	user_account(id) ON DELETE CASCADE ON UPDATE CASCADE,
-    CONSTRAINT uq_job_user_id UNIQUE (user_id),
     CONSTRAINT ck_job_status CHECK (status IN ('wishlist', 'applied',
 	'interview', 'offer', 'rejected')),
     CONSTRAINT ck_job_salary_range CHECK (salary_min >= 0 AND salary_max >= salary_min)
@@ -56,7 +55,6 @@ CREATE TABLE contact(
     updated_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
     CONSTRAINT fk_contact_job FOREIGN KEY (job_id) REFERENCES job(id) ON DELETE
 	CASCADE ON UPDATE CASCADE,
-    CONSTRAINT uq_contact_job UNIQUE (job_id),
     CONSTRAINT ck_contact_outreach_method CHECK (outreach_method IN
 	('linkedin', 'email', 'phone', 'referral',
 	'other')),
@@ -75,7 +73,6 @@ CREATE TABLE interview(
     updated_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
     CONSTRAINT fk_interview_job FOREIGN KEY (job_id) REFERENCES job(id) ON
 	DELETE CASCADE ON UPDATE CASCADE,
-    CONSTRAINT uq_interview_job UNIQUE (job_id),
     CONSTRAINT ck_interview_round CHECK (round IN ('phone_screen',
 	'technical', 'onsite', 'final')),
     CONSTRAINT ck_interview_outcome CHECK (outcome IN ('pending',
@@ -157,8 +154,8 @@ ALTER TABLE user_account ENABLE ROW LEVEL SECURITY;
 
 CREATE POLICY user_account_self_policy ON user_account
     FOR ALL
-    USING (user_id = current_setting('app.current_user_id', TRUE)::BIGINT)
-    WITH CHECK (user_id = current_setting('app.current_user_id', TRUE)::BIGINT);
+    USING (id = current_setting('app.current_user_id', TRUE)::BIGINT)
+    WITH CHECK (id = current_setting('app.current_user_id', TRUE)::BIGINT);
 
 -- +goose Down
 DROP TABLE IF EXISTS interview, contact, job, user_account, user_credentials;

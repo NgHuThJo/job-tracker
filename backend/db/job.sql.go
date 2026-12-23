@@ -9,6 +9,7 @@ import (
 	"context"
 
 	"github.com/jackc/pgx/v5/pgtype"
+	"github.com/shopspring/decimal"
 )
 
 const createJob = `-- name: CreateJob :one
@@ -42,8 +43,8 @@ type CreateJobParams struct {
 	Deadline    pgtype.Date
 	Notes       string
 	Url         string
-	SalaryMin   pgtype.Numeric
-	SalaryMax   pgtype.Numeric
+	SalaryMin   decimal.Decimal
+	SalaryMax   decimal.Decimal
 }
 
 func (q *Queries) CreateJob(ctx context.Context, arg CreateJobParams) (Job, error) {
@@ -120,8 +121,8 @@ type GetJobRow struct {
 	Deadline    pgtype.Date
 	Notes       string
 	Url         string
-	SalaryMin   pgtype.Numeric
-	SalaryMax   pgtype.Numeric
+	SalaryMin   decimal.Decimal
+	SalaryMax   decimal.Decimal
 }
 
 func (q *Queries) GetJob(ctx context.Context, id int64) (GetJobRow, error) {

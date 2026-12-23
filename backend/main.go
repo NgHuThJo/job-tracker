@@ -12,6 +12,8 @@ import (
 	"os"
 	"time"
 
+	pgxdecimal "github.com/jackc/pgx-shopspring-decimal"
+	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 )
 
@@ -130,6 +132,10 @@ func openDb(ctx context.Context, dbConnectionString string) (*pgxpool.Pool, erro
 	config.MaxConns = 10
 	config.MinConns = 1
 	config.MaxConnIdleTime = 30 * time.Minute
+	config.AfterConnect = func(ctx context.Context, conn *pgx.Conn) error {
+		pgxdecimal.Register(conn.TypeMap())
+		return nil
+	}
 
 	pool, err := pgxpool.NewWithConfig(ctx, config)
 

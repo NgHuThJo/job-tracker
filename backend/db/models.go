@@ -6,6 +6,7 @@ package db
 
 import (
 	"github.com/jackc/pgx/v5/pgtype"
+	"github.com/shopspring/decimal"
 )
 
 type Contact struct {
@@ -43,8 +44,8 @@ type Job struct {
 	Deadline    pgtype.Date
 	Notes       string
 	Url         string
-	SalaryMin   pgtype.Numeric
-	SalaryMax   pgtype.Numeric
+	SalaryMin   decimal.Decimal
+	SalaryMax   decimal.Decimal
 	CreatedAt   pgtype.Timestamptz
 	UpdatedAt   pgtype.Timestamptz
 }
