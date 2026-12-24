@@ -7,8 +7,7 @@ package db
 
 import (
 	"context"
-
-	"github.com/jackc/pgx/v5/pgtype"
+	"time"
 )
 
 const createInterview = `-- name: CreateInterview :one
@@ -30,7 +29,7 @@ RETURNING
 type CreateInterviewParams struct {
 	JobID         int64
 	Round         string
-	ScheduledDate pgtype.Date
+	ScheduledDate *time.Time
 	Notes         string
 	Outcome       string
 }
@@ -102,7 +101,7 @@ type GetInterviewRow struct {
 	ID            int64
 	JobID         int64
 	Round         string
-	ScheduledDate pgtype.Date
+	ScheduledDate *time.Time
 	Notes         string
 	Outcome       string
 }

@@ -142,7 +142,7 @@ paths:
                 dateApplied:
                   $ref: "#/components/schemas/Date"
                 deadline:
-                  $ref: "#/components/schemas/Date"
+                  $ref: "#/components/schemas/NullableDate"
                 notes:
                   $ref: "#/components/schemas/EmptyStringDefault"
                 url:
@@ -186,7 +186,7 @@ paths:
                   dateApplied:
                     $ref: "#/components/schemas/Date"
                   deadline:
-                    $ref: "#/components/schemas/Date"
+                    $ref: "#/components/schemas/NullableDate"
                   notes:
                     $ref: "#/components/schemas/EmptyStringDefault"
                   url:
@@ -332,7 +332,7 @@ paths:
                   round:
                     $ref: "#/components/schemas/Round"
                   scheduledDate:
-                    $ref: "#/components/schemas/Date"
+                    $ref: "#/components/schemas/NullableDate"
                   notes:
                     $ref: "#/components/schemas/EmptyStringDefault"
                   outcome:
@@ -373,7 +373,7 @@ paths:
                   round:
                     $ref: "#/components/schemas/Round"
                   scheduledDate:
-                    $ref: "#/components/schemas/Date"
+                    $ref: "#/components/schemas/NullableDate"
                   notes:
                     $ref: "#/components/schemas/EmptyStringDefault"
                   outcome:
@@ -436,7 +436,7 @@ paths:
                   responseStatus:
                     $ref: "#/components/schemas/ResponseStatus"
                   followupDate:
-                    $ref: "#/components/schemas/Date"
+                    $ref: "#/components/schemas/NullableDate"
                   notes:
                     $ref: "#/components/schemas/EmptyStringDefault"
         default:
@@ -484,7 +484,7 @@ paths:
                   outreachDate:
                     $ref: "#/components/schemas/Date"
                   followupDate:
-                    $ref: "#/components/schemas/Date"
+                    $ref: "#/components/schemas/NullableDate"
                   createdAt:
                     $ref: "#/components/schemas/Date"
                   responseStatus:
@@ -550,6 +550,9 @@ components:
       type: string
       format: date
       description: Date without time in ISO 8601 format
+    NullableDate:
+      type: ["string", "null"]
+      format: date
     NonEmptyString:
       type: string
       description: Nonempty string

@@ -5,6 +5,8 @@
 package db
 
 import (
+	"time"
+
 	"github.com/jackc/pgx/v5/pgtype"
 	"github.com/shopspring/decimal"
 )
@@ -15,8 +17,8 @@ type Contact struct {
 	Name           string
 	OutreachMethod string
 	Role           string
-	OutreachDate   pgtype.Date
-	FollowupDate   pgtype.Date
+	OutreachDate   time.Time
+	FollowupDate   *time.Time
 	ResponseStatus string
 	Notes          string
 	CreatedAt      pgtype.Timestamptz
@@ -27,7 +29,7 @@ type Interview struct {
 	ID            int64
 	JobID         int64
 	Round         string
-	ScheduledDate pgtype.Date
+	ScheduledDate *time.Time
 	Notes         string
 	Outcome       string
 	CreatedAt     pgtype.Timestamptz
@@ -40,8 +42,8 @@ type Job struct {
 	Company     string
 	Role        string
 	Status      string
-	DateApplied pgtype.Date
-	Deadline    pgtype.Date
+	DateApplied time.Time
+	Deadline    *time.Time
 	Notes       string
 	Url         string
 	SalaryMin   decimal.Decimal

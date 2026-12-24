@@ -7,8 +7,8 @@ package db
 
 import (
 	"context"
+	"time"
 
-	"github.com/jackc/pgx/v5/pgtype"
 	"github.com/shopspring/decimal"
 )
 
@@ -39,8 +39,8 @@ type CreateJobParams struct {
 	Company     string
 	Role        string
 	Status      string
-	DateApplied pgtype.Date
-	Deadline    pgtype.Date
+	DateApplied time.Time
+	Deadline    *time.Time
 	Notes       string
 	Url         string
 	SalaryMin   decimal.Decimal
@@ -117,8 +117,8 @@ type GetJobRow struct {
 	Company     string
 	Role        string
 	Status      string
-	DateApplied pgtype.Date
-	Deadline    pgtype.Date
+	DateApplied time.Time
+	Deadline    *time.Time
 	Notes       string
 	Url         string
 	SalaryMin   decimal.Decimal

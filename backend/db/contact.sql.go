@@ -7,8 +7,7 @@ package db
 
 import (
 	"context"
-
-	"github.com/jackc/pgx/v5/pgtype"
+	"time"
 )
 
 const createContact = `-- name: CreateContact :one
@@ -42,7 +41,7 @@ type CreateContactParams struct {
 	Name           string
 	OutreachMethod string
 	Role           string
-	FollowupDate   pgtype.Date
+	FollowupDate   *time.Time
 	ResponseStatus string
 	Notes          string
 }
@@ -53,7 +52,7 @@ type CreateContactRow struct {
 	Name           string
 	OutreachMethod string
 	Role           string
-	FollowupDate   pgtype.Date
+	FollowupDate   *time.Time
 	ResponseStatus string
 	Notes          string
 }
@@ -126,8 +125,8 @@ type GetContactRow struct {
 	Name           string
 	OutreachMethod string
 	Role           string
-	OutreachDate   pgtype.Date
-	FollowupDate   pgtype.Date
+	OutreachDate   time.Time
+	FollowupDate   *time.Time
 	ResponseStatus string
 	Notes          string
 }

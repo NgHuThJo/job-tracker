@@ -2,6 +2,7 @@ package service
 
 import (
 	"context"
+	"fmt"
 	"jobtracker/db"
 	"log/slog"
 
@@ -22,9 +23,12 @@ func NewJobService(db *pgxpool.Pool, logger *slog.Logger, queries *db.Queries) *
 	}
 }
 
-func (svc *JobService) GetJob(ctx context.Context, id int64) (db.GetJobRow, error) {
+func (svc *JobService) GetJob(ctx context.Context, id int64) (*db.GetJobRow, error) {
 	row, err := svc.q.GetJob(ctx, id)
+
 	if err != nil {
-		// if errors.Is(err, pgx.ErrNoRows)
+		return nil, fmt.Errorf("failed to get job: %w", err)
 	}
+
+	return &row, nil
 }
