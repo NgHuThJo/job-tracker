@@ -36,5 +36,4 @@ WHERE i.id = $1
         FROM
             job j
         WHERE
-            j.id = i.job_id
-            AND j.user_id = $2);
+            j.id = i.job_id);

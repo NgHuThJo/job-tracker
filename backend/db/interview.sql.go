@@ -65,17 +65,11 @@ WHERE i.id = $1
         FROM
             job j
         WHERE
-            j.id = i.job_id
-            AND j.user_id = $2)
+            j.id = i.job_id)
 `
 
-type DeleteInterviewParams struct {
-	ID     int64
-	UserID int64
-}
-
-func (q *Queries) DeleteInterview(ctx context.Context, arg DeleteInterviewParams) (int64, error) {
-	result, err := q.db.Exec(ctx, deleteInterview, arg.ID, arg.UserID)
+func (q *Queries) DeleteInterview(ctx context.Context, id int64) (int64, error) {
+	result, err := q.db.Exec(ctx, deleteInterview, id)
 	if err != nil {
 		return 0, err
 	}

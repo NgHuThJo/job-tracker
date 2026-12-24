@@ -103,7 +103,7 @@ type CreateContactCreated struct {
 	OutreachMethod OutreachMethod     `json:"outreachMethod"`
 	OutreachDate   Date               `json:"outreachDate"`
 	ResponseStatus ResponseStatus     `json:"responseStatus"`
-	FollowupDate   Date               `json:"followupDate"`
+	FollowupDate   NilNullableDate    `json:"followupDate"`
 	Notes          EmptyStringDefault `json:"notes"`
 }
 
@@ -138,7 +138,7 @@ func (s *CreateContactCreated) GetResponseStatus() ResponseStatus {
 }
 
 // GetFollowupDate returns the value of FollowupDate.
-func (s *CreateContactCreated) GetFollowupDate() Date {
+func (s *CreateContactCreated) GetFollowupDate() NilNullableDate {
 	return s.FollowupDate
 }
 
@@ -178,7 +178,7 @@ func (s *CreateContactCreated) SetResponseStatus(val ResponseStatus) {
 }
 
 // SetFollowupDate sets the value of FollowupDate.
-func (s *CreateContactCreated) SetFollowupDate(val Date) {
+func (s *CreateContactCreated) SetFollowupDate(val NilNullableDate) {
 	s.FollowupDate = val
 }
 
@@ -191,7 +191,7 @@ type CreateInterviewCreated struct {
 	ID            NumericId          `json:"id"`
 	JobId         NumericId          `json:"jobId"`
 	Round         Round              `json:"round"`
-	ScheduledDate Date               `json:"scheduledDate"`
+	ScheduledDate NilNullableDate    `json:"scheduledDate"`
 	Notes         EmptyStringDefault `json:"notes"`
 	Outcome       Outcome            `json:"outcome"`
 }
@@ -212,7 +212,7 @@ func (s *CreateInterviewCreated) GetRound() Round {
 }
 
 // GetScheduledDate returns the value of ScheduledDate.
-func (s *CreateInterviewCreated) GetScheduledDate() Date {
+func (s *CreateInterviewCreated) GetScheduledDate() NilNullableDate {
 	return s.ScheduledDate
 }
 
@@ -242,7 +242,7 @@ func (s *CreateInterviewCreated) SetRound(val Round) {
 }
 
 // SetScheduledDate sets the value of ScheduledDate.
-func (s *CreateInterviewCreated) SetScheduledDate(val Date) {
+func (s *CreateInterviewCreated) SetScheduledDate(val NilNullableDate) {
 	s.ScheduledDate = val
 }
 
@@ -312,7 +312,7 @@ type CreateJobCreated struct {
 	Role        NonEmptyString     `json:"role"`
 	Status      JobStatus          `json:"status"`
 	DateApplied Date               `json:"dateApplied"`
-	Deadline    Date               `json:"deadline"`
+	Deadline    NilNullableDate    `json:"deadline"`
 	Notes       EmptyStringDefault `json:"notes"`
 	URL         URI                `json:"url"`
 	SalaryMin   Money              `json:"salaryMin"`
@@ -350,7 +350,7 @@ func (s *CreateJobCreated) GetDateApplied() Date {
 }
 
 // GetDeadline returns the value of Deadline.
-func (s *CreateJobCreated) GetDeadline() Date {
+func (s *CreateJobCreated) GetDeadline() NilNullableDate {
 	return s.Deadline
 }
 
@@ -405,7 +405,7 @@ func (s *CreateJobCreated) SetDateApplied(val Date) {
 }
 
 // SetDeadline sets the value of Deadline.
-func (s *CreateJobCreated) SetDeadline(val Date) {
+func (s *CreateJobCreated) SetDeadline(val NilNullableDate) {
 	s.Deadline = val
 }
 
@@ -437,7 +437,7 @@ type CreateJobReq struct {
 	Role        NonEmptyString        `json:"role"`
 	Status      JobStatus             `json:"status"`
 	DateApplied Date                  `json:"dateApplied"`
-	Deadline    OptDate               `json:"deadline"`
+	Deadline    OptNilNullableDate    `json:"deadline"`
 	Notes       OptEmptyStringDefault `json:"notes"`
 	URL         OptURI                `json:"url"`
 	SalaryMin   OptMoney              `json:"salaryMin"`
@@ -470,7 +470,7 @@ func (s *CreateJobReq) GetDateApplied() Date {
 }
 
 // GetDeadline returns the value of Deadline.
-func (s *CreateJobReq) GetDeadline() OptDate {
+func (s *CreateJobReq) GetDeadline() OptNilNullableDate {
 	return s.Deadline
 }
 
@@ -520,7 +520,7 @@ func (s *CreateJobReq) SetDateApplied(val Date) {
 }
 
 // SetDeadline sets the value of Deadline.
-func (s *CreateJobReq) SetDeadline(val OptDate) {
+func (s *CreateJobReq) SetDeadline(val OptNilNullableDate) {
 	s.Deadline = val
 }
 
@@ -651,7 +651,7 @@ type GetContactOK struct {
 	OutreachMethod OutreachMethod     `json:"outreachMethod"`
 	Role           NonEmptyString     `json:"role"`
 	OutreachDate   Date               `json:"outreachDate"`
-	FollowupDate   Date               `json:"followupDate"`
+	FollowupDate   NilNullableDate    `json:"followupDate"`
 	CreatedAt      Date               `json:"createdAt"`
 	ResponseStatus ResponseStatus     `json:"responseStatus"`
 	Notes          EmptyStringDefault `json:"notes"`
@@ -688,7 +688,7 @@ func (s *GetContactOK) GetOutreachDate() Date {
 }
 
 // GetFollowupDate returns the value of FollowupDate.
-func (s *GetContactOK) GetFollowupDate() Date {
+func (s *GetContactOK) GetFollowupDate() NilNullableDate {
 	return s.FollowupDate
 }
 
@@ -738,7 +738,7 @@ func (s *GetContactOK) SetOutreachDate(val Date) {
 }
 
 // SetFollowupDate sets the value of FollowupDate.
-func (s *GetContactOK) SetFollowupDate(val Date) {
+func (s *GetContactOK) SetFollowupDate(val NilNullableDate) {
 	s.FollowupDate = val
 }
 
@@ -763,7 +763,7 @@ type GetInterviewOK struct {
 	ID            NumericId          `json:"id"`
 	JobId         NumericId          `json:"jobId"`
 	Round         Round              `json:"round"`
-	ScheduledDate Date               `json:"scheduledDate"`
+	ScheduledDate NilNullableDate    `json:"scheduledDate"`
 	Notes         EmptyStringDefault `json:"notes"`
 	Outcome       Outcome            `json:"outcome"`
 }
@@ -784,7 +784,7 @@ func (s *GetInterviewOK) GetRound() Round {
 }
 
 // GetScheduledDate returns the value of ScheduledDate.
-func (s *GetInterviewOK) GetScheduledDate() Date {
+func (s *GetInterviewOK) GetScheduledDate() NilNullableDate {
 	return s.ScheduledDate
 }
 
@@ -814,7 +814,7 @@ func (s *GetInterviewOK) SetRound(val Round) {
 }
 
 // SetScheduledDate sets the value of ScheduledDate.
-func (s *GetInterviewOK) SetScheduledDate(val Date) {
+func (s *GetInterviewOK) SetScheduledDate(val NilNullableDate) {
 	s.ScheduledDate = val
 }
 
@@ -1026,6 +1026,51 @@ func (s *JobStatus) UnmarshalText(data []byte) error {
 
 type Money string
 
+// NewNilNullableDate returns new NilNullableDate with value set to v.
+func NewNilNullableDate(v NullableDate) NilNullableDate {
+	return NilNullableDate{
+		Value: v,
+	}
+}
+
+// NilNullableDate is nullable NullableDate.
+type NilNullableDate struct {
+	Value NullableDate
+	Null  bool
+}
+
+// SetTo sets value to v.
+func (o *NilNullableDate) SetTo(v NullableDate) {
+	o.Null = false
+	o.Value = v
+}
+
+// IsNull returns true if value is Null.
+func (o NilNullableDate) IsNull() bool { return o.Null }
+
+// SetToNull sets value to null.
+func (o *NilNullableDate) SetToNull() {
+	o.Null = true
+	var v NullableDate
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o NilNullableDate) Get() (v NullableDate, ok bool) {
+	if o.Null {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o NilNullableDate) Or(d NullableDate) NullableDate {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
 type NonEmptyString string
 
 // Generic HTTP error object.
@@ -1066,53 +1111,9 @@ func (*NotFound) getInterviewRes()    {}
 func (*NotFound) getJobRes()          {}
 func (*NotFound) getUserRes()         {}
 
+type NullableDate time.Time
+
 type NumericId int64
-
-// NewOptDate returns new OptDate with value set to v.
-func NewOptDate(v Date) OptDate {
-	return OptDate{
-		Value: v,
-		Set:   true,
-	}
-}
-
-// OptDate is optional Date.
-type OptDate struct {
-	Value Date
-	Set   bool
-}
-
-// IsSet returns true if OptDate was set.
-func (o OptDate) IsSet() bool { return o.Set }
-
-// Reset unsets value.
-func (o *OptDate) Reset() {
-	var v Date
-	o.Value = v
-	o.Set = false
-}
-
-// SetTo sets value to v.
-func (o *OptDate) SetTo(v Date) {
-	o.Set = true
-	o.Value = v
-}
-
-// Get returns value and boolean that denotes whether value was set.
-func (o OptDate) Get() (v Date, ok bool) {
-	if !o.Set {
-		return v, false
-	}
-	return o.Value, true
-}
-
-// Or returns value if set, or given parameter if does not.
-func (o OptDate) Or(d Date) Date {
-	if v, ok := o.Get(); ok {
-		return v
-	}
-	return d
-}
 
 // NewOptEmptyStringDefault returns new OptEmptyStringDefault with value set to v.
 func NewOptEmptyStringDefault(v EmptyStringDefault) OptEmptyStringDefault {
@@ -1200,6 +1201,74 @@ func (o OptMoney) Get() (v Money, ok bool) {
 
 // Or returns value if set, or given parameter if does not.
 func (o OptMoney) Or(d Money) Money {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
+
+// NewOptNilNullableDate returns new OptNilNullableDate with value set to v.
+func NewOptNilNullableDate(v NullableDate) OptNilNullableDate {
+	return OptNilNullableDate{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptNilNullableDate is optional nullable NullableDate.
+type OptNilNullableDate struct {
+	Value NullableDate
+	Set   bool
+	Null  bool
+}
+
+// IsSet returns true if OptNilNullableDate was set.
+func (o OptNilNullableDate) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptNilNullableDate) Reset() {
+	var v NullableDate
+	o.Value = v
+	o.Set = false
+	o.Null = false
+}
+
+// SetTo sets value to v.
+func (o *OptNilNullableDate) SetTo(v NullableDate) {
+	o.Set = true
+	o.Null = false
+	o.Value = v
+}
+
+// IsNull returns true if value is Null.
+func (o OptNilNullableDate) IsNull() bool { return o.Null }
+
+// SetToNull sets value to null.
+func (o *OptNilNullableDate) SetToNull() {
+	o.Set = true
+	o.Null = true
+	var v NullableDate
+	o.Value = v
+}
+
+// IsEmpty returns true if the field was omitted from the payload (not Set and not Null).
+func (o OptNilNullableDate) IsEmpty() bool {
+	return !o.Set && !o.Null
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptNilNullableDate) Get() (v NullableDate, ok bool) {
+	if o.Null {
+		return v, false
+	}
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptNilNullableDate) Or(d NullableDate) NullableDate {
 	if v, ok := o.Get(); ok {
 		return v
 	}

@@ -23,6 +23,16 @@ func NewJobService(db *pgxpool.Pool, logger *slog.Logger, queries *db.Queries) *
 	}
 }
 
+func (svc *JobService) CreateJob(ctx context.Context, params db.CreateJobParams) (*db.CreateJobRow, error) {
+	row, err := svc.q.CreateJob(ctx, params)
+
+	if err != nil {
+		return nil, fmt.Errorf("failed to get job: %w", err)
+	}
+
+	return &row, nil
+}
+
 func (svc *JobService) GetJob(ctx context.Context, id int64) (*db.GetJobRow, error) {
 	row, err := svc.q.GetJob(ctx, id)
 
@@ -31,4 +41,14 @@ func (svc *JobService) GetJob(ctx context.Context, id int64) (*db.GetJobRow, err
 	}
 
 	return &row, nil
+}
+
+func (svc *JobService) DeleteJob(ctx context.Context, id int64) error {
+	row, err := svc.q.DeleteJob(ctx, id)
+
+	if row == 0 {
+		return fmt.Errorf("failed to delete job: %w", err)
+	}
+
+	return nil
 }

@@ -274,6 +274,8 @@ paths:
         default:
           $ref: "#/components/responses/BadRequest"
     delete:
+      parameters:
+        - $ref: "#/components/parameters/RouteId"
       operationId: deleteJob
       summary: Delete job
       description: Delete specific job application

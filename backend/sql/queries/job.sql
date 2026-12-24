@@ -35,7 +35,17 @@ FROM
 WHERE
     u.id = $1
 RETURNING
-    *;
+    id,
+    user_id,
+    company,
+    ROLE,
+    status,
+    date_applied,
+    deadline,
+    notes,
+    url,
+    salary_min,
+    salary_max;
 
 -- name: DeleteJob :execrows
 DELETE FROM job

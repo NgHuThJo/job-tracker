@@ -31,7 +31,17 @@ FROM
 WHERE
     u.id = $1
 RETURNING
-    id, user_id, company, role, status, date_applied, deadline, notes, url, salary_min, salary_max, created_at, updated_at
+    id,
+    user_id,
+    company,
+    ROLE,
+    status,
+    date_applied,
+    deadline,
+    notes,
+    url,
+    salary_min,
+    salary_max
 `
 
 type CreateJobParams struct {
@@ -47,7 +57,21 @@ type CreateJobParams struct {
 	SalaryMax   decimal.Decimal
 }
 
-func (q *Queries) CreateJob(ctx context.Context, arg CreateJobParams) (Job, error) {
+type CreateJobRow struct {
+	ID          int64
+	UserID      int64
+	Company     string
+	Role        string
+	Status      string
+	DateApplied time.Time
+	Deadline    *time.Time
+	Notes       string
+	Url         string
+	SalaryMin   decimal.Decimal
+	SalaryMax   decimal.Decimal
+}
+
+func (q *Queries) CreateJob(ctx context.Context, arg CreateJobParams) (CreateJobRow, error) {
 	row := q.db.QueryRow(ctx, createJob,
 		arg.UserID,
 		arg.Company,
@@ -60,7 +84,7 @@ func (q *Queries) CreateJob(ctx context.Context, arg CreateJobParams) (Job, erro
 		arg.SalaryMin,
 		arg.SalaryMax,
 	)
-	var i Job
+	var i CreateJobRow
 	err := row.Scan(
 		&i.ID,
 		&i.UserID,
@@ -73,8 +97,6 @@ func (q *Queries) CreateJob(ctx context.Context, arg CreateJobParams) (Job, erro
 		&i.Url,
 		&i.SalaryMin,
 		&i.SalaryMax,
-		&i.CreatedAt,
-		&i.UpdatedAt,
 	)
 	return i, err
 }
