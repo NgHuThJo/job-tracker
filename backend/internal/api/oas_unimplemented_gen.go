@@ -121,10 +121,10 @@ func (UnimplementedHandler) GetUser(ctx context.Context, params GetUserParams) (
 	return r, ht.ErrNotImplemented
 }
 
-// NewError creates *BadRequestStatusCode from error returned by handler.
+// NewError creates *DefaultErrorStatusCode from error returned by handler.
 //
 // Used for common default response.
-func (UnimplementedHandler) NewError(ctx context.Context, err error) (r *BadRequestStatusCode) {
-	r = new(BadRequestStatusCode)
+func (UnimplementedHandler) NewError(ctx context.Context, err error) (r *DefaultErrorStatusCode) {
+	r = new(DefaultErrorStatusCode)
 	return r
 }

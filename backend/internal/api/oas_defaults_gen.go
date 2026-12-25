@@ -2,6 +2,11 @@
 
 package api
 
+import (
+	"github.com/go-faster/jx"
+	"github.com/ogen-go/ogen/json"
+)
+
 // setDefaults set default value of fields.
 func (s *CreateContactCreated) setDefaults() {
 	{
@@ -32,6 +37,10 @@ func (s *CreateJobCreated) setDefaults() {
 		val := string("")
 		s.Notes = EmptyStringDefault(val)
 	}
+	{
+		val, _ := json.DecodeURI(jx.DecodeStr("\"\""))
+		s.URL = URI(val)
+	}
 }
 
 // setDefaults set default value of fields.
@@ -39,6 +48,10 @@ func (s *CreateJobReq) setDefaults() {
 	{
 		val := string("")
 		s.Notes.SetTo(EmptyStringDefault(val))
+	}
+	{
+		val, _ := json.DecodeURI(jx.DecodeStr("\"\""))
+		s.URL.SetTo(URI(val))
 	}
 }
 
@@ -67,5 +80,9 @@ func (s *GetJobOK) setDefaults() {
 	{
 		val := string("")
 		s.Notes = EmptyStringDefault(val)
+	}
+	{
+		val, _ := json.DecodeURI(jx.DecodeStr("\"\""))
+		s.URL = URI(val)
 	}
 }

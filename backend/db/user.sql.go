@@ -13,7 +13,7 @@ const createUser = `-- name: CreateUser :one
 INSERT INTO user_account(email, name)
     VALUES ($1, $2)
 RETURNING
-    id, email, name, created_at, updated_at
+    id, email, name
 `
 
 type CreateUserParams struct {
@@ -21,16 +21,16 @@ type CreateUserParams struct {
 	Name  string
 }
 
-func (q *Queries) CreateUser(ctx context.Context, arg CreateUserParams) (UserAccount, error) {
+type CreateUserRow struct {
+	ID    int64
+	Email string
+	Name  string
+}
+
+func (q *Queries) CreateUser(ctx context.Context, arg CreateUserParams) (CreateUserRow, error) {
 	row := q.db.QueryRow(ctx, createUser, arg.Email, arg.Name)
-	var i UserAccount
-	err := row.Scan(
-		&i.ID,
-		&i.Email,
-		&i.Name,
-		&i.CreatedAt,
-		&i.UpdatedAt,
-	)
+	var i CreateUserRow
+	err := row.Scan(&i.ID, &i.Email, &i.Name)
 	return i, err
 }
 

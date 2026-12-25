@@ -10,68 +10,15 @@ import (
 	"github.com/go-faster/errors"
 )
 
-func (s *BadRequestStatusCode) Error() string {
+func (s *DefaultErrorStatusCode) Error() string {
 	return fmt.Sprintf("code %d: %+v", s.StatusCode, s.Response)
-}
-
-// Generic HTTP error object.
-// Ref: #/components/schemas/BadRequest
-type BadRequest struct {
-	Code    int            `json:"code"`
-	Message NonEmptyString `json:"message"`
-}
-
-// GetCode returns the value of Code.
-func (s *BadRequest) GetCode() int {
-	return s.Code
-}
-
-// GetMessage returns the value of Message.
-func (s *BadRequest) GetMessage() NonEmptyString {
-	return s.Message
-}
-
-// SetCode sets the value of Code.
-func (s *BadRequest) SetCode(val int) {
-	s.Code = val
-}
-
-// SetMessage sets the value of Message.
-func (s *BadRequest) SetMessage(val NonEmptyString) {
-	s.Message = val
-}
-
-// BadRequestStatusCode wraps BadRequest with StatusCode.
-type BadRequestStatusCode struct {
-	StatusCode int
-	Response   BadRequest
-}
-
-// GetStatusCode returns the value of StatusCode.
-func (s *BadRequestStatusCode) GetStatusCode() int {
-	return s.StatusCode
-}
-
-// GetResponse returns the value of Response.
-func (s *BadRequestStatusCode) GetResponse() BadRequest {
-	return s.Response
-}
-
-// SetStatusCode sets the value of StatusCode.
-func (s *BadRequestStatusCode) SetStatusCode(val int) {
-	s.StatusCode = val
-}
-
-// SetResponse sets the value of Response.
-func (s *BadRequestStatusCode) SetResponse(val BadRequest) {
-	s.Response = val
 }
 
 // Generic HTTP error object.
 // Ref: #/components/schemas/Conflict
 type Conflict struct {
-	Code    int            `json:"code"`
-	Message NonEmptyString `json:"message"`
+	Code    int    `json:"code"`
+	Message string `json:"message"`
 }
 
 // GetCode returns the value of Code.
@@ -80,7 +27,7 @@ func (s *Conflict) GetCode() int {
 }
 
 // GetMessage returns the value of Message.
-func (s *Conflict) GetMessage() NonEmptyString {
+func (s *Conflict) GetMessage() string {
 	return s.Message
 }
 
@@ -90,7 +37,7 @@ func (s *Conflict) SetCode(val int) {
 }
 
 // SetMessage sets the value of Message.
-func (s *Conflict) SetMessage(val NonEmptyString) {
+func (s *Conflict) SetMessage(val string) {
 	s.Message = val
 }
 
@@ -620,6 +567,59 @@ func (s *CreateUserReq) SetPassword(val Password) {
 
 type Date time.Time
 
+// Generic HTTP error object.
+// Ref: #/components/schemas/DefaultError
+type DefaultError struct {
+	Code    int    `json:"code"`
+	Message string `json:"message"`
+}
+
+// GetCode returns the value of Code.
+func (s *DefaultError) GetCode() int {
+	return s.Code
+}
+
+// GetMessage returns the value of Message.
+func (s *DefaultError) GetMessage() string {
+	return s.Message
+}
+
+// SetCode sets the value of Code.
+func (s *DefaultError) SetCode(val int) {
+	s.Code = val
+}
+
+// SetMessage sets the value of Message.
+func (s *DefaultError) SetMessage(val string) {
+	s.Message = val
+}
+
+// DefaultErrorStatusCode wraps DefaultError with StatusCode.
+type DefaultErrorStatusCode struct {
+	StatusCode int
+	Response   DefaultError
+}
+
+// GetStatusCode returns the value of StatusCode.
+func (s *DefaultErrorStatusCode) GetStatusCode() int {
+	return s.StatusCode
+}
+
+// GetResponse returns the value of Response.
+func (s *DefaultErrorStatusCode) GetResponse() DefaultError {
+	return s.Response
+}
+
+// SetStatusCode sets the value of StatusCode.
+func (s *DefaultErrorStatusCode) SetStatusCode(val int) {
+	s.StatusCode = val
+}
+
+// SetResponse sets the value of Response.
+func (s *DefaultErrorStatusCode) SetResponse(val DefaultError) {
+	s.Response = val
+}
+
 // DeleteContactNoContent is response for DeleteContact operation.
 type DeleteContactNoContent struct{}
 
@@ -1076,8 +1076,8 @@ type NonEmptyString string
 // Generic HTTP error object.
 // Ref: #/components/schemas/NotFound
 type NotFound struct {
-	Code    int            `json:"code"`
-	Message NonEmptyString `json:"message"`
+	Code    int    `json:"code"`
+	Message string `json:"message"`
 }
 
 // GetCode returns the value of Code.
@@ -1086,7 +1086,7 @@ func (s *NotFound) GetCode() int {
 }
 
 // GetMessage returns the value of Message.
-func (s *NotFound) GetMessage() NonEmptyString {
+func (s *NotFound) GetMessage() string {
 	return s.Message
 }
 
@@ -1096,7 +1096,7 @@ func (s *NotFound) SetCode(val int) {
 }
 
 // SetMessage sets the value of Message.
-func (s *NotFound) SetMessage(val NonEmptyString) {
+func (s *NotFound) SetMessage(val string) {
 	s.Message = val
 }
 

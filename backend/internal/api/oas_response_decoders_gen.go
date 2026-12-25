@@ -61,7 +61,7 @@ func decodeCreateContactResponse(resp *http.Response) (res *CreateContactCreated
 		}
 	}
 	// Convenient error response.
-	defRes, err := func() (res *BadRequestStatusCode, err error) {
+	defRes, err := func() (res *DefaultErrorStatusCode, err error) {
 		ct, _, err := mime.ParseMediaType(resp.Header.Get("Content-Type"))
 		if err != nil {
 			return res, errors.Wrap(err, "parse media type")
@@ -74,7 +74,7 @@ func decodeCreateContactResponse(resp *http.Response) (res *CreateContactCreated
 			}
 			d := jx.DecodeBytes(buf)
 
-			var response BadRequest
+			var response DefaultError
 			if err := func() error {
 				if err := response.Decode(d); err != nil {
 					return err
@@ -91,16 +91,7 @@ func decodeCreateContactResponse(resp *http.Response) (res *CreateContactCreated
 				}
 				return res, err
 			}
-			// Validate response.
-			if err := func() error {
-				if err := response.Validate(); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return res, errors.Wrap(err, "validate")
-			}
-			return &BadRequestStatusCode{
+			return &DefaultErrorStatusCode{
 				StatusCode: resp.StatusCode,
 				Response:   response,
 			}, nil
@@ -191,22 +182,13 @@ func decodeCreateInterviewResponse(resp *http.Response) (res CreateInterviewRes,
 				}
 				return res, err
 			}
-			// Validate response.
-			if err := func() error {
-				if err := response.Validate(); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return res, errors.Wrap(err, "validate")
-			}
 			return &response, nil
 		default:
 			return res, validate.InvalidContentType(ct)
 		}
 	}
 	// Convenient error response.
-	defRes, err := func() (res *BadRequestStatusCode, err error) {
+	defRes, err := func() (res *DefaultErrorStatusCode, err error) {
 		ct, _, err := mime.ParseMediaType(resp.Header.Get("Content-Type"))
 		if err != nil {
 			return res, errors.Wrap(err, "parse media type")
@@ -219,7 +201,7 @@ func decodeCreateInterviewResponse(resp *http.Response) (res CreateInterviewRes,
 			}
 			d := jx.DecodeBytes(buf)
 
-			var response BadRequest
+			var response DefaultError
 			if err := func() error {
 				if err := response.Decode(d); err != nil {
 					return err
@@ -236,16 +218,7 @@ func decodeCreateInterviewResponse(resp *http.Response) (res CreateInterviewRes,
 				}
 				return res, err
 			}
-			// Validate response.
-			if err := func() error {
-				if err := response.Validate(); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return res, errors.Wrap(err, "validate")
-			}
-			return &BadRequestStatusCode{
+			return &DefaultErrorStatusCode{
 				StatusCode: resp.StatusCode,
 				Response:   response,
 			}, nil
@@ -336,22 +309,13 @@ func decodeCreateJobResponse(resp *http.Response) (res CreateJobRes, _ error) {
 				}
 				return res, err
 			}
-			// Validate response.
-			if err := func() error {
-				if err := response.Validate(); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return res, errors.Wrap(err, "validate")
-			}
 			return &response, nil
 		default:
 			return res, validate.InvalidContentType(ct)
 		}
 	}
 	// Convenient error response.
-	defRes, err := func() (res *BadRequestStatusCode, err error) {
+	defRes, err := func() (res *DefaultErrorStatusCode, err error) {
 		ct, _, err := mime.ParseMediaType(resp.Header.Get("Content-Type"))
 		if err != nil {
 			return res, errors.Wrap(err, "parse media type")
@@ -364,7 +328,7 @@ func decodeCreateJobResponse(resp *http.Response) (res CreateJobRes, _ error) {
 			}
 			d := jx.DecodeBytes(buf)
 
-			var response BadRequest
+			var response DefaultError
 			if err := func() error {
 				if err := response.Decode(d); err != nil {
 					return err
@@ -381,16 +345,7 @@ func decodeCreateJobResponse(resp *http.Response) (res CreateJobRes, _ error) {
 				}
 				return res, err
 			}
-			// Validate response.
-			if err := func() error {
-				if err := response.Validate(); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return res, errors.Wrap(err, "validate")
-			}
-			return &BadRequestStatusCode{
+			return &DefaultErrorStatusCode{
 				StatusCode: resp.StatusCode,
 				Response:   response,
 			}, nil
@@ -481,22 +436,13 @@ func decodeCreateUserResponse(resp *http.Response) (res CreateUserRes, _ error) 
 				}
 				return res, err
 			}
-			// Validate response.
-			if err := func() error {
-				if err := response.Validate(); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return res, errors.Wrap(err, "validate")
-			}
 			return &response, nil
 		default:
 			return res, validate.InvalidContentType(ct)
 		}
 	}
 	// Convenient error response.
-	defRes, err := func() (res *BadRequestStatusCode, err error) {
+	defRes, err := func() (res *DefaultErrorStatusCode, err error) {
 		ct, _, err := mime.ParseMediaType(resp.Header.Get("Content-Type"))
 		if err != nil {
 			return res, errors.Wrap(err, "parse media type")
@@ -509,7 +455,7 @@ func decodeCreateUserResponse(resp *http.Response) (res CreateUserRes, _ error) 
 			}
 			d := jx.DecodeBytes(buf)
 
-			var response BadRequest
+			var response DefaultError
 			if err := func() error {
 				if err := response.Decode(d); err != nil {
 					return err
@@ -526,16 +472,7 @@ func decodeCreateUserResponse(resp *http.Response) (res CreateUserRes, _ error) 
 				}
 				return res, err
 			}
-			// Validate response.
-			if err := func() error {
-				if err := response.Validate(); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return res, errors.Wrap(err, "validate")
-			}
-			return &BadRequestStatusCode{
+			return &DefaultErrorStatusCode{
 				StatusCode: resp.StatusCode,
 				Response:   response,
 			}, nil
@@ -585,22 +522,13 @@ func decodeDeleteContactResponse(resp *http.Response) (res DeleteContactRes, _ e
 				}
 				return res, err
 			}
-			// Validate response.
-			if err := func() error {
-				if err := response.Validate(); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return res, errors.Wrap(err, "validate")
-			}
 			return &response, nil
 		default:
 			return res, validate.InvalidContentType(ct)
 		}
 	}
 	// Convenient error response.
-	defRes, err := func() (res *BadRequestStatusCode, err error) {
+	defRes, err := func() (res *DefaultErrorStatusCode, err error) {
 		ct, _, err := mime.ParseMediaType(resp.Header.Get("Content-Type"))
 		if err != nil {
 			return res, errors.Wrap(err, "parse media type")
@@ -613,7 +541,7 @@ func decodeDeleteContactResponse(resp *http.Response) (res DeleteContactRes, _ e
 			}
 			d := jx.DecodeBytes(buf)
 
-			var response BadRequest
+			var response DefaultError
 			if err := func() error {
 				if err := response.Decode(d); err != nil {
 					return err
@@ -630,16 +558,7 @@ func decodeDeleteContactResponse(resp *http.Response) (res DeleteContactRes, _ e
 				}
 				return res, err
 			}
-			// Validate response.
-			if err := func() error {
-				if err := response.Validate(); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return res, errors.Wrap(err, "validate")
-			}
-			return &BadRequestStatusCode{
+			return &DefaultErrorStatusCode{
 				StatusCode: resp.StatusCode,
 				Response:   response,
 			}, nil
@@ -689,22 +608,13 @@ func decodeDeleteInterviewResponse(resp *http.Response) (res DeleteInterviewRes,
 				}
 				return res, err
 			}
-			// Validate response.
-			if err := func() error {
-				if err := response.Validate(); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return res, errors.Wrap(err, "validate")
-			}
 			return &response, nil
 		default:
 			return res, validate.InvalidContentType(ct)
 		}
 	}
 	// Convenient error response.
-	defRes, err := func() (res *BadRequestStatusCode, err error) {
+	defRes, err := func() (res *DefaultErrorStatusCode, err error) {
 		ct, _, err := mime.ParseMediaType(resp.Header.Get("Content-Type"))
 		if err != nil {
 			return res, errors.Wrap(err, "parse media type")
@@ -717,7 +627,7 @@ func decodeDeleteInterviewResponse(resp *http.Response) (res DeleteInterviewRes,
 			}
 			d := jx.DecodeBytes(buf)
 
-			var response BadRequest
+			var response DefaultError
 			if err := func() error {
 				if err := response.Decode(d); err != nil {
 					return err
@@ -734,16 +644,7 @@ func decodeDeleteInterviewResponse(resp *http.Response) (res DeleteInterviewRes,
 				}
 				return res, err
 			}
-			// Validate response.
-			if err := func() error {
-				if err := response.Validate(); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return res, errors.Wrap(err, "validate")
-			}
-			return &BadRequestStatusCode{
+			return &DefaultErrorStatusCode{
 				StatusCode: resp.StatusCode,
 				Response:   response,
 			}, nil
@@ -793,22 +694,13 @@ func decodeDeleteJobResponse(resp *http.Response) (res DeleteJobRes, _ error) {
 				}
 				return res, err
 			}
-			// Validate response.
-			if err := func() error {
-				if err := response.Validate(); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return res, errors.Wrap(err, "validate")
-			}
 			return &response, nil
 		default:
 			return res, validate.InvalidContentType(ct)
 		}
 	}
 	// Convenient error response.
-	defRes, err := func() (res *BadRequestStatusCode, err error) {
+	defRes, err := func() (res *DefaultErrorStatusCode, err error) {
 		ct, _, err := mime.ParseMediaType(resp.Header.Get("Content-Type"))
 		if err != nil {
 			return res, errors.Wrap(err, "parse media type")
@@ -821,7 +713,7 @@ func decodeDeleteJobResponse(resp *http.Response) (res DeleteJobRes, _ error) {
 			}
 			d := jx.DecodeBytes(buf)
 
-			var response BadRequest
+			var response DefaultError
 			if err := func() error {
 				if err := response.Decode(d); err != nil {
 					return err
@@ -838,16 +730,7 @@ func decodeDeleteJobResponse(resp *http.Response) (res DeleteJobRes, _ error) {
 				}
 				return res, err
 			}
-			// Validate response.
-			if err := func() error {
-				if err := response.Validate(); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return res, errors.Wrap(err, "validate")
-			}
-			return &BadRequestStatusCode{
+			return &DefaultErrorStatusCode{
 				StatusCode: resp.StatusCode,
 				Response:   response,
 			}, nil
@@ -897,22 +780,13 @@ func decodeDeleteUserResponse(resp *http.Response) (res DeleteUserRes, _ error) 
 				}
 				return res, err
 			}
-			// Validate response.
-			if err := func() error {
-				if err := response.Validate(); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return res, errors.Wrap(err, "validate")
-			}
 			return &response, nil
 		default:
 			return res, validate.InvalidContentType(ct)
 		}
 	}
 	// Convenient error response.
-	defRes, err := func() (res *BadRequestStatusCode, err error) {
+	defRes, err := func() (res *DefaultErrorStatusCode, err error) {
 		ct, _, err := mime.ParseMediaType(resp.Header.Get("Content-Type"))
 		if err != nil {
 			return res, errors.Wrap(err, "parse media type")
@@ -925,7 +799,7 @@ func decodeDeleteUserResponse(resp *http.Response) (res DeleteUserRes, _ error) 
 			}
 			d := jx.DecodeBytes(buf)
 
-			var response BadRequest
+			var response DefaultError
 			if err := func() error {
 				if err := response.Decode(d); err != nil {
 					return err
@@ -942,16 +816,7 @@ func decodeDeleteUserResponse(resp *http.Response) (res DeleteUserRes, _ error) 
 				}
 				return res, err
 			}
-			// Validate response.
-			if err := func() error {
-				if err := response.Validate(); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return res, errors.Wrap(err, "validate")
-			}
-			return &BadRequestStatusCode{
+			return &DefaultErrorStatusCode{
 				StatusCode: resp.StatusCode,
 				Response:   response,
 			}, nil
@@ -1042,22 +907,13 @@ func decodeGetContactResponse(resp *http.Response) (res GetContactRes, _ error) 
 				}
 				return res, err
 			}
-			// Validate response.
-			if err := func() error {
-				if err := response.Validate(); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return res, errors.Wrap(err, "validate")
-			}
 			return &response, nil
 		default:
 			return res, validate.InvalidContentType(ct)
 		}
 	}
 	// Convenient error response.
-	defRes, err := func() (res *BadRequestStatusCode, err error) {
+	defRes, err := func() (res *DefaultErrorStatusCode, err error) {
 		ct, _, err := mime.ParseMediaType(resp.Header.Get("Content-Type"))
 		if err != nil {
 			return res, errors.Wrap(err, "parse media type")
@@ -1070,7 +926,7 @@ func decodeGetContactResponse(resp *http.Response) (res GetContactRes, _ error) 
 			}
 			d := jx.DecodeBytes(buf)
 
-			var response BadRequest
+			var response DefaultError
 			if err := func() error {
 				if err := response.Decode(d); err != nil {
 					return err
@@ -1087,16 +943,7 @@ func decodeGetContactResponse(resp *http.Response) (res GetContactRes, _ error) 
 				}
 				return res, err
 			}
-			// Validate response.
-			if err := func() error {
-				if err := response.Validate(); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return res, errors.Wrap(err, "validate")
-			}
-			return &BadRequestStatusCode{
+			return &DefaultErrorStatusCode{
 				StatusCode: resp.StatusCode,
 				Response:   response,
 			}, nil
@@ -1187,22 +1034,13 @@ func decodeGetInterviewResponse(resp *http.Response) (res GetInterviewRes, _ err
 				}
 				return res, err
 			}
-			// Validate response.
-			if err := func() error {
-				if err := response.Validate(); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return res, errors.Wrap(err, "validate")
-			}
 			return &response, nil
 		default:
 			return res, validate.InvalidContentType(ct)
 		}
 	}
 	// Convenient error response.
-	defRes, err := func() (res *BadRequestStatusCode, err error) {
+	defRes, err := func() (res *DefaultErrorStatusCode, err error) {
 		ct, _, err := mime.ParseMediaType(resp.Header.Get("Content-Type"))
 		if err != nil {
 			return res, errors.Wrap(err, "parse media type")
@@ -1215,7 +1053,7 @@ func decodeGetInterviewResponse(resp *http.Response) (res GetInterviewRes, _ err
 			}
 			d := jx.DecodeBytes(buf)
 
-			var response BadRequest
+			var response DefaultError
 			if err := func() error {
 				if err := response.Decode(d); err != nil {
 					return err
@@ -1232,16 +1070,7 @@ func decodeGetInterviewResponse(resp *http.Response) (res GetInterviewRes, _ err
 				}
 				return res, err
 			}
-			// Validate response.
-			if err := func() error {
-				if err := response.Validate(); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return res, errors.Wrap(err, "validate")
-			}
-			return &BadRequestStatusCode{
+			return &DefaultErrorStatusCode{
 				StatusCode: resp.StatusCode,
 				Response:   response,
 			}, nil
@@ -1332,22 +1161,13 @@ func decodeGetJobResponse(resp *http.Response) (res GetJobRes, _ error) {
 				}
 				return res, err
 			}
-			// Validate response.
-			if err := func() error {
-				if err := response.Validate(); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return res, errors.Wrap(err, "validate")
-			}
 			return &response, nil
 		default:
 			return res, validate.InvalidContentType(ct)
 		}
 	}
 	// Convenient error response.
-	defRes, err := func() (res *BadRequestStatusCode, err error) {
+	defRes, err := func() (res *DefaultErrorStatusCode, err error) {
 		ct, _, err := mime.ParseMediaType(resp.Header.Get("Content-Type"))
 		if err != nil {
 			return res, errors.Wrap(err, "parse media type")
@@ -1360,7 +1180,7 @@ func decodeGetJobResponse(resp *http.Response) (res GetJobRes, _ error) {
 			}
 			d := jx.DecodeBytes(buf)
 
-			var response BadRequest
+			var response DefaultError
 			if err := func() error {
 				if err := response.Decode(d); err != nil {
 					return err
@@ -1377,16 +1197,7 @@ func decodeGetJobResponse(resp *http.Response) (res GetJobRes, _ error) {
 				}
 				return res, err
 			}
-			// Validate response.
-			if err := func() error {
-				if err := response.Validate(); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return res, errors.Wrap(err, "validate")
-			}
-			return &BadRequestStatusCode{
+			return &DefaultErrorStatusCode{
 				StatusCode: resp.StatusCode,
 				Response:   response,
 			}, nil
@@ -1468,22 +1279,13 @@ func decodeGetUserResponse(resp *http.Response) (res GetUserRes, _ error) {
 				}
 				return res, err
 			}
-			// Validate response.
-			if err := func() error {
-				if err := response.Validate(); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return res, errors.Wrap(err, "validate")
-			}
 			return &response, nil
 		default:
 			return res, validate.InvalidContentType(ct)
 		}
 	}
 	// Convenient error response.
-	defRes, err := func() (res *BadRequestStatusCode, err error) {
+	defRes, err := func() (res *DefaultErrorStatusCode, err error) {
 		ct, _, err := mime.ParseMediaType(resp.Header.Get("Content-Type"))
 		if err != nil {
 			return res, errors.Wrap(err, "parse media type")
@@ -1496,7 +1298,7 @@ func decodeGetUserResponse(resp *http.Response) (res GetUserRes, _ error) {
 			}
 			d := jx.DecodeBytes(buf)
 
-			var response BadRequest
+			var response DefaultError
 			if err := func() error {
 				if err := response.Decode(d); err != nil {
 					return err
@@ -1513,16 +1315,7 @@ func decodeGetUserResponse(resp *http.Response) (res GetUserRes, _ error) {
 				}
 				return res, err
 			}
-			// Validate response.
-			if err := func() error {
-				if err := response.Validate(); err != nil {
-					return err
-				}
-				return nil
-			}(); err != nil {
-				return res, errors.Wrap(err, "validate")
-			}
-			return &BadRequestStatusCode{
+			return &DefaultErrorStatusCode{
 				StatusCode: resp.StatusCode,
 				Response:   response,
 			}, nil

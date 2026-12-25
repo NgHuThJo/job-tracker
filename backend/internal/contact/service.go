@@ -1,4 +1,4 @@
-package service
+package contact
 
 import (
 	"jobtracker/db"
@@ -7,14 +7,14 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 )
 
-type InterviewService struct {
+type ContactService struct {
 	db     *pgxpool.Pool
 	q      *db.Queries
 	Logger *slog.Logger
 }
 
-func NewInterviewService(db *pgxpool.Pool, q *db.Queries, logger *slog.Logger) *InterviewService {
-	return &InterviewService{
+func NewContactService(db *pgxpool.Pool, q *db.Queries, logger *slog.Logger) *ContactService {
+	return &ContactService{
 		db:     db,
 		q:      q,
 		Logger: logger,

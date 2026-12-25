@@ -80,10 +80,10 @@ type Handler interface {
 	//
 	// GET /users/{id}
 	GetUser(ctx context.Context, params GetUserParams) (GetUserRes, error)
-	// NewError creates *BadRequestStatusCode from error returned by handler.
+	// NewError creates *DefaultErrorStatusCode from error returned by handler.
 	//
 	// Used for common default response.
-	NewError(ctx context.Context, err error) *BadRequestStatusCode
+	NewError(ctx context.Context, err error) *DefaultErrorStatusCode
 }
 
 // Server implements http server based on OpenAPI v3 specification and

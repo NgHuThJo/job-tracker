@@ -1,4 +1,4 @@
-package handler
+package misc
 
 import (
 	"fmt"
@@ -7,12 +7,12 @@ import (
 	"github.com/shopspring/decimal"
 )
 
-func toOptDecimal(opt api.OptMoney) (*decimal.Decimal, error) {
+func OptMoneyToDecimal(opt api.OptMoney) (*decimal.Decimal, error) {
 	value, ok := opt.Get()
 	if !ok {
-		// zero := decimal.Zero
-		// return &zero, nil
-		return nil, nil
+		zero := decimal.Zero
+		return &zero, nil
+		// return nil, nil
 	}
 
 	convertedValue, err := decimal.NewFromString(string(value))
@@ -23,6 +23,6 @@ func toOptDecimal(opt api.OptMoney) (*decimal.Decimal, error) {
 	return &convertedValue, nil
 }
 
-func toMoney(d decimal.Decimal) api.Money {
+func DecimalToMoney(d decimal.Decimal) api.Money {
 	return api.Money(d.StringFixed(2))
 }

@@ -147,7 +147,7 @@ func (s *Server) handleCreateContactRequest(args [0]string, argsEscaped bool, w 
 		response, err = s.h.CreateContact(ctx)
 	}
 	if err != nil {
-		if errRes, ok := errors.Into[*BadRequestStatusCode](err); ok {
+		if errRes, ok := errors.Into[*DefaultErrorStatusCode](err); ok {
 			if err := encodeErrorResponse(errRes, w, span); err != nil {
 				defer recordError("Internal", err)
 			}
@@ -306,7 +306,7 @@ func (s *Server) handleCreateInterviewRequest(args [0]string, argsEscaped bool, 
 		response, err = s.h.CreateInterview(ctx, request)
 	}
 	if err != nil {
-		if errRes, ok := errors.Into[*BadRequestStatusCode](err); ok {
+		if errRes, ok := errors.Into[*DefaultErrorStatusCode](err); ok {
 			if err := encodeErrorResponse(errRes, w, span); err != nil {
 				defer recordError("Internal", err)
 			}
@@ -465,7 +465,7 @@ func (s *Server) handleCreateJobRequest(args [0]string, argsEscaped bool, w http
 		response, err = s.h.CreateJob(ctx, request)
 	}
 	if err != nil {
-		if errRes, ok := errors.Into[*BadRequestStatusCode](err); ok {
+		if errRes, ok := errors.Into[*DefaultErrorStatusCode](err); ok {
 			if err := encodeErrorResponse(errRes, w, span); err != nil {
 				defer recordError("Internal", err)
 			}
@@ -624,7 +624,7 @@ func (s *Server) handleCreateUserRequest(args [0]string, argsEscaped bool, w htt
 		response, err = s.h.CreateUser(ctx, request)
 	}
 	if err != nil {
-		if errRes, ok := errors.Into[*BadRequestStatusCode](err); ok {
+		if errRes, ok := errors.Into[*DefaultErrorStatusCode](err); ok {
 			if err := encodeErrorResponse(errRes, w, span); err != nil {
 				defer recordError("Internal", err)
 			}
@@ -783,7 +783,7 @@ func (s *Server) handleDeleteContactRequest(args [1]string, argsEscaped bool, w 
 		response, err = s.h.DeleteContact(ctx, params)
 	}
 	if err != nil {
-		if errRes, ok := errors.Into[*BadRequestStatusCode](err); ok {
+		if errRes, ok := errors.Into[*DefaultErrorStatusCode](err); ok {
 			if err := encodeErrorResponse(errRes, w, span); err != nil {
 				defer recordError("Internal", err)
 			}
@@ -942,7 +942,7 @@ func (s *Server) handleDeleteInterviewRequest(args [1]string, argsEscaped bool, 
 		response, err = s.h.DeleteInterview(ctx, params)
 	}
 	if err != nil {
-		if errRes, ok := errors.Into[*BadRequestStatusCode](err); ok {
+		if errRes, ok := errors.Into[*DefaultErrorStatusCode](err); ok {
 			if err := encodeErrorResponse(errRes, w, span); err != nil {
 				defer recordError("Internal", err)
 			}
@@ -1101,7 +1101,7 @@ func (s *Server) handleDeleteJobRequest(args [1]string, argsEscaped bool, w http
 		response, err = s.h.DeleteJob(ctx, params)
 	}
 	if err != nil {
-		if errRes, ok := errors.Into[*BadRequestStatusCode](err); ok {
+		if errRes, ok := errors.Into[*DefaultErrorStatusCode](err); ok {
 			if err := encodeErrorResponse(errRes, w, span); err != nil {
 				defer recordError("Internal", err)
 			}
@@ -1260,7 +1260,7 @@ func (s *Server) handleDeleteUserRequest(args [1]string, argsEscaped bool, w htt
 		response, err = s.h.DeleteUser(ctx, params)
 	}
 	if err != nil {
-		if errRes, ok := errors.Into[*BadRequestStatusCode](err); ok {
+		if errRes, ok := errors.Into[*DefaultErrorStatusCode](err); ok {
 			if err := encodeErrorResponse(errRes, w, span); err != nil {
 				defer recordError("Internal", err)
 			}
@@ -1419,7 +1419,7 @@ func (s *Server) handleGetContactRequest(args [1]string, argsEscaped bool, w htt
 		response, err = s.h.GetContact(ctx, params)
 	}
 	if err != nil {
-		if errRes, ok := errors.Into[*BadRequestStatusCode](err); ok {
+		if errRes, ok := errors.Into[*DefaultErrorStatusCode](err); ok {
 			if err := encodeErrorResponse(errRes, w, span); err != nil {
 				defer recordError("Internal", err)
 			}
@@ -1578,7 +1578,7 @@ func (s *Server) handleGetInterviewRequest(args [1]string, argsEscaped bool, w h
 		response, err = s.h.GetInterview(ctx, params)
 	}
 	if err != nil {
-		if errRes, ok := errors.Into[*BadRequestStatusCode](err); ok {
+		if errRes, ok := errors.Into[*DefaultErrorStatusCode](err); ok {
 			if err := encodeErrorResponse(errRes, w, span); err != nil {
 				defer recordError("Internal", err)
 			}
@@ -1737,7 +1737,7 @@ func (s *Server) handleGetJobRequest(args [1]string, argsEscaped bool, w http.Re
 		response, err = s.h.GetJob(ctx, params)
 	}
 	if err != nil {
-		if errRes, ok := errors.Into[*BadRequestStatusCode](err); ok {
+		if errRes, ok := errors.Into[*DefaultErrorStatusCode](err); ok {
 			if err := encodeErrorResponse(errRes, w, span); err != nil {
 				defer recordError("Internal", err)
 			}
@@ -1896,7 +1896,7 @@ func (s *Server) handleGetUserRequest(args [1]string, argsEscaped bool, w http.R
 		response, err = s.h.GetUser(ctx, params)
 	}
 	if err != nil {
-		if errRes, ok := errors.Into[*BadRequestStatusCode](err); ok {
+		if errRes, ok := errors.Into[*DefaultErrorStatusCode](err); ok {
 			if err := encodeErrorResponse(errRes, w, span); err != nil {
 				defer recordError("Internal", err)
 			}

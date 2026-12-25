@@ -5,8 +5,10 @@ import (
 	"fmt"
 	"jobtracker/db"
 	"jobtracker/internal/api"
-	"jobtracker/internal/handler"
-	"jobtracker/internal/service"
+	"jobtracker/internal/contact"
+	"jobtracker/internal/interview"
+	"jobtracker/internal/job"
+	"jobtracker/internal/user"
 	"log/slog"
 	"net/http"
 	"os"
@@ -90,15 +92,19 @@ func main() {
 	}
 }
 
-func initializeRootHandler(pool *pgxpool.Pool, logger *slog.Logger) *handler.RootHandler {
+func initializeRootHandler(pool *pgxpool.Pool, logger *slog.Logger) *RootHandler {
 	queries := db.New(pool)
 
-	userSvc := service.NewUserService(pool, logger, queries)
-	jobSvc := service.NewJobService(pool, logger, queries)
+	userSvc := user.NewUserService(pool, queries, logger)
+	jobSvc := job.NewJobService(pool, queries, logger)
+	interviewSvc := interview.NewInterviewService(pool, queries, logger)
+	contactSvc := contact.NewContactService(pool, queries, logger)
 
-	userHandler := handler.NewUserHandler(userSvc)
-	jobHandler := handler.NewJobHandler(jobSvc)
-	rootHandler := handler.NewRootHandler(userHandler, jobHandler)
+	userHandler := user.NewUserHandler(userSvc)
+	jobHandler := job.NewJobHandler(jobSvc)
+	interviewHandler := interview.NewInterviewHandler(interviewSvc)
+	contactHandler := contact.NewContactHandler(contactSvc)
+	rootHandler := NewRootHandler(userHandler, jobHandler, interviewHandler, contactHandler)
 
 	return rootHandler
 }

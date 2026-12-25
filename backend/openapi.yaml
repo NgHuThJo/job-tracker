@@ -74,7 +74,7 @@ paths:
         "409":
           $ref: "#/components/responses/Conflict"
         default:
-          $ref: "#/components/responses/BadRequest"
+          $ref: "#/components/responses/DefaultError"
   /users/{id}:
     parameters:
       - $ref: "#/components/parameters/RouteId"
@@ -99,7 +99,7 @@ paths:
         "404":
           $ref: "#/components/responses/NotFound"
         default:
-          $ref: "#/components/responses/BadRequest"
+          $ref: "#/components/responses/DefaultError"
     delete:
       operationId: deleteUser
       summary: Delete user
@@ -112,7 +112,7 @@ paths:
         "404":
           $ref: "#/components/responses/NotFound"
         default:
-          $ref: "#/components/responses/BadRequest"
+          $ref: "#/components/responses/DefaultError"
   # Job endpoints
   /jobs:
     post:
@@ -198,7 +198,7 @@ paths:
         "404":
           $ref: "#/components/responses/NotFound"
         default:
-          $ref: "#/components/responses/BadRequest"
+          $ref: "#/components/responses/DefaultError"
   /jobs/{id}:
     parameters:
       - $ref: "#/components/parameters/RouteId"
@@ -272,7 +272,7 @@ paths:
         "404":
           $ref: "#/components/responses/NotFound"
         default:
-          $ref: "#/components/responses/BadRequest"
+          $ref: "#/components/responses/DefaultError"
     delete:
       parameters:
         - $ref: "#/components/parameters/RouteId"
@@ -286,7 +286,7 @@ paths:
         "404":
           $ref: "#/components/responses/NotFound"
         default:
-          $ref: "#/components/responses/BadRequest"
+          $ref: "#/components/responses/DefaultError"
   # Interview endpoints
   /interviews:
     post:
@@ -349,7 +349,7 @@ paths:
         "404":
           $ref: "#/components/responses/NotFound"
         default:
-          $ref: "#/components/responses/BadRequest"
+          $ref: "#/components/responses/DefaultError"
   /interviews/{id}:
     parameters:
       - $ref: "#/components/parameters/RouteId"
@@ -383,7 +383,7 @@ paths:
         "404":
           $ref: "#/components/responses/NotFound"
         default:
-          $ref: "#/components/responses/BadRequest"
+          $ref: "#/components/responses/DefaultError"
     delete:
       operationId: deleteInterview
       summary: Delete interview
@@ -396,7 +396,7 @@ paths:
         "404":
           $ref: "#/components/responses/NotFound"
         default:
-          $ref: "#/components/responses/BadRequest"
+          $ref: "#/components/responses/DefaultError"
 
   /contacts:
     post:
@@ -442,7 +442,7 @@ paths:
                   notes:
                     $ref: "#/components/schemas/EmptyStringDefault"
         default:
-          $ref: "#/components/responses/BadRequest"
+          $ref: "#/components/responses/DefaultError"
   /contacts/{id}:
     parameters:
       - $ref: "#/components/parameters/RouteId"
@@ -507,7 +507,7 @@ paths:
         "404":
           $ref: "#/components/responses/NotFound"
         default:
-          $ref: "#/components/responses/BadRequest"
+          $ref: "#/components/responses/DefaultError"
     delete:
       operationId: deleteContact
       summary: Delete contact
@@ -520,7 +520,7 @@ paths:
         "404":
           $ref: "#/components/responses/NotFound"
         default:
-          $ref: "#/components/responses/BadRequest"
+          $ref: "#/components/responses/DefaultError"
 
 # Reusable objects such as schemas, error types, request bodies...
 components:
@@ -533,9 +533,8 @@ components:
       properties:
         code:
           type: integer
-          example: 200
         message:
-          $ref: "#/components/schemas/NonEmptyString"
+          type: string
       example:
         code: 200
         message: Request successful
@@ -548,6 +547,7 @@ components:
       type: string
       description: Any URL/URI
       format: uri
+      default: ""
     Date:
       type: string
       format: date
@@ -618,6 +618,9 @@ components:
       <<: *http_error
     UnprocessableContent:
       <<: *http_error
+    # Generic error
+    DefaultError:
+      <<: *http_error
 
   parameters:
     RouteId:
@@ -630,6 +633,12 @@ components:
 
   responses:
     # Error response bodies
+    DefaultError:
+      description: Default error response
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/DefaultError"
     BadRequest:
       description: Payload failed syntax validation
       content:

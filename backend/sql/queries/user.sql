@@ -12,7 +12,7 @@ WHERE
 INSERT INTO user_account(email, name)
     VALUES ($1, $2)
 RETURNING
-    *;
+    id, email, name;
 
 -- name: CreateUserCredentials :one
 INSERT INTO user_credentials(user_id, password_hash)
