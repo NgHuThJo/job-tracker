@@ -84,7 +84,7 @@ func (h *ContactHandler) GetContact(ctx context.Context, req api.GetContactParam
 func (h *ContactHandler) DeleteContact(ctx context.Context, req api.DeleteContactParams) (api.DeleteContactRes, error) {
 	params := int64(req.ID)
 
-	row, err := h.svc.q.GetContact(ctx, params)
+	err := h.svc.DeleteContact(ctx, params)
 
 	if err != nil {
 		return nil, err

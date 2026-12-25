@@ -33,6 +33,16 @@ func (svc *ContactService) CreateContact(ctx context.Context, params db.CreateCo
 	return row, nil
 }
 
+func (svc *ContactService) GetContact(ctx context.Context, id int64) (db.GetContactRow, error) {
+	row, err := svc.q.GetContact(ctx, id)
+
+	if err != nil {
+		return db.GetContactRow{}, errs.HandleDbError(svc.Logger, errs.GetContactOp, err)
+	}
+
+	return row, nil
+}
+
 func (svc *ContactService) DeleteContact(ctx context.Context, id int64) error {
 	rowsAffected, err := svc.q.DeleteContact(ctx, id)
 
