@@ -35,6 +35,7 @@ RETURNING
     job_id,
     name,
     outreach_method,
+    outreach_date,
     ROLE,
     followup_date,
     response_status,

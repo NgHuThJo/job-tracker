@@ -18,7 +18,7 @@ var _ Handler = UnimplementedHandler{}
 // Create new recruiter contact.
 //
 // POST /contacts
-func (UnimplementedHandler) CreateContact(ctx context.Context) (r *CreateContactCreated, _ error) {
+func (UnimplementedHandler) CreateContact(ctx context.Context, req *CreateContactReq) (r *CreateContactCreated, _ error) {
 	return r, ht.ErrNotImplemented
 }
 

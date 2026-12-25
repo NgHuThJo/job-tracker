@@ -33,7 +33,7 @@ type Invoker interface {
 	// Create new recruiter contact.
 	//
 	// POST /contacts
-	CreateContact(ctx context.Context) (*CreateContactCreated, error)
+	CreateContact(ctx context.Context, request *CreateContactReq) (*CreateContactCreated, error)
 	// CreateInterview invokes createInterview operation.
 	//
 	// Create new interview.
@@ -146,12 +146,12 @@ func (c *Client) requestURL(ctx context.Context) *url.URL {
 // Create new recruiter contact.
 //
 // POST /contacts
-func (c *Client) CreateContact(ctx context.Context) (*CreateContactCreated, error) {
-	res, err := c.sendCreateContact(ctx)
+func (c *Client) CreateContact(ctx context.Context, request *CreateContactReq) (*CreateContactCreated, error) {
+	res, err := c.sendCreateContact(ctx, request)
 	return res, err
 }
 
-func (c *Client) sendCreateContact(ctx context.Context) (res *CreateContactCreated, err error) {
+func (c *Client) sendCreateContact(ctx context.Context, request *CreateContactReq) (res *CreateContactCreated, err error) {
 	otelAttrs := []attribute.KeyValue{
 		otelogen.OperationID("createContact"),
 		semconv.HTTPRequestMethodKey.String("POST"),
@@ -196,6 +196,9 @@ func (c *Client) sendCreateContact(ctx context.Context) (res *CreateContactCreat
 	r, err := ht.NewRequest(ctx, "POST", u)
 	if err != nil {
 		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeCreateContactRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
 	}
 
 	stage = "SendRequest"

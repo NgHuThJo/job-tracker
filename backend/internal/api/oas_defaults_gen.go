@@ -11,7 +11,31 @@ import (
 func (s *CreateContactCreated) setDefaults() {
 	{
 		val := string("")
+		s.Name = EmptyStringDefault(val)
+	}
+	{
+		val := string("")
+		s.Role = EmptyStringDefault(val)
+	}
+	{
+		val := string("")
 		s.Notes = EmptyStringDefault(val)
+	}
+}
+
+// setDefaults set default value of fields.
+func (s *CreateContactReq) setDefaults() {
+	{
+		val := string("")
+		s.Name.SetTo(EmptyStringDefault(val))
+	}
+	{
+		val := string("")
+		s.Role.SetTo(EmptyStringDefault(val))
+	}
+	{
+		val := string("")
+		s.Notes.SetTo(EmptyStringDefault(val))
 	}
 }
 
@@ -60,6 +84,10 @@ func (s *GetContactOK) setDefaults() {
 	{
 		val := string("")
 		s.Name = EmptyStringDefault(val)
+	}
+	{
+		val := string("")
+		s.Role = EmptyStringDefault(val)
 	}
 	{
 		val := string("")

@@ -30,6 +30,7 @@ RETURNING
     job_id,
     name,
     outreach_method,
+    outreach_date,
     ROLE,
     followup_date,
     response_status,
@@ -51,6 +52,7 @@ type CreateContactRow struct {
 	JobID          int64
 	Name           string
 	OutreachMethod string
+	OutreachDate   time.Time
 	Role           string
 	FollowupDate   *time.Time
 	ResponseStatus string
@@ -73,6 +75,7 @@ func (q *Queries) CreateContact(ctx context.Context, arg CreateContactParams) (C
 		&i.JobID,
 		&i.Name,
 		&i.OutreachMethod,
+		&i.OutreachDate,
 		&i.Role,
 		&i.FollowupDate,
 		&i.ResponseStatus,

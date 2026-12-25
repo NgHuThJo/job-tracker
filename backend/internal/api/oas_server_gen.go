@@ -13,7 +13,7 @@ type Handler interface {
 	// Create new recruiter contact.
 	//
 	// POST /contacts
-	CreateContact(ctx context.Context) (*CreateContactCreated, error)
+	CreateContact(ctx context.Context, req *CreateContactReq) (*CreateContactCreated, error)
 	// CreateInterview implements createInterview operation.
 	//
 	// Create new interview.

@@ -405,6 +405,32 @@ paths:
       description: >
         Create new recruiter contact
       tags: [Contacts]
+      requestBody:
+        description: >
+          Create contact request JSON payload 
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [jobId, outreachMethod, responseStatus]
+              properties:
+                jobId:
+                  $ref: "#/components/schemas/NumericId"
+                name:
+                  $ref: "#/components/schemas/EmptyStringDefault"
+                outreachMethod:
+                  $ref: "#/components/schemas/OutreachMethod"
+                role:
+                  $ref: "#/components/schemas/EmptyStringDefault"
+                outreachDate:
+                  $ref: "#/components/schemas/Date"
+                followupDate:
+                  $ref: "#/components/schemas/NullableDate"
+                responseStatus:
+                  $ref: "#/components/schemas/ResponseStatus"
+                notes:
+                  $ref: "#/components/schemas/EmptyStringDefault"
       responses:
         "201":
           description: Contact created
@@ -428,9 +454,9 @@ paths:
                   id:
                     $ref: "#/components/schemas/NumericId"
                   name:
-                    $ref: "#/components/schemas/NonEmptyString"
+                    $ref: "#/components/schemas/EmptyStringDefault"
                   role:
-                    $ref: "#/components/schemas/NonEmptyString"
+                    $ref: "#/components/schemas/EmptyStringDefault"
                   outreachMethod:
                     $ref: "#/components/schemas/OutreachMethod"
                   outreachDate:
@@ -468,7 +494,6 @@ paths:
                     role,
                     outreachDate,
                     followupDate,
-                    createdAt,
                     responseStatus,
                     notes,
                   ]
@@ -482,13 +507,11 @@ paths:
                   outreachMethod:
                     $ref: "#/components/schemas/OutreachMethod"
                   role:
-                    $ref: "#/components/schemas/NonEmptyString"
+                    $ref: "#/components/schemas/EmptyStringDefault"
                   outreachDate:
                     $ref: "#/components/schemas/Date"
                   followupDate:
                     $ref: "#/components/schemas/NullableDate"
-                  createdAt:
-                    $ref: "#/components/schemas/Date"
                   responseStatus:
                     $ref: "#/components/schemas/ResponseStatus"
                   notes:

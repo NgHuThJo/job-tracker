@@ -114,7 +114,7 @@ func (h *JobHandler) CreateJob(ctx context.Context, req api.CreateJobReq) (api.C
 		}
 	}
 
-	responseData := api.CreateJobCreated{
+	res := api.CreateJobCreated{
 		ID:          api.NumericId(row.ID),
 		UserId:      api.NumericId(row.UserID),
 		Company:     api.NonEmptyString(row.Company),
@@ -128,7 +128,7 @@ func (h *JobHandler) CreateJob(ctx context.Context, req api.CreateJobReq) (api.C
 		SalaryMax:   misc.DecimalToMoney(row.SalaryMax),
 	}
 
-	return &responseData, nil
+	return &res, nil
 }
 
 func (h *JobHandler) DeleteJob(ctx context.Context, params api.DeleteJobParams) (api.DeleteJobRes, error) {

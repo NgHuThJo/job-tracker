@@ -45,8 +45,8 @@ func (*Conflict) createUserRes() {}
 
 type CreateContactCreated struct {
 	ID             NumericId          `json:"id"`
-	Name           NonEmptyString     `json:"name"`
-	Role           NonEmptyString     `json:"role"`
+	Name           EmptyStringDefault `json:"name"`
+	Role           EmptyStringDefault `json:"role"`
 	OutreachMethod OutreachMethod     `json:"outreachMethod"`
 	OutreachDate   Date               `json:"outreachDate"`
 	ResponseStatus ResponseStatus     `json:"responseStatus"`
@@ -60,12 +60,12 @@ func (s *CreateContactCreated) GetID() NumericId {
 }
 
 // GetName returns the value of Name.
-func (s *CreateContactCreated) GetName() NonEmptyString {
+func (s *CreateContactCreated) GetName() EmptyStringDefault {
 	return s.Name
 }
 
 // GetRole returns the value of Role.
-func (s *CreateContactCreated) GetRole() NonEmptyString {
+func (s *CreateContactCreated) GetRole() EmptyStringDefault {
 	return s.Role
 }
 
@@ -100,12 +100,12 @@ func (s *CreateContactCreated) SetID(val NumericId) {
 }
 
 // SetName sets the value of Name.
-func (s *CreateContactCreated) SetName(val NonEmptyString) {
+func (s *CreateContactCreated) SetName(val EmptyStringDefault) {
 	s.Name = val
 }
 
 // SetRole sets the value of Role.
-func (s *CreateContactCreated) SetRole(val NonEmptyString) {
+func (s *CreateContactCreated) SetRole(val EmptyStringDefault) {
 	s.Role = val
 }
 
@@ -131,6 +131,97 @@ func (s *CreateContactCreated) SetFollowupDate(val NilNullableDate) {
 
 // SetNotes sets the value of Notes.
 func (s *CreateContactCreated) SetNotes(val EmptyStringDefault) {
+	s.Notes = val
+}
+
+type CreateContactReq struct {
+	JobId          NumericId             `json:"jobId"`
+	Name           OptEmptyStringDefault `json:"name"`
+	OutreachMethod OutreachMethod        `json:"outreachMethod"`
+	Role           OptEmptyStringDefault `json:"role"`
+	OutreachDate   OptDate               `json:"outreachDate"`
+	FollowupDate   OptNilNullableDate    `json:"followupDate"`
+	ResponseStatus ResponseStatus        `json:"responseStatus"`
+	Notes          OptEmptyStringDefault `json:"notes"`
+}
+
+// GetJobId returns the value of JobId.
+func (s *CreateContactReq) GetJobId() NumericId {
+	return s.JobId
+}
+
+// GetName returns the value of Name.
+func (s *CreateContactReq) GetName() OptEmptyStringDefault {
+	return s.Name
+}
+
+// GetOutreachMethod returns the value of OutreachMethod.
+func (s *CreateContactReq) GetOutreachMethod() OutreachMethod {
+	return s.OutreachMethod
+}
+
+// GetRole returns the value of Role.
+func (s *CreateContactReq) GetRole() OptEmptyStringDefault {
+	return s.Role
+}
+
+// GetOutreachDate returns the value of OutreachDate.
+func (s *CreateContactReq) GetOutreachDate() OptDate {
+	return s.OutreachDate
+}
+
+// GetFollowupDate returns the value of FollowupDate.
+func (s *CreateContactReq) GetFollowupDate() OptNilNullableDate {
+	return s.FollowupDate
+}
+
+// GetResponseStatus returns the value of ResponseStatus.
+func (s *CreateContactReq) GetResponseStatus() ResponseStatus {
+	return s.ResponseStatus
+}
+
+// GetNotes returns the value of Notes.
+func (s *CreateContactReq) GetNotes() OptEmptyStringDefault {
+	return s.Notes
+}
+
+// SetJobId sets the value of JobId.
+func (s *CreateContactReq) SetJobId(val NumericId) {
+	s.JobId = val
+}
+
+// SetName sets the value of Name.
+func (s *CreateContactReq) SetName(val OptEmptyStringDefault) {
+	s.Name = val
+}
+
+// SetOutreachMethod sets the value of OutreachMethod.
+func (s *CreateContactReq) SetOutreachMethod(val OutreachMethod) {
+	s.OutreachMethod = val
+}
+
+// SetRole sets the value of Role.
+func (s *CreateContactReq) SetRole(val OptEmptyStringDefault) {
+	s.Role = val
+}
+
+// SetOutreachDate sets the value of OutreachDate.
+func (s *CreateContactReq) SetOutreachDate(val OptDate) {
+	s.OutreachDate = val
+}
+
+// SetFollowupDate sets the value of FollowupDate.
+func (s *CreateContactReq) SetFollowupDate(val OptNilNullableDate) {
+	s.FollowupDate = val
+}
+
+// SetResponseStatus sets the value of ResponseStatus.
+func (s *CreateContactReq) SetResponseStatus(val ResponseStatus) {
+	s.ResponseStatus = val
+}
+
+// SetNotes sets the value of Notes.
+func (s *CreateContactReq) SetNotes(val OptEmptyStringDefault) {
 	s.Notes = val
 }
 
@@ -649,10 +740,9 @@ type GetContactOK struct {
 	JobId          NumericId          `json:"jobId"`
 	Name           EmptyStringDefault `json:"name"`
 	OutreachMethod OutreachMethod     `json:"outreachMethod"`
-	Role           NonEmptyString     `json:"role"`
+	Role           EmptyStringDefault `json:"role"`
 	OutreachDate   Date               `json:"outreachDate"`
 	FollowupDate   NilNullableDate    `json:"followupDate"`
-	CreatedAt      Date               `json:"createdAt"`
 	ResponseStatus ResponseStatus     `json:"responseStatus"`
 	Notes          EmptyStringDefault `json:"notes"`
 }
@@ -678,7 +768,7 @@ func (s *GetContactOK) GetOutreachMethod() OutreachMethod {
 }
 
 // GetRole returns the value of Role.
-func (s *GetContactOK) GetRole() NonEmptyString {
+func (s *GetContactOK) GetRole() EmptyStringDefault {
 	return s.Role
 }
 
@@ -690,11 +780,6 @@ func (s *GetContactOK) GetOutreachDate() Date {
 // GetFollowupDate returns the value of FollowupDate.
 func (s *GetContactOK) GetFollowupDate() NilNullableDate {
 	return s.FollowupDate
-}
-
-// GetCreatedAt returns the value of CreatedAt.
-func (s *GetContactOK) GetCreatedAt() Date {
-	return s.CreatedAt
 }
 
 // GetResponseStatus returns the value of ResponseStatus.
@@ -728,7 +813,7 @@ func (s *GetContactOK) SetOutreachMethod(val OutreachMethod) {
 }
 
 // SetRole sets the value of Role.
-func (s *GetContactOK) SetRole(val NonEmptyString) {
+func (s *GetContactOK) SetRole(val EmptyStringDefault) {
 	s.Role = val
 }
 
@@ -740,11 +825,6 @@ func (s *GetContactOK) SetOutreachDate(val Date) {
 // SetFollowupDate sets the value of FollowupDate.
 func (s *GetContactOK) SetFollowupDate(val NilNullableDate) {
 	s.FollowupDate = val
-}
-
-// SetCreatedAt sets the value of CreatedAt.
-func (s *GetContactOK) SetCreatedAt(val Date) {
-	s.CreatedAt = val
 }
 
 // SetResponseStatus sets the value of ResponseStatus.
@@ -1114,6 +1194,52 @@ func (*NotFound) getUserRes()         {}
 type NullableDate time.Time
 
 type NumericId int64
+
+// NewOptDate returns new OptDate with value set to v.
+func NewOptDate(v Date) OptDate {
+	return OptDate{
+		Value: v,
+		Set:   true,
+	}
+}
+
+// OptDate is optional Date.
+type OptDate struct {
+	Value Date
+	Set   bool
+}
+
+// IsSet returns true if OptDate was set.
+func (o OptDate) IsSet() bool { return o.Set }
+
+// Reset unsets value.
+func (o *OptDate) Reset() {
+	var v Date
+	o.Value = v
+	o.Set = false
+}
+
+// SetTo sets value to v.
+func (o *OptDate) SetTo(v Date) {
+	o.Set = true
+	o.Value = v
+}
+
+// Get returns value and boolean that denotes whether value was set.
+func (o OptDate) Get() (v Date, ok bool) {
+	if !o.Set {
+		return v, false
+	}
+	return o.Value, true
+}
+
+// Or returns value if set, or given parameter if does not.
+func (o OptDate) Or(d Date) Date {
+	if v, ok := o.Get(); ok {
+		return v
+	}
+	return d
+}
 
 // NewOptEmptyStringDefault returns new OptEmptyStringDefault with value set to v.
 func NewOptEmptyStringDefault(v EmptyStringDefault) OptEmptyStringDefault {

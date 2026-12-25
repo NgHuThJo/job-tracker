@@ -106,10 +106,30 @@ func (s *Server) handleCreateContactRequest(args [0]string, argsEscaped bool, w 
 
 			s.errors.Add(ctx, 1, metric.WithAttributes(attrs...))
 		}
-		err error
+		err          error
+		opErrContext = ogenerrors.OperationContext{
+			Name: CreateContactOperation,
+			ID:   "createContact",
+		}
 	)
 
 	var rawBody []byte
+	request, rawBody, close, err := s.decodeCreateContactRequest(r)
+	if err != nil {
+		err = &ogenerrors.DecodeRequestError{
+			OperationContext: opErrContext,
+			Err:              err,
+		}
+		if encodeErr := encodeErrorResponse(s.h.NewError(ctx, err), w, span); encodeErr != nil {
+			defer recordError("DecodeRequest", err)
+		}
+		return
+	}
+	defer func() {
+		if err := close(); err != nil {
+			recordError("CloseRequest", err)
+		}
+	}()
 
 	var response *CreateContactCreated
 	if m := s.cfg.Middleware; m != nil {
@@ -118,7 +138,7 @@ func (s *Server) handleCreateContactRequest(args [0]string, argsEscaped bool, w 
 			OperationName:    CreateContactOperation,
 			OperationSummary: "Create contact",
 			OperationID:      "createContact",
-			Body:             nil,
+			Body:             request,
 			RawBody:          rawBody,
 			Params:           middleware.Parameters{},
 			ParamsStruct:     nil,
@@ -126,7 +146,7 @@ func (s *Server) handleCreateContactRequest(args [0]string, argsEscaped bool, w 
 		}
 
 		type (
-			Request  = struct{}
+			Request  = *CreateContactReq
 			Params   = struct{}
 			Response = *CreateContactCreated
 		)
@@ -139,12 +159,12 @@ func (s *Server) handleCreateContactRequest(args [0]string, argsEscaped bool, w 
 			mreq,
 			nil,
 			func(ctx context.Context, request Request, params Params) (response Response, err error) {
-				response, err = s.h.CreateContact(ctx)
+				response, err = s.h.CreateContact(ctx, request)
 				return response, err
 			},
 		)
 	} else {
-		response, err = s.h.CreateContact(ctx)
+		response, err = s.h.CreateContact(ctx, request)
 	}
 	if err != nil {
 		if errRes, ok := errors.Into[*DefaultErrorStatusCode](err); ok {

@@ -12,13 +12,14 @@ import (
 	"net/http"
 )
 
-var _ api.Handler = (*RootHandler)(nil)
+// var _ api.Handler = (*RootHandler)(nil)
 
 type RootHandler struct {
 	*user.UserHandler
 	*job.JobHandler
 	*interview.InterviewHandler
 	*contact.ContactHandler
+	// api.UnimplementedHandler
 }
 
 func NewRootHandler(users *user.UserHandler, jobs *job.JobHandler, interviews *interview.InterviewHandler, contacts *contact.ContactHandler) *RootHandler {

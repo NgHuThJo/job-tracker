@@ -61,9 +61,7 @@ func main() {
 	defer dbPool.Close()
 
 	mux := http.NewServeMux()
-	handlers := &Server{
-		dbPool: dbPool,
-	}
+	handlers := initializeRootHandler(dbPool, logger)
 
 	ogenServer, err := api.NewServer(handlers)
 	if err != nil {
