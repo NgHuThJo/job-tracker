@@ -18,7 +18,7 @@ func NewContactHandler(svc *ContactService) *ContactHandler {
 	}
 }
 
-func (h *ContactHandler) CreateContact(ctx context.Context, req api.CreateContactReq) (*api.CreateContactCreated, error) {
+func (h *ContactHandler) CreateContact(ctx context.Context, req *api.CreateContactReq) (*api.CreateContactCreated, error) {
 	params := db.CreateContactParams{
 		JobID:          int64(req.JobId),
 		Name:           string(req.Name.Value),
@@ -44,7 +44,7 @@ func (h *ContactHandler) CreateContact(ctx context.Context, req api.CreateContac
 		OutreachMethod: api.OutreachMethod(row.OutreachMethod),
 		OutreachDate:   api.Date(row.OutreachDate),
 		ResponseStatus: api.ResponseStatus(row.ResponseStatus),
-		FollowupDate: misc.PtrToValue(row.FollowupDate, api.NilNullableDate{},
+		FollowupDate: misc.PtrToValue(row.FollowupDate, api.NilNullableDate{Null: true},
 			func(f time.Time) api.NilNullableDate {
 				return api.NewNilNullableDate(api.NullableDate(f))
 			}),

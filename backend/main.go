@@ -9,6 +9,7 @@ import (
 	"jobtracker/internal/interview"
 	"jobtracker/internal/job"
 	"jobtracker/internal/user"
+	"jobtracker/sql"
 	"log/slog"
 	"net/http"
 	"os"
@@ -21,11 +22,6 @@ import (
 
 const DefaultPort = "8080"
 
-type Server struct {
-	api.UnimplementedHandler
-	dbPool *pgxpool.Pool
-}
-
 func main() {
 	logger, err := initializeLogger()
 	if err != nil {
@@ -33,9 +29,6 @@ func main() {
 		os.Exit(1)
 	}
 	slog.SetDefault(logger)
-
-	slog.Info("some random string to confirm that everything works as intended...",
-		slog.Time("time", time.Now()))
 
 	dbConnectionString, isSet := os.LookupEnv("DB_CONNECTIONSTRING")
 	if !isSet {
@@ -60,6 +53,11 @@ func main() {
 	}
 	defer dbPool.Close()
 
+	// Run migrations after obtaining the db pool
+	if err := sql.RunMigrations(dbPool); err != nil {
+		slog.Error("failed to run migration", slog.Any("error", err))
+	}
+
 	mux := http.NewServeMux()
 	handlers := initializeRootHandler(dbPool, logger)
 
@@ -83,6 +81,9 @@ func main() {
 
 	slog.Info("starting server",
 		slog.String("addr", server.Addr))
+
+	slog.Info("some random string to confirm that everything works as intended...",
+		slog.Time("time", time.Now()), slog.String("port", port))
 
 	if err := server.ListenAndServe(); err != nil {
 		slog.Error("failed to create http server",
@@ -111,7 +112,7 @@ func SayHello() {
 	fmt.Print("hello hello, world!\n")
 }
 
-func (s *Server) GetHealth(w http.ResponseWriter, r *http.Request) {
+func (s *RootHandler) GetHealth(w http.ResponseWriter, r *http.Request) {
 	SayHello()
 
 	w.WriteHeader(http.StatusOK)

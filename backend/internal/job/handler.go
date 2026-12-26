@@ -34,7 +34,7 @@ func (h *JobHandler) GetJob(ctx context.Context, params api.GetJobParams) (api.G
 	if row.Url != "" {
 		parsedUrl, err := url.Parse(row.Url)
 		if err != nil {
-			h.svc.Logger.Warn(errs.GetJobOp+":could not convert to url", slog.Any("url", row.Url))
+			h.svc.Logger.Warn(errs.GetJobOp+":could not convert to url", slog.String("url", row.Url))
 		} else {
 			urlRes = api.URI(*parsedUrl)
 		}
@@ -57,7 +57,7 @@ func (h *JobHandler) GetJob(ctx context.Context, params api.GetJobParams) (api.G
 	return res, nil
 }
 
-func (h *JobHandler) CreateJob(ctx context.Context, req api.CreateJobReq) (api.CreateJobRes, error) {
+func (h *JobHandler) CreateJob(ctx context.Context, req *api.CreateJobReq) (api.CreateJobRes, error) {
 	deadlineReq := misc.OptToPtr(req.Deadline, func(d api.NullableDate) time.Time {
 		return time.Time(d)
 	})
@@ -99,11 +99,6 @@ func (h *JobHandler) CreateJob(ctx context.Context, req api.CreateJobReq) (api.C
 		return nil, err
 	}
 
-	var deadlineRes api.NilNullableDate
-	if row.Deadline != nil {
-		deadlineRes = api.NewNilNullableDate(api.NullableDate(*row.Deadline))
-	}
-
 	var urlRes api.URI
 	if row.Url != "" {
 		parsedUrl, err := url.Parse(row.Url)
@@ -121,11 +116,15 @@ func (h *JobHandler) CreateJob(ctx context.Context, req api.CreateJobReq) (api.C
 		Role:        api.NonEmptyString(row.Role),
 		Status:      api.JobStatus(row.Status),
 		DateApplied: api.Date(row.DateApplied),
-		Deadline:    deadlineRes,
-		Notes:       api.EmptyStringDefault(row.Notes),
-		URL:         api.URI(urlRes),
-		SalaryMin:   misc.DecimalToMoney(row.SalaryMin),
-		SalaryMax:   misc.DecimalToMoney(row.SalaryMax),
+		Deadline: misc.PtrToValue(row.Deadline, api.NilNullableDate{
+			Null: true,
+		}, func(d time.Time) api.NilNullableDate {
+			return api.NewNilNullableDate(api.NullableDate(d))
+		}),
+		Notes:     api.EmptyStringDefault(row.Notes),
+		URL:       api.URI(urlRes),
+		SalaryMin: misc.DecimalToMoney(row.SalaryMin),
+		SalaryMax: misc.DecimalToMoney(row.SalaryMax),
 	}
 
 	return &res, nil
@@ -136,7 +135,7 @@ func (h *JobHandler) DeleteJob(ctx context.Context, params api.DeleteJobParams) 
 
 	err := h.svc.DeleteJob(ctx, id)
 
-	if err == nil {
+	if err != nil {
 		return nil, err
 	}
 

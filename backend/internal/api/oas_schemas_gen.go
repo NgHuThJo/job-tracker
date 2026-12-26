@@ -297,10 +297,11 @@ func (s *CreateInterviewCreated) SetOutcome(val Outcome) {
 func (*CreateInterviewCreated) createInterviewRes() {}
 
 type CreateInterviewReq struct {
-	JobId   NumericId             `json:"jobId"`
-	Round   Round                 `json:"round"`
-	Notes   OptEmptyStringDefault `json:"notes"`
-	Outcome Outcome               `json:"outcome"`
+	JobId         NumericId             `json:"jobId"`
+	Round         Round                 `json:"round"`
+	ScheduledDate OptNilNullableDate    `json:"scheduledDate"`
+	Notes         OptEmptyStringDefault `json:"notes"`
+	Outcome       Outcome               `json:"outcome"`
 }
 
 // GetJobId returns the value of JobId.
@@ -311,6 +312,11 @@ func (s *CreateInterviewReq) GetJobId() NumericId {
 // GetRound returns the value of Round.
 func (s *CreateInterviewReq) GetRound() Round {
 	return s.Round
+}
+
+// GetScheduledDate returns the value of ScheduledDate.
+func (s *CreateInterviewReq) GetScheduledDate() OptNilNullableDate {
+	return s.ScheduledDate
 }
 
 // GetNotes returns the value of Notes.
@@ -331,6 +337,11 @@ func (s *CreateInterviewReq) SetJobId(val NumericId) {
 // SetRound sets the value of Round.
 func (s *CreateInterviewReq) SetRound(val Round) {
 	s.Round = val
+}
+
+// SetScheduledDate sets the value of ScheduledDate.
+func (s *CreateInterviewReq) SetScheduledDate(val OptNilNullableDate) {
+	s.ScheduledDate = val
 }
 
 // SetNotes sets the value of Notes.
@@ -1036,7 +1047,41 @@ func (s *GetJobOK) SetSalaryMax(val string) {
 
 func (*GetJobOK) getJobRes() {}
 
-type GetUserOK struct{}
+type GetUserOK struct {
+	ID    NumericId      `json:"id"`
+	Name  NonEmptyString `json:"name"`
+	Email Email          `json:"email"`
+}
+
+// GetID returns the value of ID.
+func (s *GetUserOK) GetID() NumericId {
+	return s.ID
+}
+
+// GetName returns the value of Name.
+func (s *GetUserOK) GetName() NonEmptyString {
+	return s.Name
+}
+
+// GetEmail returns the value of Email.
+func (s *GetUserOK) GetEmail() Email {
+	return s.Email
+}
+
+// SetID sets the value of ID.
+func (s *GetUserOK) SetID(val NumericId) {
+	s.ID = val
+}
+
+// SetName sets the value of Name.
+func (s *GetUserOK) SetName(val NonEmptyString) {
+	s.Name = val
+}
+
+// SetEmail sets the value of Email.
+func (s *GetUserOK) SetEmail(val Email) {
+	s.Email = val
+}
 
 func (*GetUserOK) getUserRes() {}
 

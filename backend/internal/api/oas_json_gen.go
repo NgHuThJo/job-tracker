@@ -725,6 +725,12 @@ func (s *CreateInterviewReq) encodeFields(e *jx.Encoder) {
 		s.Round.Encode(e)
 	}
 	{
+		if s.ScheduledDate.Set {
+			e.FieldStart("scheduledDate")
+			s.ScheduledDate.Encode(e)
+		}
+	}
+	{
 		if s.Notes.Set {
 			e.FieldStart("notes")
 			s.Notes.Encode(e)
@@ -736,11 +742,12 @@ func (s *CreateInterviewReq) encodeFields(e *jx.Encoder) {
 	}
 }
 
-var jsonFieldsNameOfCreateInterviewReq = [4]string{
+var jsonFieldsNameOfCreateInterviewReq = [5]string{
 	0: "jobId",
 	1: "round",
-	2: "notes",
-	3: "outcome",
+	2: "scheduledDate",
+	3: "notes",
+	4: "outcome",
 }
 
 // Decode decodes CreateInterviewReq from json.
@@ -773,6 +780,16 @@ func (s *CreateInterviewReq) Decode(d *jx.Decoder) error {
 			}(); err != nil {
 				return errors.Wrap(err, "decode field \"round\"")
 			}
+		case "scheduledDate":
+			if err := func() error {
+				s.ScheduledDate.Reset()
+				if err := s.ScheduledDate.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"scheduledDate\"")
+			}
 		case "notes":
 			if err := func() error {
 				s.Notes.Reset()
@@ -784,7 +801,7 @@ func (s *CreateInterviewReq) Decode(d *jx.Decoder) error {
 				return errors.Wrap(err, "decode field \"notes\"")
 			}
 		case "outcome":
-			requiredBitSet[0] |= 1 << 3
+			requiredBitSet[0] |= 1 << 4
 			if err := func() error {
 				if err := s.Outcome.Decode(d); err != nil {
 					return err
@@ -803,7 +820,7 @@ func (s *CreateInterviewReq) Decode(d *jx.Decoder) error {
 	// Validate required fields.
 	var failures []validate.FieldError
 	for i, mask := range [1]uint8{
-		0b00001011,
+		0b00010011,
 	} {
 		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
 			// Mask only required fields and check equality to mask using XOR.
@@ -2462,23 +2479,103 @@ func (s *GetUserOK) Encode(e *jx.Encoder) {
 
 // encodeFields encodes fields.
 func (s *GetUserOK) encodeFields(e *jx.Encoder) {
+	{
+		e.FieldStart("id")
+		s.ID.Encode(e)
+	}
+	{
+		e.FieldStart("name")
+		s.Name.Encode(e)
+	}
+	{
+		e.FieldStart("email")
+		s.Email.Encode(e)
+	}
 }
 
-var jsonFieldsNameOfGetUserOK = [0]string{}
+var jsonFieldsNameOfGetUserOK = [3]string{
+	0: "id",
+	1: "name",
+	2: "email",
+}
 
 // Decode decodes GetUserOK from json.
 func (s *GetUserOK) Decode(d *jx.Decoder) error {
 	if s == nil {
 		return errors.New("invalid: unable to decode GetUserOK to nil")
 	}
+	var requiredBitSet [1]uint8
 
 	if err := d.ObjBytes(func(d *jx.Decoder, k []byte) error {
 		switch string(k) {
+		case "id":
+			requiredBitSet[0] |= 1 << 0
+			if err := func() error {
+				if err := s.ID.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"id\"")
+			}
+		case "name":
+			requiredBitSet[0] |= 1 << 1
+			if err := func() error {
+				if err := s.Name.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"name\"")
+			}
+		case "email":
+			requiredBitSet[0] |= 1 << 2
+			if err := func() error {
+				if err := s.Email.Decode(d); err != nil {
+					return err
+				}
+				return nil
+			}(); err != nil {
+				return errors.Wrap(err, "decode field \"email\"")
+			}
 		default:
 			return d.Skip()
 		}
+		return nil
 	}); err != nil {
 		return errors.Wrap(err, "decode GetUserOK")
+	}
+	// Validate required fields.
+	var failures []validate.FieldError
+	for i, mask := range [1]uint8{
+		0b00000111,
+	} {
+		if result := (requiredBitSet[i] & mask) ^ mask; result != 0 {
+			// Mask only required fields and check equality to mask using XOR.
+			//
+			// If XOR result is not zero, result is not equal to expected, so some fields are missed.
+			// Bits of fields which would be set are actually bits of missed fields.
+			missed := bits.OnesCount8(result)
+			for bitN := 0; bitN < missed; bitN++ {
+				bitIdx := bits.TrailingZeros8(result)
+				fieldIdx := i*8 + bitIdx
+				var name string
+				if fieldIdx < len(jsonFieldsNameOfGetUserOK) {
+					name = jsonFieldsNameOfGetUserOK[fieldIdx]
+				} else {
+					name = strconv.Itoa(fieldIdx)
+				}
+				failures = append(failures, validate.FieldError{
+					Name:  name,
+					Error: validate.ErrFieldRequired,
+				})
+				// Reset bit.
+				result &^= 1 << bitIdx
+			}
+		}
+	}
+	if len(failures) > 0 {
+		return &validate.Error{Fields: failures}
 	}
 
 	return nil

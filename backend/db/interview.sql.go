@@ -23,7 +23,12 @@ FROM
 WHERE
     j.id = $1
 RETURNING
-    id, job_id, round, scheduled_date, notes, outcome, created_at, updated_at
+    id,
+    job_id,
+    round,
+    scheduled_date,
+    notes,
+    outcome
 `
 
 type CreateInterviewParams struct {
@@ -34,7 +39,16 @@ type CreateInterviewParams struct {
 	Outcome       string
 }
 
-func (q *Queries) CreateInterview(ctx context.Context, arg CreateInterviewParams) (Interview, error) {
+type CreateInterviewRow struct {
+	ID            int64
+	JobID         int64
+	Round         string
+	ScheduledDate *time.Time
+	Notes         string
+	Outcome       string
+}
+
+func (q *Queries) CreateInterview(ctx context.Context, arg CreateInterviewParams) (CreateInterviewRow, error) {
 	row := q.db.QueryRow(ctx, createInterview,
 		arg.JobID,
 		arg.Round,
@@ -42,7 +56,7 @@ func (q *Queries) CreateInterview(ctx context.Context, arg CreateInterviewParams
 		arg.Notes,
 		arg.Outcome,
 	)
-	var i Interview
+	var i CreateInterviewRow
 	err := row.Scan(
 		&i.ID,
 		&i.JobID,
@@ -50,8 +64,6 @@ func (q *Queries) CreateInterview(ctx context.Context, arg CreateInterviewParams
 		&i.ScheduledDate,
 		&i.Notes,
 		&i.Outcome,
-		&i.CreatedAt,
-		&i.UpdatedAt,
 	)
 	return i, err
 }

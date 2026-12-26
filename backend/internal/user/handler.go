@@ -2,11 +2,8 @@ package user
 
 import (
 	"context"
-	"errors"
 	"jobtracker/db"
 	"jobtracker/internal/api"
-
-	"github.com/jackc/pgx/v5/pgconn"
 )
 
 type UserHandler struct {
@@ -20,34 +17,52 @@ func NewUserHandler(svc *UserService) *UserHandler {
 }
 
 func (h *UserHandler) CreateUser(ctx context.Context, req *api.CreateUserReq) (api.CreateUserRes, error) {
-	h.svc.Logger.Info("create user")
-
 	params := db.CreateUserParams{
 		Name:  string(req.Name),
 		Email: string(req.Email),
 	}
 
-	user, err := h.svc.q.CreateUser(ctx, params)
+	row, err := h.svc.CreateUser(ctx, params)
 
 	if err != nil {
-		var pgErr *pgconn.PgError
-
-		if errors.As(err, &pgErr) && pgErr.Code == "23505" {
-		}
+		return nil, err
 	}
 
-	return &api.CreateUserCreated{
-		ID:    api.NumericId(user.ID),
-		Name:  api.NonEmptyString(user.Name),
-		Email: api.Email(user.Email),
-	}, nil
+	res := api.CreateUserCreated{
+		ID:    api.NumericId(row.ID),
+		Name:  api.NonEmptyString(row.Name),
+		Email: api.Email(row.Email),
+	}
+
+	return &res, nil
 }
 
-func (h *UserHandler) GetUser(ctx context.Context, params api.GetUserParams) (api.GetUserRes, error) {
-	h.svc.Logger.Info("create user")
+func (h *UserHandler) GetUser(ctx context.Context, req api.GetUserParams) (api.GetUserRes, error) {
+	params := int64(req.ID)
 
-	return &api.GetUserOK{
-		// ID:    api.NumericId(8),
-		// Name:  api.NonEmptyString("somestring"),
-	}, nil
+	row, err := h.svc.GetUser(ctx, params)
+
+	if err != nil {
+		return nil, err
+	}
+
+	res := api.GetUserOK{
+		ID:    api.NumericId(row.ID),
+		Name:  api.NonEmptyString(row.Name),
+		Email: api.Email(row.Email),
+	}
+
+	return &res, nil
+}
+
+func (h *UserHandler) DeleteUser(ctx context.Context, req api.DeleteUserParams) (api.DeleteUserRes, error) {
+	params := int64(req.ID)
+
+	err := h.svc.DeleteUser(ctx, params)
+
+	if err != nil {
+		return nil, err
+	}
+
+	return &api.DeleteUserNoContent{}, nil
 }

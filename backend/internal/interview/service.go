@@ -1,7 +1,9 @@
 package interview
 
 import (
+	"context"
 	"jobtracker/db"
+	"jobtracker/internal/errs"
 	"log/slog"
 
 	"github.com/jackc/pgx/v5/pgxpool"
@@ -19,4 +21,39 @@ func NewInterviewService(db *pgxpool.Pool, q *db.Queries, logger *slog.Logger) *
 		q:      q,
 		Logger: logger,
 	}
+}
+
+func (svc *InterviewService) CreateInterview(ctx context.Context, params db.CreateInterviewParams) (*db.CreateInterviewRow, error) {
+	row, err := svc.q.CreateInterview(ctx, params)
+
+	if err != nil {
+		return nil, errs.HandleDbError(svc.Logger, errs.CreateInterviewOp, err)
+	}
+
+	return &row, nil
+}
+
+func (svc *InterviewService) GetInterview(ctx context.Context, id int64) (*db.GetInterviewRow, error) {
+	row, err := svc.q.GetInterview(ctx, id)
+
+	if err != nil {
+		return nil, errs.HandleDbError(svc.Logger, errs.GetInterviewOp, err)
+	}
+
+	return &row, nil
+}
+
+func (svc *InterviewService) DeleteInterview(ctx context.Context, id int64) error {
+	rowsAffected, err := svc.q.DeleteInterview(ctx, id)
+
+	if err != nil {
+		return errs.HandleDbError(svc.Logger, errs.DeleteInterviewOp, err)
+	}
+
+	if rowsAffected == 0 {
+		svc.Logger.Warn(errs.DeleteInterviewOp+": not found", slog.Int64("id", id))
+		return errs.ErrNotFound
+	}
+
+	return nil
 }

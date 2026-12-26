@@ -54,7 +54,7 @@ paths:
                 password: password
       responses:
         "201":
-          description: GetUserCreated JSON response payload
+          description: CreateUserCreated JSON response payload
           content:
             application/json:
               schema:
@@ -92,6 +92,13 @@ paths:
               schema:
                 type: object
                 required: [id, name, email]
+                properties:
+                  id:
+                    $ref: "#/components/schemas/NumericId"
+                  name:
+                    $ref: "#/components/schemas/NonEmptyString"
+                  email:
+                    $ref: "#/components/schemas/Email"
               example:
                 id: 1
                 email: email@gmail.com
@@ -309,6 +316,8 @@ paths:
                   $ref: "#/components/schemas/NumericId"
                 round:
                   $ref: "#/components/schemas/Round"
+                scheduledDate:
+                  $ref: "#/components/schemas/NullableDate"
                 notes:
                   $ref: "#/components/schemas/EmptyStringDefault"
                 outcome:

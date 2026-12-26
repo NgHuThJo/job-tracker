@@ -25,7 +25,12 @@ FROM
 WHERE
     j.id = $1
 RETURNING
-    *;
+    id,
+    job_id,
+    round,
+    scheduled_date,
+    notes,
+    outcome;
 
 -- name: DeleteInterview :execrows
 DELETE FROM interview i
