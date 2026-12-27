@@ -10,7 +10,7 @@ spec:
     matchLabels:
       app: job-tracker
       id: postgres
-  serviceName: postgres-service
+  serviceName: postgres
   replicas: 1
   template:
     metadata:
@@ -51,7 +51,11 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
-  name: postgres-service
+  # Note: CoreDNS uses the name to construct the DNS name
+  name: postgres
+  labels:
+    app: job-tracker
+    id: postgres
 spec:
   selector:
     app: job-tracker
@@ -59,4 +63,4 @@ spec:
   ports:
     - port: 5432
       targetPort: 5432
-  clusterIp: None
+  clusterIP: None
