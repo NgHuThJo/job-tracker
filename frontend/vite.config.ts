@@ -2,6 +2,7 @@
 import fs from "fs";
 import path from "path";
 
+import { heyApiPlugin } from "@hey-api/vite-plugin";
 import tailwindcss from "@tailwindcss/vite";
 import { tanstackRouter } from "@tanstack/router-plugin/vite";
 import react from "@vitejs/plugin-react";
@@ -19,6 +20,11 @@ export default defineConfig(({ mode }) => {
       tanstackRouter({ target: "react", autoCodeSplitting: true }),
       react(),
       tailwindcss(),
+      heyApiPlugin({
+        vite: {
+          apply: "serve",
+        },
+      }),
       // ...,
     ],
     server: {

@@ -3,7 +3,6 @@ import { createFileRoute, Navigate, Outlet } from "@tanstack/react-router";
 import { Suspense } from "react";
 
 import { Logger } from "#frontend/shared/app/logging";
-import { createRefreshTokenOptions } from "#frontend/shared/client/@tanstack/react-query.gen";
 
 import styles from "./_pathless-dashboard-layout.module.css";
 

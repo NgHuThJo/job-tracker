@@ -11,6 +11,7 @@ FROM base AS dev
 # introduced "FROM <some new image>" reset it
 RUN npm ci
 COPY /frontend ./
+COPY /backend/openapi.yaml ../backend/openapi.yaml
 EXPOSE 5173
 # Note: no ENTRYPOINT means container treats first item in
 # both shell form and exec form as command

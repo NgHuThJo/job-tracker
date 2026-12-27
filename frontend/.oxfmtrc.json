@@ -16,6 +16,9 @@
     "ignoreCase": true
   },
   "sortPackageJson": true,
-  "sortTailwindcss": true,
+  "sortTailwindcss": {
+    "stylesheet": "./src/index.css",
+    "functions": ["clsx", "cn"]
+  },
   "ignorePatterns": ["dist/**", "build/**", "package-lock.json", "node_modules/**"]
 }

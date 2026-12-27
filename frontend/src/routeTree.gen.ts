@@ -14,6 +14,7 @@ import { Route as PathlessAuthLayoutRouteImport } from './routes/_pathless-auth-
 import { Route as RedirectRouteImport } from './routes/redirect'
 import { Route as PathlessAuthLayoutLoginRouteImport } from './routes/_pathless-auth-layout/login'
 import { Route as PathlessAuthLayoutSignupRouteImport } from './routes/_pathless-auth-layout/signup'
+import { Route as DashboardIndexRouteImport } from './routes/dashboard/index'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -40,18 +41,25 @@ const PathlessAuthLayoutSignupRoute =
     path: '/signup',
     getParentRoute: () => PathlessAuthLayoutRoute,
   } as any)
+const DashboardIndexRoute = DashboardIndexRouteImport.update({
+  id: '/dashboard/',
+  path: '/dashboard/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/redirect': typeof RedirectRoute
   '/login': typeof PathlessAuthLayoutLoginRoute
   '/signup': typeof PathlessAuthLayoutSignupRoute
+  '/dashboard/': typeof DashboardIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/redirect': typeof RedirectRoute
   '/login': typeof PathlessAuthLayoutLoginRoute
   '/signup': typeof PathlessAuthLayoutSignupRoute
+  '/dashboard': typeof DashboardIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -60,12 +68,13 @@ export interface FileRoutesById {
   '/redirect': typeof RedirectRoute
   '/_pathless-auth-layout/login': typeof PathlessAuthLayoutLoginRoute
   '/_pathless-auth-layout/signup': typeof PathlessAuthLayoutSignupRoute
+  '/dashboard/': typeof DashboardIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/redirect' | '/login' | '/signup'
+  fullPaths: '/' | '/redirect' | '/login' | '/signup' | '/dashboard/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/redirect' | '/login' | '/signup'
+  to: '/' | '/redirect' | '/login' | '/signup' | '/dashboard'
   id:
     | '__root__'
     | '/'
@@ -73,12 +82,14 @@ export interface FileRouteTypes {
     | '/redirect'
     | '/_pathless-auth-layout/login'
     | '/_pathless-auth-layout/signup'
+    | '/dashboard/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   PathlessAuthLayoutRoute: typeof PathlessAuthLayoutRouteWithChildren
   RedirectRoute: typeof RedirectRoute
+  DashboardIndexRoute: typeof DashboardIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -118,6 +129,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PathlessAuthLayoutSignupRouteImport
       parentRoute: typeof PathlessAuthLayoutRoute
     }
+    '/dashboard/': {
+      id: '/dashboard/'
+      path: '/dashboard'
+      fullPath: '/dashboard/'
+      preLoaderRoute: typeof DashboardIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -138,6 +156,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   PathlessAuthLayoutRoute: PathlessAuthLayoutRouteWithChildren,
   RedirectRoute: RedirectRoute,
+  DashboardIndexRoute: DashboardIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

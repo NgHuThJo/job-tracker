@@ -1,8 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, Navigate, Outlet } from "@tanstack/react-router";
-
-import { Logo } from "#frontend/assets/icons/icons";
-import { createRefreshTokenOptions } from "#frontend/shared/client/@tanstack/react-query.gen";
+// import { Logo } from "#frontend/assets/icons/icons";
+// import { createRefreshTokenOptions } from "#frontend/shared/client/@tanstack/react-query.gen";
 
 import styles from "./_pathless-auth-layout.module.css";
 
@@ -11,13 +10,13 @@ export const Route = createFileRoute("/_pathless-auth-layout")({
 });
 
 function AuthLayout() {
-  const { data } = useQuery({
-    ...createRefreshTokenOptions({
-      credentials: "include",
-    }),
-    throwOnError: false,
-    enabled: false,
-  });
+  // const { data } = useQuery({
+  //   ...createRefreshTokenOptions({
+  //     credentials: "include",
+  //   }),
+  //   throwOnError: false,
+  //   enabled: false,
+  // });
 
   // if (data?.accessToken) {
   //   return <Navigate to="/dashboard" />;

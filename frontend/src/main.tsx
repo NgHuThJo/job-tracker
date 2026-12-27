@@ -4,6 +4,8 @@ import { StrictMode } from "react";
 import ReactDOM from "react-dom/client";
 import { z } from "zod";
 
+import "./index.css";
+
 import { routeTree } from "#frontend/routeTree.gen";
 import { queryClient } from "#frontend/shared/api/client";
 import { ErrorBoundary } from "#frontend/shared/app/error-boundary";
