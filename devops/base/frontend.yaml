@@ -4,16 +4,21 @@ metadata:
   name: frontend
   labels:
     app: job-tracker
+    id: frontend
 spec:
+  replicas: 1
   selector:
     matchLabels:
       app: job-tracker
+      id: frontend
   template:
     metadata:
       name: frontend-pod
       labels:
         app: job-tracker
+        id: frontend
     spec:
+      terminationGracePeriodSeconds: 30
       containers:
         - name: job-tracker-frontend
           image: nhtj/job-tracker-frontend:v0.1
@@ -32,10 +37,18 @@ apiVersion: v1
 kind: Service
 metadata:
   name: frontend-service
+  labels:
+    app: job-tracker
+    id: frontend
 spec:
-  type: ClusterIP
   selector:
     app: job-tracker
+    id: frontend
+  type: ClusterIP
   ports:
     - port: 80
+      name: http
       targetPort: 80
+    - port: 443
+      name: https
+      targetPort: 443

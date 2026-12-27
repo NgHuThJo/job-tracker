@@ -1,0 +1,62 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: postgres
+  labels:
+    app: job-tracker
+    id: postgres
+spec:
+  selector:
+    matchLabels:
+      app: job-tracker
+      id: postgres
+  serviceName: postgres-service
+  replicas: 1
+  template:
+    metadata:
+      name: postgres-pod
+      labels:
+        app: job-tracker
+        id: postgres
+    spec:
+      containers:
+        - name: postgres
+          image: postgres:18
+          ports:
+            - containerPort: 5432
+              name: postgres
+              protocol: TCP
+          envFrom:
+            - secretRef:
+                name: backend-secret
+          volumeMounts:
+            - name: postgres-data
+              mountPath: /var/lib/postgresql
+          resources:
+            requests:
+              memory: "256Mi"
+              cpu: "100m"
+            limits:
+              memory: "512Mi"
+              cpu: "200m"
+  volumeClaimTemplates:
+    - metadata:
+        name: postgres-data
+      spec:
+        accessModes: ["ReadWriteOnce"]
+        resources:
+          requests:
+            storage: 10Gi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: postgres-service
+spec:
+  selector:
+    app: job-tracker
+    id: postgres
+  ports:
+    - port: 5432
+      targetPort: 5432
+  clusterIp: None

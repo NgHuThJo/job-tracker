@@ -1,6 +1,9 @@
 import { Link } from "@tanstack/react-router";
 import type { PropsWithChildren } from "react";
 
+import { LogoutPopover } from "#frontend/features/auth/components/logout-popover";
+import { AddJobDialog } from "#frontend/features/job/components/add-job-dialog";
+
 const linkArray = [
   {
     to: "/dashboard",
@@ -24,6 +27,8 @@ export function DashboardNav() {
           {label}
         </Link>
       ))}
+      <AddJobDialog />
+      <LogoutPopover />
     </nav>
   );
 }

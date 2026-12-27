@@ -1,0 +1,58 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend
+  labels:
+    app: job-tracker
+    id: backend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: job-tracker
+      id: backend
+  template:
+    metadata:
+      name: backend-pod
+      labels:
+        app: job-tracker
+        id: backend
+    spec:
+      terminationGracePeriodSeconds: 30
+      containers:
+        - name: job-tracker-backend
+          image: nhtj/job-tracker-backend:v0.1
+          envFrom:
+            - secretRef:
+                name: backend-secret
+          ports:
+            - containerPort: 8080
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "200m"
+              memory: "256Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: backend-service
+  label:
+    app: job-tracker
+    id: backend
+spec:
+  selector:
+    app: job-tracker
+  type: ClusterIP
+  ports:
+    - name: http
+      port: 80
+      targetPort: 8080
+      protocol: TCP
+    - name: https
+      port: 443
+      targetPort: 8443
+      protocol: TCP
