@@ -12,6 +12,12 @@ spec:
       id: postgres
   serviceName: postgres
   replicas: 1
+  # Note: must be enabled via feature gates
+  # Configures whether PVCs are deleted alongside the set or not
+  # persistentVolumeClaimRetentionPolicy:
+  # Defaults of both is "Retain"
+  # whenDeleted: Delete
+  # whenScaled: Retain
   template:
     metadata:
       name: postgres-pod
@@ -19,6 +25,14 @@ spec:
         app: job-tracker
         id: postgres
     spec:
+      # Note: PostgreSQL refuses to start as root
+      # "gosu" process (a lighter "sudo") changes user from root to "postgres"
+      # Without this, containers start as root by default
+      # securityContext:
+      # runAsUser: 999
+      # runAsGroup: 999
+      # Assign PVC the group ID 999 with write access
+      # fsGroup: 999
       containers:
         - name: postgres
           image: postgres:18
@@ -38,7 +52,7 @@ spec:
               cpu: "100m"
             limits:
               memory: "512Mi"
-              cpu: "200m"
+              cpu: "1000m"
   volumeClaimTemplates:
     - metadata:
         name: postgres-data
