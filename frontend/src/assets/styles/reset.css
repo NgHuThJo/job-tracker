@@ -25,11 +25,7 @@
     font-family: var(--font-family-content);
     font-weight: var(--font-weight-general-primary);
     font-size: var(--font-size-content-primary);
-<<<<<<< HEAD
-    color: white;
-=======
     color: red;
->>>>>>> feat/create-base-components
     /* Spec recommends setting background stuff on body */
     /* background-color: var(--color-background-canvas-primary); */
   }
