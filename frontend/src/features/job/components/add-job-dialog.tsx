@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 import { format } from "date-fns";
 import { CalendarIcon } from "lucide-react";
 import { useState } from "react";
@@ -6,9 +5,6 @@ import { useState } from "react";
 import type { JobStatus } from "#frontend/shared/client";
 import { Button } from "#frontend/shared/primitives/button";
 import { Calendar } from "#frontend/shared/primitives/calendar";
-=======
-import { Button } from "#frontend/shared/primitives/button";
->>>>>>> feat/create-base-components
 import {
   Dialog,
   DialogContent,
@@ -16,7 +12,6 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "#frontend/shared/primitives/dialog";
-<<<<<<< HEAD
 import { Field, FieldError, FieldGroup, FieldLabel } from "#frontend/shared/primitives/field";
 import { Input } from "#frontend/shared/primitives/input";
 import { Popover, PopoverContent, PopoverTrigger } from "#frontend/shared/primitives/popover";
@@ -37,15 +32,11 @@ export function AddJobDialog() {
   const [applicationDate, setApplicationDate] = useState<Date>();
   const [deadline, setDeadline] = useState<Date>();
 
-=======
-
-export function AddJobDialog() {
->>>>>>> feat/create-base-components
   return (
     <Dialog>
       <DialogTrigger
         render={
-          <Button variant="link" size="sm">
+          <Button variant="link" size="sm" className="text-accent">
             Add Job
           </Button>
         }
@@ -54,7 +45,6 @@ export function AddJobDialog() {
         <DialogHeader>
           <DialogTitle>Add job</DialogTitle>
         </DialogHeader>
-<<<<<<< HEAD
         <form>
           <FieldGroup>
             <Field>
@@ -140,9 +130,6 @@ export function AddJobDialog() {
             </Field>
           </FieldGroup>
         </form>
-=======
-        <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Quisquam, iusto?</p>
->>>>>>> feat/create-base-components
       </DialogContent>
     </Dialog>
   );

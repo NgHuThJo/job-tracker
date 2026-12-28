@@ -8,7 +8,7 @@ import {
   PopoverTrigger,
 } from "#frontend/shared/primitives/popover";
 
-export function LogoutPopover() {
+export function AccountPopover() {
   return (
     <Popover>
       <PopoverTrigger render={<Button variant="outline" />}>User</PopoverTrigger>
