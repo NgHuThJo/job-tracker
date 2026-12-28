@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Look for bash inside $PATH rather than hardcoding path to its binary
 
 # -e: exit on error
 # -u: error on unset variable
