@@ -1,7 +1,11 @@
 import { Link } from "@tanstack/react-router";
 import type { ComponentProps, ReactNode } from "react";
+<<<<<<< HEAD
 
 import { Logo } from "#frontend/assets/icons/logo";
+=======
+import type { JSX } from "react/jsx-runtime";
+>>>>>>> feat/create-base-components
 
 const linkArray = [
   {
