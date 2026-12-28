@@ -1,8 +1,7 @@
 import { Link } from "@tanstack/react-router";
-import type { PropsWithChildren } from "react";
+import type { ComponentProps, ReactNode } from "react";
 
-import { LogoutPopover } from "#frontend/features/auth/components/logout-popover";
-import { AddJobDialog } from "#frontend/features/job/components/add-job-dialog";
+import { Logo } from "#frontend/assets/icons/logo";
 
 const linkArray = [
   {
@@ -19,16 +18,29 @@ const linkArray = [
   },
 ] as const;
 
-export function DashboardNav() {
+type DashboardProps = ComponentProps<"nav"> & {
+  addJobDialog: ReactNode;
+  accountPopover: ReactNode;
+};
+
+export function DashboardNav({ addJobDialog, accountPopover, className = "" }: DashboardProps) {
   return (
-    <nav className="flex-1 bg-background p-8">
-      {linkArray.map(({ to, label }) => (
-        <Link to={to} key={to}>
-          {label}
-        </Link>
-      ))}
-      <AddJobDialog />
-      <LogoutPopover />
+    <nav className={`flex items-center justify-between bg-background p-8 ${className}`}>
+      <div className="flex gap-4">
+        <Logo />
+        <span>Job Tracker</span>
+      </div>
+      <div className="flex gap-6">
+        {linkArray.map(({ to, label }) => (
+          <Link to={to} key={to}>
+            {label}
+          </Link>
+        ))}
+      </div>
+      <div className="flex gap-4">
+        {addJobDialog}
+        {accountPopover}
+      </div>
     </nav>
   );
 }
