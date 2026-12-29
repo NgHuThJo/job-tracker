@@ -22,59 +22,119 @@ tags:
     description: Interview related information
   - name: Contacts
     description: Job related contacts
+  - name: Auth
+    description: Authentication
 
 # Endpoints go here
 paths:
-  # User endpoints
-  /users:
+  # Auth endpoints
+  /auth/register:
     post:
-      operationId: createUser
-      summary: Create user account
-      tags: [Users]
+      operationId: registerUser
+      summary: Register user
       description: >
-        Create new user account, with name, email and password
+        Register new user account
+      tags: [Auth]
+      # Expects list of acceptable schemes (e.g. [bearerAuth, apiKey])
+      security: []
       requestBody:
-        description: Create user payload
+        description: >
+          Register user request payload
         required: true
         content:
           application/json:
             schema:
               type: object
-              required: [name, email, password]
+              required: [email, name, password]
               properties:
-                name:
-                  $ref: "#/components/schemas/NonEmptyString"
                 email:
                   $ref: "#/components/schemas/Email"
+                name:
+                  $ref: "#/components/schemas/NonEmptyString"
                 password:
                   $ref: "#/components/schemas/Password"
-              example:
-                name: JohnDoe
-                email: email@gmail.com
-                password: password
       responses:
-        "201":
-          description: CreateUserCreated JSON response payload
-          content:
-            application/json:
-              schema:
-                type: object
-                required: [id, name, email]
-                properties:
-                  id:
-                    $ref: "#/components/schemas/NumericId"
-                  name:
-                    $ref: "#/components/schemas/NonEmptyString"
-                  email:
-                    $ref: "#/components/schemas/Email"
-                example:
-                  id: 1
-                  name: JohnDoe
-                  email: email@gmail.com
+        "204":
+          description: >
+            User account registration successful
         "409":
           $ref: "#/components/responses/Conflict"
         default:
           $ref: "#/components/responses/DefaultError"
+  /auth/login:
+    post:
+      operationId: loginUser
+      summary: Login user
+      description: >
+        Login user account
+      tags: [Auth]
+      security: []
+      requestBody:
+        description: >
+          Login user request payload
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email:
+                  $ref: "#/components/schemas/Email"
+                password:
+                  $ref: "#/components/schemas/Password"
+      responses:
+        "200":
+          description: >
+            Successful login; returns access token in body and refresh token in cookie
+          headers:
+            Set-Cookie:
+              description: >
+                HttpOnly refresh token cookie
+              required: true
+              schema:
+                type: string
+                example: refresh_token=eyJhbG.ciOiJI.UzI1Ni; HttpOnly; Secure; SameSite=Strict; Path=/api/v1/auth; Max-Age=604800
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [jwt]
+                properties:
+                  jwt:
+                    type: string
+              example:
+                jwt: eyJhbG.ciOiJIUzI1Ni
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        default:
+          $ref: "#/components/responses/DefaultError"
+  /auth/logout:
+    post:
+      operationId: logoutUser
+      summary: Logout user
+      description: >
+        Logout user account
+      tags: [Auth]
+      security:
+        - RefreshCookieAuth: []
+      responses:
+        "204":
+          description: >
+            Successfully logged out
+          headers:
+            Set-Cookie:
+              description: Clears the refresh_token cookie
+              required: true
+              schema:
+                type: string
+                example: refresh_token=; HttpOnly; Secure; SameSite=Strict; Path=/api/v1/auth; Max-Age=0
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        default:
+          $ref: "#/components/responses/DefaultError"
+  # /auth/refresh
+  # User endpoints
   /users/{id}:
     parameters:
       - $ref: "#/components/parameters/RouteId"
@@ -281,8 +341,6 @@ paths:
         default:
           $ref: "#/components/responses/DefaultError"
     delete:
-      parameters:
-        - $ref: "#/components/parameters/RouteId"
       operationId: deleteJob
       summary: Delete job
       description: Delete specific job application
@@ -462,6 +520,8 @@ paths:
                 properties:
                   id:
                     $ref: "#/components/schemas/NumericId"
+                  jobId:
+                    $ref: "#/components/schemas/NumericId"
                   name:
                     $ref: "#/components/schemas/EmptyStringDefault"
                   role:
@@ -533,7 +593,6 @@ paths:
                 role: somerole
                 outreachDate: "2026-01-01"
                 followupDate: "2026-02-02"
-                createdAt: "2026-01-01"
                 responseStatus: responded
                 notes: some random notes
         "404":
@@ -560,7 +619,7 @@ components:
     # Primitives
     HTTPError: &http_error
       type: object
-      description: Generic HTTP error object
+      description: Generic HTTP error
       required: [code, message]
       properties:
         code:
@@ -568,14 +627,15 @@ components:
         message:
           type: string
       example:
-        code: 200
-        message: Request successful
+        code: 400
+        message: Invalid request payload
     NumericId:
       type: integer
       format: int64
       description: Unique numeric ID
       minimum: 1
     URI:
+      # type: ["string", "null"]
       type: string
       description: Any URL/URI
       format: uri
@@ -587,6 +647,7 @@ components:
     NullableDate:
       type: ["string", "null"]
       format: date
+      description: Date that can also represent unknown date
     NonEmptyString:
       type: string
       description: Nonempty string
@@ -597,11 +658,11 @@ components:
       default: ""
     NonNegativeInteger:
       type: integer
-      description: Non-negative integer
+      description: Integer not less than 0
       minimum: 0
     Password:
       type: string
-      description: Password
+      description: Password, with minLength of 8
       minLength: 8
     Email:
       description: Email string
@@ -614,7 +675,7 @@ components:
     Money:
       type: string
       description: Money string, with two fraction digits
-      pattern: '^-?\d+(\.\d+)?$'
+      pattern: '^\d+\.\d{2}$'
       example: "200.00"
     # Job data types
     JobStatus:
@@ -643,6 +704,10 @@ components:
       enum: [pending, passed, failed]
     # 4XX response types
     BadRequest:
+      <<: *http_error
+    Unauthorized:
+      <<: *http_error
+    Forbidden:
       <<: *http_error
     NotFound:
       <<: *http_error
@@ -677,6 +742,18 @@ components:
         application/json:
           schema:
             $ref: "#/components/schemas/BadRequest"
+    Unauthorized:
+      description: User is not authenticated
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Unauthorized"
+    Forbidden:
+      description: User is not authorized to access resource
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Forbidden"
     NotFound:
       description: Resource not found
       content:
@@ -695,3 +772,20 @@ components:
         application/json:
           schema:
             $ref: "#/components/schemas/UnprocessableContent"
+  # Note: securitySchemes only describes incoming requests from client
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      description: JWT authentication
+      # Optional, arbitrary value for documentation purposes
+      bearerFormat: JWT
+    # Note: Set-Cookie in server response must still be set manually on each endpoint
+    RefreshCookieAuth:
+      type: apiKey
+      in: cookie
+      description: Refresh token for expired JWTs
+      name: refresh_token
+
+security:
+  - BearerAuth: []

@@ -3,6 +3,7 @@ package interview
 import (
 	"context"
 	"jobtracker/db"
+	"jobtracker/internal/api"
 	"jobtracker/internal/errs"
 	"log/slog"
 
@@ -27,7 +28,7 @@ func (svc *InterviewService) CreateInterview(ctx context.Context, params db.Crea
 	row, err := svc.q.CreateInterview(ctx, params)
 
 	if err != nil {
-		return nil, errs.HandleDbError(svc.Logger, errs.CreateInterviewOp, err)
+		return nil, errs.HandleDbError(svc.Logger, api.CreateInterviewOperation, err)
 	}
 
 	return &row, nil
@@ -37,7 +38,7 @@ func (svc *InterviewService) GetInterview(ctx context.Context, id int64) (*db.Ge
 	row, err := svc.q.GetInterview(ctx, id)
 
 	if err != nil {
-		return nil, errs.HandleDbError(svc.Logger, errs.GetInterviewOp, err)
+		return nil, errs.HandleDbError(svc.Logger, api.GetInterviewOperation, err)
 	}
 
 	return &row, nil
@@ -47,11 +48,11 @@ func (svc *InterviewService) DeleteInterview(ctx context.Context, id int64) erro
 	rowsAffected, err := svc.q.DeleteInterview(ctx, id)
 
 	if err != nil {
-		return errs.HandleDbError(svc.Logger, errs.DeleteInterviewOp, err)
+		return errs.HandleDbError(svc.Logger, api.DeleteInterviewOperation, err)
 	}
 
 	if rowsAffected == 0 {
-		svc.Logger.Warn(errs.DeleteInterviewOp+": not found", slog.Int64("id", id))
+		svc.Logger.Warn(api.DeleteInterviewOperation+": not found", slog.Int64("id", id))
 		return errs.ErrNotFound
 	}
 

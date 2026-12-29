@@ -52,8 +52,22 @@ func encodeCreateJobRequest(
 	return nil
 }
 
-func encodeCreateUserRequest(
-	req *CreateUserReq,
+func encodeLoginUserRequest(
+	req *LoginUserReq,
+	r *http.Request,
+) error {
+	const contentType = "application/json"
+	e := new(jx.Encoder)
+	{
+		req.Encode(e)
+	}
+	encoded := e.Bytes()
+	ht.SetBody(r, bytes.NewReader(encoded), contentType)
+	return nil
+}
+
+func encodeRegisterUserRequest(
+	req *RegisterUserReq,
 	r *http.Request,
 ) error {
 	const contentType = "application/json"

@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"jobtracker/db"
 	"jobtracker/internal/api"
+	"jobtracker/internal/auth"
 	"jobtracker/internal/contact"
 	"jobtracker/internal/interview"
 	"jobtracker/internal/job"
@@ -21,6 +22,9 @@ import (
 )
 
 const DefaultPort = "8080"
+
+// TODO: remove it once you are done testing
+const hardcodedJwtSecret = "some-secret-string"
 
 func main() {
 	logger, err := initializeLogger()
@@ -60,8 +64,10 @@ func main() {
 
 	mux := http.NewServeMux()
 	handlers := initializeRootHandler(dbPool, logger)
+	// TODO: Replace hardcoded secret with env var secret later
+	securityHandlers := auth.NewSecurityHandler(hardcodedJwtSecret)
 
-	ogenServer, err := api.NewServer(handlers)
+	ogenServer, err := api.NewServer(handlers, securityHandlers)
 	if err != nil {
 		slog.Error("failed to initialize ogen server",
 			slog.Any("error", err))

@@ -26,12 +26,6 @@ type Handler interface {
 	//
 	// POST /jobs
 	CreateJob(ctx context.Context, req *CreateJobReq) (CreateJobRes, error)
-	// CreateUser implements createUser operation.
-	//
-	// Create new user account, with name, email and password.
-	//
-	// POST /users
-	CreateUser(ctx context.Context, req *CreateUserReq) (CreateUserRes, error)
 	// DeleteContact implements deleteContact operation.
 	//
 	// Delete specific contact.
@@ -80,6 +74,24 @@ type Handler interface {
 	//
 	// GET /users/{id}
 	GetUser(ctx context.Context, params GetUserParams) (GetUserRes, error)
+	// LoginUser implements loginUser operation.
+	//
+	// Login user account.
+	//
+	// POST /auth/login
+	LoginUser(ctx context.Context, req *LoginUserReq) (LoginUserRes, error)
+	// LogoutUser implements logoutUser operation.
+	//
+	// Logout user account.
+	//
+	// POST /auth/logout
+	LogoutUser(ctx context.Context) (LogoutUserRes, error)
+	// RegisterUser implements registerUser operation.
+	//
+	// Register new user account.
+	//
+	// POST /auth/register
+	RegisterUser(ctx context.Context, req *RegisterUserReq) (RegisterUserRes, error)
 	// NewError creates *DefaultErrorStatusCode from error returned by handler.
 	//
 	// Used for common default response.
@@ -89,18 +101,20 @@ type Handler interface {
 // Server implements http server based on OpenAPI v3 specification and
 // calls Handler to handle requests.
 type Server struct {
-	h Handler
+	h   Handler
+	sec SecurityHandler
 	baseServer
 }
 
 // NewServer creates new Server.
-func NewServer(h Handler, opts ...ServerOption) (*Server, error) {
+func NewServer(h Handler, sec SecurityHandler, opts ...ServerOption) (*Server, error) {
 	s, err := newServerConfig(opts...).baseServer()
 	if err != nil {
 		return nil, err
 	}
 	return &Server{
 		h:          h,
+		sec:        sec,
 		baseServer: s,
 	}, nil
 }

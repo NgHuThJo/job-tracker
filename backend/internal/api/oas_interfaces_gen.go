@@ -9,10 +9,6 @@ type CreateJobRes interface {
 	createJobRes()
 }
 
-type CreateUserRes interface {
-	createUserRes()
-}
-
 type DeleteContactRes interface {
 	deleteContactRes()
 }
@@ -43,4 +39,16 @@ type GetJobRes interface {
 
 type GetUserRes interface {
 	getUserRes()
+}
+
+type LoginUserRes interface {
+	loginUserRes()
+}
+
+type LogoutUserRes interface {
+	logoutUserRes()
+}
+
+type RegisterUserRes interface {
+	registerUserRes()
 }

@@ -12,6 +12,49 @@ import (
 	"github.com/shopspring/decimal"
 )
 
+const countActiveJobs = `-- name: CountActiveJobs :one
+SELECT
+    COUNT(*) FILTER (WHERE status != 'rejected') AS active_jobs
+FROM
+    job
+`
+
+func (q *Queries) CountActiveJobs(ctx context.Context) (int64, error) {
+	row := q.db.QueryRow(ctx, countActiveJobs)
+	var active_jobs int64
+	err := row.Scan(&active_jobs)
+	return active_jobs, err
+}
+
+const countRejectedJobs = `-- name: CountRejectedJobs :one
+SELECT
+    COUNT(*) FILTER (WHERE status = 'rejected') AS rejected_jobs
+FROM
+    job
+`
+
+func (q *Queries) CountRejectedJobs(ctx context.Context) (int64, error) {
+	row := q.db.QueryRow(ctx, countRejectedJobs)
+	var rejected_jobs int64
+	err := row.Scan(&rejected_jobs)
+	return rejected_jobs, err
+}
+
+const countTotalJobs = `-- name: CountTotalJobs :one
+SELECT
+    COUNT(*)
+FROM
+    job
+`
+
+// UTILITIY QUERIES
+func (q *Queries) CountTotalJobs(ctx context.Context) (int64, error) {
+	row := q.db.QueryRow(ctx, countTotalJobs)
+	var count int64
+	err := row.Scan(&count)
+	return count, err
+}
+
 const createJob = `-- name: CreateJob :one
 INSERT INTO job(user_id, company, role, status, date_applied, deadline, notes,
     url, salary_min, salary_max)
@@ -114,6 +157,22 @@ func (q *Queries) DeleteJob(ctx context.Context, id int64) (int64, error) {
 	return result.RowsAffected(), nil
 }
 
+const getInterviewRate = `-- name: GetInterviewRate :one
+SELECT
+    ROUND(COALESCE(COUNT(*) FILTER (WHERE status = ANY (ARRAY['interview',
+	'offer']))::NUMERIC / NULLIF(COUNT(*), 0) * 100, 0), 2)::FLOAT8
+	AS interview_rate
+FROM
+    job
+`
+
+func (q *Queries) GetInterviewRate(ctx context.Context) (float64, error) {
+	row := q.db.QueryRow(ctx, getInterviewRate)
+	var interview_rate float64
+	err := row.Scan(&interview_rate)
+	return interview_rate, err
+}
+
 const getJob = `-- name: GetJob :one
 SELECT
     id,
@@ -164,4 +223,107 @@ func (q *Queries) GetJob(ctx context.Context, id int64) (GetJobRow, error) {
 		&i.SalaryMax,
 	)
 	return i, err
+}
+
+const getJobs = `-- name: GetJobs :many
+SELECT
+    id,
+    user_id,
+    company,
+    ROLE,
+    status,
+    date_applied,
+    deadline,
+    notes,
+    url,
+    salary_min,
+    salary_max
+FROM
+    job
+ORDER BY
+    date_applied,
+    id
+LIMIT $1 OFFSET $2
+`
+
+type GetJobsParams struct {
+	Limit  int32
+	Offset int32
+}
+
+type GetJobsRow struct {
+	ID          int64
+	UserID      int64
+	Company     string
+	Role        string
+	Status      string
+	DateApplied time.Time
+	Deadline    *time.Time
+	Notes       string
+	Url         string
+	SalaryMin   decimal.Decimal
+	SalaryMax   decimal.Decimal
+}
+
+func (q *Queries) GetJobs(ctx context.Context, arg GetJobsParams) ([]GetJobsRow, error) {
+	rows, err := q.db.Query(ctx, getJobs, arg.Limit, arg.Offset)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []GetJobsRow
+	for rows.Next() {
+		var i GetJobsRow
+		if err := rows.Scan(
+			&i.ID,
+			&i.UserID,
+			&i.Company,
+			&i.Role,
+			&i.Status,
+			&i.DateApplied,
+			&i.Deadline,
+			&i.Notes,
+			&i.Url,
+			&i.SalaryMin,
+			&i.SalaryMax,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const getOfferRate = `-- name: GetOfferRate :one
+SELECT
+    ROUND(Coalesce(COUNT(*) FILTER (WHERE status = 'offer')::NUMERIC /
+	NULLIF(COUNT(*), 0) * 100, 0), 2)::FLOAT8 AS offer_rate
+FROM
+    job
+`
+
+func (q *Queries) GetOfferRate(ctx context.Context) (float64, error) {
+	row := q.db.QueryRow(ctx, getOfferRate)
+	var offer_rate float64
+	err := row.Scan(&offer_rate)
+	return offer_rate, err
+}
+
+const getResponseRate = `-- name: GetResponseRate :one
+SELECT
+    ROUND(Coalesce(COUNT(*) FILTER (WHERE status = ANY (ARRAY['interview',
+	'offer', 'rejected']))::NUMERIC / NULLIF(COUNT(*), 0) * 100,
+	0), 2)::FLOAT8 AS response_rate
+FROM
+    job
+`
+
+func (q *Queries) GetResponseRate(ctx context.Context) (float64, error) {
+	row := q.db.QueryRow(ctx, getResponseRate)
+	var response_rate float64
+	err := row.Scan(&response_rate)
+	return response_rate, err
 }

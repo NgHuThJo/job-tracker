@@ -10,8 +10,8 @@ export const Route = createFileRoute("/dashboard/")({
 
 function RouteComponent() {
   return (
-    <div>
+    <main>
       <DashboardNav addJobDialog={<AddJobDialog />} accountPopover={<AccountPopover />} />
-    </div>
+    </main>
   );
 }

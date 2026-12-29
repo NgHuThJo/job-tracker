@@ -8,7 +8,7 @@ FROM
 WHERE
     id = $1;
 
--- name: CreateUser :one
+-- name: RegisterUser :one
 INSERT INTO user_account(email, name)
     VALUES ($1, $2)
 RETURNING
@@ -39,6 +39,26 @@ SELECT
 FROM
     new_user;
 
+-- name: GetUserCredentials :one
+SELECT
+    u.id,
+    uc.password_hash
+FROM
+    user_credentials uc
+    INNER JOIN user_account u ON u.id = uc.user_id
+WHERE
+    u.email = $1;
+
 -- name: DeleteUser :execrows
 DELETE FROM user_account
 WHERE id = $1;
+
+-- name: CheckEmailExistence :one
+SELECT
+    EXISTS (
+        SELECT
+            1
+        FROM
+            user_account u
+        WHERE
+            email = $1);

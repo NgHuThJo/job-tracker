@@ -14,7 +14,32 @@ func (s *DefaultErrorStatusCode) Error() string {
 	return fmt.Sprintf("code %d: %+v", s.StatusCode, s.Response)
 }
 
-// Generic HTTP error object.
+type BearerAuth struct {
+	Token string
+	Roles []string
+}
+
+// GetToken returns the value of Token.
+func (s *BearerAuth) GetToken() string {
+	return s.Token
+}
+
+// GetRoles returns the value of Roles.
+func (s *BearerAuth) GetRoles() []string {
+	return s.Roles
+}
+
+// SetToken sets the value of Token.
+func (s *BearerAuth) SetToken(val string) {
+	s.Token = val
+}
+
+// SetRoles sets the value of Roles.
+func (s *BearerAuth) SetRoles(val []string) {
+	s.Roles = val
+}
+
+// Generic HTTP error.
 // Ref: #/components/schemas/Conflict
 type Conflict struct {
 	Code    int    `json:"code"`
@@ -41,10 +66,11 @@ func (s *Conflict) SetMessage(val string) {
 	s.Message = val
 }
 
-func (*Conflict) createUserRes() {}
+func (*Conflict) registerUserRes() {}
 
 type CreateContactCreated struct {
 	ID             NumericId          `json:"id"`
+	JobId          NumericId          `json:"jobId"`
 	Name           EmptyStringDefault `json:"name"`
 	Role           EmptyStringDefault `json:"role"`
 	OutreachMethod OutreachMethod     `json:"outreachMethod"`
@@ -57,6 +83,11 @@ type CreateContactCreated struct {
 // GetID returns the value of ID.
 func (s *CreateContactCreated) GetID() NumericId {
 	return s.ID
+}
+
+// GetJobId returns the value of JobId.
+func (s *CreateContactCreated) GetJobId() NumericId {
+	return s.JobId
 }
 
 // GetName returns the value of Name.
@@ -97,6 +128,11 @@ func (s *CreateContactCreated) GetNotes() EmptyStringDefault {
 // SetID sets the value of ID.
 func (s *CreateContactCreated) SetID(val NumericId) {
 	s.ID = val
+}
+
+// SetJobId sets the value of JobId.
+func (s *CreateContactCreated) SetJobId(val NumericId) {
+	s.JobId = val
 }
 
 // SetName sets the value of Name.
@@ -593,83 +629,9 @@ func (s *CreateJobReq) SetSalaryMax(val OptMoney) {
 	s.SalaryMax = val
 }
 
-type CreateUserCreated struct {
-	ID    NumericId      `json:"id"`
-	Name  NonEmptyString `json:"name"`
-	Email Email          `json:"email"`
-}
-
-// GetID returns the value of ID.
-func (s *CreateUserCreated) GetID() NumericId {
-	return s.ID
-}
-
-// GetName returns the value of Name.
-func (s *CreateUserCreated) GetName() NonEmptyString {
-	return s.Name
-}
-
-// GetEmail returns the value of Email.
-func (s *CreateUserCreated) GetEmail() Email {
-	return s.Email
-}
-
-// SetID sets the value of ID.
-func (s *CreateUserCreated) SetID(val NumericId) {
-	s.ID = val
-}
-
-// SetName sets the value of Name.
-func (s *CreateUserCreated) SetName(val NonEmptyString) {
-	s.Name = val
-}
-
-// SetEmail sets the value of Email.
-func (s *CreateUserCreated) SetEmail(val Email) {
-	s.Email = val
-}
-
-func (*CreateUserCreated) createUserRes() {}
-
-type CreateUserReq struct {
-	Name     NonEmptyString `json:"name"`
-	Email    Email          `json:"email"`
-	Password Password       `json:"password"`
-}
-
-// GetName returns the value of Name.
-func (s *CreateUserReq) GetName() NonEmptyString {
-	return s.Name
-}
-
-// GetEmail returns the value of Email.
-func (s *CreateUserReq) GetEmail() Email {
-	return s.Email
-}
-
-// GetPassword returns the value of Password.
-func (s *CreateUserReq) GetPassword() Password {
-	return s.Password
-}
-
-// SetName sets the value of Name.
-func (s *CreateUserReq) SetName(val NonEmptyString) {
-	s.Name = val
-}
-
-// SetEmail sets the value of Email.
-func (s *CreateUserReq) SetEmail(val Email) {
-	s.Email = val
-}
-
-// SetPassword sets the value of Password.
-func (s *CreateUserReq) SetPassword(val Password) {
-	s.Password = val
-}
-
 type Date time.Time
 
-// Generic HTTP error object.
+// Generic HTTP error.
 // Ref: #/components/schemas/DefaultError
 type DefaultError struct {
 	Code    int    `json:"code"`
@@ -1149,6 +1111,90 @@ func (s *JobStatus) UnmarshalText(data []byte) error {
 	}
 }
 
+type LoginUserOK struct {
+	Jwt string `json:"jwt"`
+}
+
+// GetJwt returns the value of Jwt.
+func (s *LoginUserOK) GetJwt() string {
+	return s.Jwt
+}
+
+// SetJwt sets the value of Jwt.
+func (s *LoginUserOK) SetJwt(val string) {
+	s.Jwt = val
+}
+
+// LoginUserOKHeaders wraps LoginUserOK with response headers.
+type LoginUserOKHeaders struct {
+	SetCookie string
+	Response  LoginUserOK
+}
+
+// GetSetCookie returns the value of SetCookie.
+func (s *LoginUserOKHeaders) GetSetCookie() string {
+	return s.SetCookie
+}
+
+// GetResponse returns the value of Response.
+func (s *LoginUserOKHeaders) GetResponse() LoginUserOK {
+	return s.Response
+}
+
+// SetSetCookie sets the value of SetCookie.
+func (s *LoginUserOKHeaders) SetSetCookie(val string) {
+	s.SetCookie = val
+}
+
+// SetResponse sets the value of Response.
+func (s *LoginUserOKHeaders) SetResponse(val LoginUserOK) {
+	s.Response = val
+}
+
+func (*LoginUserOKHeaders) loginUserRes() {}
+
+type LoginUserReq struct {
+	Email    Email    `json:"email"`
+	Password Password `json:"password"`
+}
+
+// GetEmail returns the value of Email.
+func (s *LoginUserReq) GetEmail() Email {
+	return s.Email
+}
+
+// GetPassword returns the value of Password.
+func (s *LoginUserReq) GetPassword() Password {
+	return s.Password
+}
+
+// SetEmail sets the value of Email.
+func (s *LoginUserReq) SetEmail(val Email) {
+	s.Email = val
+}
+
+// SetPassword sets the value of Password.
+func (s *LoginUserReq) SetPassword(val Password) {
+	s.Password = val
+}
+
+// LogoutUserNoContent is response for LogoutUser operation.
+type LogoutUserNoContent struct {
+	SetCookie string
+}
+
+// GetSetCookie returns the value of SetCookie.
+func (s *LogoutUserNoContent) GetSetCookie() string {
+	return s.SetCookie
+}
+
+// SetSetCookie sets the value of SetCookie.
+func (s *LogoutUserNoContent) SetSetCookie(val string) {
+	s.SetCookie = val
+}
+
+func (*LogoutUserNoContent) logoutUserRes() {}
+
 type Money string
 
 // NewNilNullableDate returns new NilNullableDate with value set to v.
@@ -1198,7 +1244,7 @@ func (o NilNullableDate) Or(d NullableDate) NullableDate {
 
 type NonEmptyString string
 
-// Generic HTTP error object.
+// Generic HTTP error.
 // Ref: #/components/schemas/NotFound
 type NotFound struct {
 	Code    int    `json:"code"`
@@ -1608,6 +1654,72 @@ func (s *OutreachMethod) UnmarshalText(data []byte) error {
 
 type Password string
 
+type RefreshCookieAuth struct {
+	APIKey string
+	Roles  []string
+}
+
+// GetAPIKey returns the value of APIKey.
+func (s *RefreshCookieAuth) GetAPIKey() string {
+	return s.APIKey
+}
+
+// GetRoles returns the value of Roles.
+func (s *RefreshCookieAuth) GetRoles() []string {
+	return s.Roles
+}
+
+// SetAPIKey sets the value of APIKey.
+func (s *RefreshCookieAuth) SetAPIKey(val string) {
+	s.APIKey = val
+}
+
+// SetRoles sets the value of Roles.
+func (s *RefreshCookieAuth) SetRoles(val []string) {
+	s.Roles = val
+}
+
+// RegisterUserNoContent is response for RegisterUser operation.
+type RegisterUserNoContent struct{}
+
+func (*RegisterUserNoContent) registerUserRes() {}
+
+type RegisterUserReq struct {
+	Email    Email          `json:"email"`
+	Name     NonEmptyString `json:"name"`
+	Password Password       `json:"password"`
+}
+
+// GetEmail returns the value of Email.
+func (s *RegisterUserReq) GetEmail() Email {
+	return s.Email
+}
+
+// GetName returns the value of Name.
+func (s *RegisterUserReq) GetName() NonEmptyString {
+	return s.Name
+}
+
+// GetPassword returns the value of Password.
+func (s *RegisterUserReq) GetPassword() Password {
+	return s.Password
+}
+
+// SetEmail sets the value of Email.
+func (s *RegisterUserReq) SetEmail(val Email) {
+	s.Email = val
+}
+
+// SetName sets the value of Name.
+func (s *RegisterUserReq) SetName(val NonEmptyString) {
+	s.Name = val
+}
+
+// SetPassword sets the value of Password.
+func (s *RegisterUserReq) SetPassword(val Password) {
+	s.Password = val
+}
+
 // Recruiter response status.
 // Ref: #/components/schemas/ResponseStatus
 type ResponseStatus string
@@ -1723,3 +1835,33 @@ func (s *Round) UnmarshalText(data []byte) error {
 }
 
 type URI url.URL
+
+// Generic HTTP error.
+// Ref: #/components/schemas/Unauthorized
+type Unauthorized struct {
+	Code    int    `json:"code"`
+	Message string `json:"message"`
+}
+
+// GetCode returns the value of Code.
+func (s *Unauthorized) GetCode() int {
+	return s.Code
+}
+
+// GetMessage returns the value of Message.
+func (s *Unauthorized) GetMessage() string {
+	return s.Message
+}
+
+// SetCode sets the value of Code.
+func (s *Unauthorized) SetCode(val int) {
+	s.Code = val
+}
+
+// SetMessage sets the value of Message.
+func (s *Unauthorized) SetMessage(val string) {
+	s.Message = val
+}
+
+func (*Unauthorized) loginUserRes()  {}
+func (*Unauthorized) logoutUserRes() {}

@@ -4,7 +4,6 @@ import (
 	"context"
 	"jobtracker/db"
 	"jobtracker/internal/api"
-	"jobtracker/internal/errs"
 	"jobtracker/internal/misc"
 	"log/slog"
 	"net/url"
@@ -34,7 +33,7 @@ func (h *JobHandler) GetJob(ctx context.Context, params api.GetJobParams) (api.G
 	if row.Url != "" {
 		parsedUrl, err := url.Parse(row.Url)
 		if err != nil {
-			h.svc.Logger.Warn(errs.GetJobOp+":could not convert to url", slog.String("url", row.Url))
+			h.svc.Logger.Warn(api.GetJobOperation+":could not convert to url", slog.String("url", row.Url))
 		} else {
 			urlRes = api.URI(*parsedUrl)
 		}
@@ -69,13 +68,13 @@ func (h *JobHandler) CreateJob(ctx context.Context, req *api.CreateJobReq) (api.
 
 	salaryMinReq, err := misc.OptMoneyToDecimal(req.SalaryMin)
 	if err != nil {
-		h.svc.Logger.Error(errs.CreateJobOp+":failed to parse salary_min", slog.Any("error", err),
+		h.svc.Logger.Error(api.CreateJobOperation+":failed to parse salary_min", slog.Any("error", err),
 			slog.String("value", string(req.SalaryMin.Value)))
 		return nil, err
 	}
 	salaryMaxReq, err := misc.OptMoneyToDecimal(req.SalaryMax)
 	if err != nil {
-		h.svc.Logger.Error(errs.CreateJobOp+":failed to parse salary_max", slog.Any("error", err),
+		h.svc.Logger.Error(api.CreateJobOperation+":failed to parse salary_max", slog.Any("error", err),
 			slog.String("value", string(req.SalaryMax.Value)))
 		return nil, err
 	}
@@ -103,7 +102,7 @@ func (h *JobHandler) CreateJob(ctx context.Context, req *api.CreateJobReq) (api.
 	if row.Url != "" {
 		parsedUrl, err := url.Parse(row.Url)
 		if err != nil {
-			h.svc.Logger.Warn(errs.CreateJobOp+":could not convert to url", slog.Any("url", row.Url))
+			h.svc.Logger.Warn(api.CreateJobOperation+":could not convert to url", slog.Any("url", row.Url))
 		} else {
 			urlRes = api.URI(*parsedUrl)
 		}

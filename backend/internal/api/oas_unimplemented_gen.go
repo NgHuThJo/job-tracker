@@ -40,15 +40,6 @@ func (UnimplementedHandler) CreateJob(ctx context.Context, req *CreateJobReq) (r
 	return r, ht.ErrNotImplemented
 }
 
-// CreateUser implements createUser operation.
-//
-// Create new user account, with name, email and password.
-//
-// POST /users
-func (UnimplementedHandler) CreateUser(ctx context.Context, req *CreateUserReq) (r CreateUserRes, _ error) {
-	return r, ht.ErrNotImplemented
-}
-
 // DeleteContact implements deleteContact operation.
 //
 // Delete specific contact.
@@ -118,6 +109,33 @@ func (UnimplementedHandler) GetJob(ctx context.Context, params GetJobParams) (r 
 //
 // GET /users/{id}
 func (UnimplementedHandler) GetUser(ctx context.Context, params GetUserParams) (r GetUserRes, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
+// LoginUser implements loginUser operation.
+//
+// Login user account.
+//
+// POST /auth/login
+func (UnimplementedHandler) LoginUser(ctx context.Context, req *LoginUserReq) (r LoginUserRes, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
+// LogoutUser implements logoutUser operation.
+//
+// Logout user account.
+//
+// POST /auth/logout
+func (UnimplementedHandler) LogoutUser(ctx context.Context) (r LogoutUserRes, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
+// RegisterUser implements registerUser operation.
+//
+// Register new user account.
+//
+// POST /auth/register
+func (UnimplementedHandler) RegisterUser(ctx context.Context, req *RegisterUserReq) (r RegisterUserRes, _ error) {
 	return r, ht.ErrNotImplemented
 }
 

@@ -9,29 +9,22 @@ import (
 	"context"
 )
 
-const createUser = `-- name: CreateUser :one
-INSERT INTO user_account(email, name)
-    VALUES ($1, $2)
-RETURNING
-    id, email, name
+const checkEmailExistence = `-- name: CheckEmailExistence :one
+SELECT
+    EXISTS (
+        SELECT
+            1
+        FROM
+            user_account u
+        WHERE
+            email = $1)
 `
 
-type CreateUserParams struct {
-	Email string
-	Name  string
-}
-
-type CreateUserRow struct {
-	ID    int64
-	Email string
-	Name  string
-}
-
-func (q *Queries) CreateUser(ctx context.Context, arg CreateUserParams) (CreateUserRow, error) {
-	row := q.db.QueryRow(ctx, createUser, arg.Email, arg.Name)
-	var i CreateUserRow
-	err := row.Scan(&i.ID, &i.Email, &i.Name)
-	return i, err
+func (q *Queries) CheckEmailExistence(ctx context.Context, email string) (bool, error) {
+	row := q.db.QueryRow(ctx, checkEmailExistence, email)
+	var exists bool
+	err := row.Scan(&exists)
+	return exists, err
 }
 
 const createUserCredentials = `-- name: CreateUserCredentials :one
@@ -132,5 +125,53 @@ func (q *Queries) GetUser(ctx context.Context, id int64) (GetUserRow, error) {
 	row := q.db.QueryRow(ctx, getUser, id)
 	var i GetUserRow
 	err := row.Scan(&i.ID, &i.Name, &i.Email)
+	return i, err
+}
+
+const getUserCredentials = `-- name: GetUserCredentials :one
+SELECT
+    u.id,
+    uc.password_hash
+FROM
+    user_credentials uc
+    INNER JOIN user_account u ON u.id = uc.user_id
+WHERE
+    u.email = $1
+`
+
+type GetUserCredentialsRow struct {
+	ID           int64
+	PasswordHash string
+}
+
+func (q *Queries) GetUserCredentials(ctx context.Context, email string) (GetUserCredentialsRow, error) {
+	row := q.db.QueryRow(ctx, getUserCredentials, email)
+	var i GetUserCredentialsRow
+	err := row.Scan(&i.ID, &i.PasswordHash)
+	return i, err
+}
+
+const registerUser = `-- name: RegisterUser :one
+INSERT INTO user_account(email, name)
+    VALUES ($1, $2)
+RETURNING
+    id, email, name
+`
+
+type RegisterUserParams struct {
+	Email string
+	Name  string
+}
+
+type RegisterUserRow struct {
+	ID    int64
+	Email string
+	Name  string
+}
+
+func (q *Queries) RegisterUser(ctx context.Context, arg RegisterUserParams) (RegisterUserRow, error) {
+	row := q.db.QueryRow(ctx, registerUser, arg.Email, arg.Name)
+	var i RegisterUserRow
+	err := row.Scan(&i.ID, &i.Email, &i.Name)
 	return i, err
 }

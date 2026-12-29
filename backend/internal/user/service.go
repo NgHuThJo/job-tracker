@@ -3,6 +3,7 @@ package user
 import (
 	"context"
 	"jobtracker/db"
+	"jobtracker/internal/api"
 	"jobtracker/internal/errs"
 	"log/slog"
 
@@ -23,21 +24,11 @@ func NewUserService(db *pgxpool.Pool, queries *db.Queries, logger *slog.Logger) 
 	}
 }
 
-func (svc *UserService) CreateUser(ctx context.Context, params db.CreateUserParams) (db.CreateUserRow, error) {
-	row, err := svc.q.CreateUser(ctx, params)
-
-	if err != nil {
-		return db.CreateUserRow{}, errs.HandleDbError(svc.Logger, errs.CreateUserOp, err)
-	}
-
-	return row, nil
-}
-
 func (svc *UserService) GetUser(ctx context.Context, id int64) (db.GetUserRow, error) {
 	row, err := svc.q.GetUser(ctx, id)
 
 	if err != nil {
-		return db.GetUserRow{}, errs.HandleDbError(svc.Logger, errs.GetUserOp, err)
+		return db.GetUserRow{}, errs.HandleDbError(svc.Logger, api.GetUserOperation, err)
 	}
 
 	return row, nil
@@ -47,11 +38,11 @@ func (svc *UserService) DeleteUser(ctx context.Context, id int64) error {
 	rowsAffected, err := svc.q.DeleteUser(ctx, id)
 
 	if err != nil {
-		return errs.HandleDbError(svc.Logger, errs.DeleteUserOp, err)
+		return errs.HandleDbError(svc.Logger, api.DeleteUserOperation, err)
 	}
 
 	if rowsAffected == 0 {
-		svc.Logger.Warn(errs.DeleteUserOp+": not found",
+		svc.Logger.Warn(api.DeleteUserOperation+": not found",
 			slog.Int64("id", id))
 		return errs.ErrNotFound
 	}

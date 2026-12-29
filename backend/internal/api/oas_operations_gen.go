@@ -9,7 +9,6 @@ const (
 	CreateContactOperation   OperationName = "CreateContact"
 	CreateInterviewOperation OperationName = "CreateInterview"
 	CreateJobOperation       OperationName = "CreateJob"
-	CreateUserOperation      OperationName = "CreateUser"
 	DeleteContactOperation   OperationName = "DeleteContact"
 	DeleteInterviewOperation OperationName = "DeleteInterview"
 	DeleteJobOperation       OperationName = "DeleteJob"
@@ -18,4 +17,7 @@ const (
 	GetInterviewOperation    OperationName = "GetInterview"
 	GetJobOperation          OperationName = "GetJob"
 	GetUserOperation         OperationName = "GetUser"
+	LoginUserOperation       OperationName = "LoginUser"
+	LogoutUserOperation      OperationName = "LogoutUser"
+	RegisterUserOperation    OperationName = "RegisterUser"
 )

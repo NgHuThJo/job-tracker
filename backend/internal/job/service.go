@@ -3,6 +3,7 @@ package job
 import (
 	"context"
 	"jobtracker/db"
+	"jobtracker/internal/api"
 	"jobtracker/internal/errs"
 	"log/slog"
 
@@ -27,7 +28,7 @@ func (svc *JobService) CreateJob(ctx context.Context, params db.CreateJobParams)
 	row, err := svc.q.CreateJob(ctx, params)
 
 	if err != nil {
-		return db.CreateJobRow{}, errs.HandleDbError(svc.Logger, errs.CreateJobOp, err)
+		return db.CreateJobRow{}, errs.HandleDbError(svc.Logger, api.CreateJobOperation, err)
 	}
 
 	return row, nil
@@ -37,7 +38,7 @@ func (svc *JobService) GetJob(ctx context.Context, id int64) (db.GetJobRow, erro
 	row, err := svc.q.GetJob(ctx, id)
 
 	if err != nil {
-		return db.GetJobRow{}, errs.HandleDbError(svc.Logger, errs.GetJobOp, err)
+		return db.GetJobRow{}, errs.HandleDbError(svc.Logger, api.GetJobOperation, err)
 	}
 
 	return row, nil
@@ -47,11 +48,11 @@ func (svc *JobService) DeleteJob(ctx context.Context, id int64) error {
 	rowsAffected, err := svc.q.DeleteJob(ctx, id)
 
 	if err != nil {
-		return errs.HandleDbError(svc.Logger, errs.DeleteJobOp, err)
+		return errs.HandleDbError(svc.Logger, api.DeleteContactOperation, err)
 	}
 
 	if rowsAffected == 0 {
-		svc.Logger.Warn(errs.DeleteJobOp+": not found", slog.Int64("id", id))
+		svc.Logger.Warn(api.DeleteJobOperation+": not found", slog.Int64("id", id))
 		return errs.ErrNotFound
 	}
 
