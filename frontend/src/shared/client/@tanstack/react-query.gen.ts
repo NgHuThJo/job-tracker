@@ -3,19 +3,59 @@
 import { queryOptions, type UseMutationOptions } from '@tanstack/react-query';
 
 import { client } from '../client.gen';
-import { createContact, createInterview, createJob, createUser, deleteContact, deleteInterview, deleteJob, deleteUser, getContact, getInterview, getJob, getUser, type Options } from '../sdk.gen';
-import type { CreateContactData, CreateContactError, CreateContactResponse, CreateInterviewData, CreateInterviewError, CreateInterviewResponse, CreateJobData, CreateJobError, CreateJobResponse, CreateUserData, CreateUserError, CreateUserResponse, DeleteContactData, DeleteContactError, DeleteContactResponse, DeleteInterviewData, DeleteInterviewError, DeleteInterviewResponse, DeleteJobData, DeleteJobError, DeleteJobResponse, DeleteUserData, DeleteUserError, DeleteUserResponse, GetContactData, GetContactError, GetContactResponse, GetInterviewData, GetInterviewError, GetInterviewResponse, GetJobData, GetJobError, GetJobResponse, GetUserData, GetUserError, GetUserResponse } from '../types.gen';
+import { createContact, createInterview, createJob, deleteContact, deleteInterview, deleteJob, deleteUser, getContact, getInterview, getJob, getUser, loginUser, logoutUser, type Options, registerUser } from '../sdk.gen';
+import type { CreateContactData, CreateContactError, CreateContactResponse, CreateInterviewData, CreateInterviewError, CreateInterviewResponse, CreateJobData, CreateJobError, CreateJobResponse, DeleteContactData, DeleteContactError, DeleteContactResponse, DeleteInterviewData, DeleteInterviewError, DeleteInterviewResponse, DeleteJobData, DeleteJobError, DeleteJobResponse, DeleteUserData, DeleteUserError, DeleteUserResponse, GetContactData, GetContactError, GetContactResponse, GetInterviewData, GetInterviewError, GetInterviewResponse, GetJobData, GetJobError, GetJobResponse, GetUserData, GetUserError, GetUserResponse, LoginUserData, LoginUserError, LoginUserResponse, LogoutUserData, LogoutUserError, LogoutUserResponse, RegisterUserData, RegisterUserError, RegisterUserResponse } from '../types.gen';
 
 /**
- * Create user account
+ * Register user
  *
- * Create new user account, with name, email and password
+ * Register new user account
  *
  */
-export const createUserMutation = (options?: Partial<Options<CreateUserData>>): UseMutationOptions<CreateUserResponse, CreateUserError, Options<CreateUserData>> => {
-    const mutationOptions: UseMutationOptions<CreateUserResponse, CreateUserError, Options<CreateUserData>> = {
+export const registerUserMutation = (options?: Partial<Options<RegisterUserData>>): UseMutationOptions<RegisterUserResponse, RegisterUserError, Options<RegisterUserData>> => {
+    const mutationOptions: UseMutationOptions<RegisterUserResponse, RegisterUserError, Options<RegisterUserData>> = {
         mutationFn: async (fnOptions) => {
-            const { data } = await createUser({
+            const { data } = await registerUser({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+/**
+ * Login user
+ *
+ * Login user account
+ *
+ */
+export const loginUserMutation = (options?: Partial<Options<LoginUserData>>): UseMutationOptions<LoginUserResponse, LoginUserError, Options<LoginUserData>> => {
+    const mutationOptions: UseMutationOptions<LoginUserResponse, LoginUserError, Options<LoginUserData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await loginUser({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+/**
+ * Logout user
+ *
+ * Logout user account
+ *
+ */
+export const logoutUserMutation = (options?: Partial<Options<LogoutUserData>>): UseMutationOptions<LogoutUserResponse, LogoutUserError, Options<LogoutUserData>> => {
+    const mutationOptions: UseMutationOptions<LogoutUserResponse, LogoutUserError, Options<LogoutUserData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await logoutUser({
                 ...options,
                 ...fnOptions,
                 throwOnError: true

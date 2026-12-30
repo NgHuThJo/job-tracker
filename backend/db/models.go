@@ -7,7 +7,6 @@ package db
 import (
 	"time"
 
-	"github.com/jackc/pgx/v5/pgtype"
 	"github.com/shopspring/decimal"
 )
 
@@ -21,8 +20,8 @@ type Contact struct {
 	FollowupDate   *time.Time
 	ResponseStatus string
 	Notes          string
-	CreatedAt      pgtype.Timestamptz
-	UpdatedAt      pgtype.Timestamptz
+	CreatedAt      time.Time
+	UpdatedAt      time.Time
 }
 
 type Interview struct {
@@ -32,8 +31,8 @@ type Interview struct {
 	ScheduledDate *time.Time
 	Notes         string
 	Outcome       string
-	CreatedAt     pgtype.Timestamptz
-	UpdatedAt     pgtype.Timestamptz
+	CreatedAt     time.Time
+	UpdatedAt     time.Time
 }
 
 type Job struct {
@@ -48,22 +47,30 @@ type Job struct {
 	Url         string
 	SalaryMin   decimal.Decimal
 	SalaryMax   decimal.Decimal
-	CreatedAt   pgtype.Timestamptz
-	UpdatedAt   pgtype.Timestamptz
+	CreatedAt   time.Time
+	UpdatedAt   time.Time
+}
+
+type RefreshToken struct {
+	ID        int64
+	UserID    int64
+	TokenHash string
+	IsRevoked bool
+	ExpiresAt time.Time
 }
 
 type UserAccount struct {
 	ID        int64
 	Email     string
 	Name      string
-	CreatedAt pgtype.Timestamptz
-	UpdatedAt pgtype.Timestamptz
+	CreatedAt time.Time
+	UpdatedAt time.Time
 }
 
 type UserCredential struct {
 	ID           int64
 	UserID       int64
 	PasswordHash string
-	CreatedAt    pgtype.Timestamptz
-	UpdatedAt    pgtype.Timestamptz
+	CreatedAt    time.Time
+	UpdatedAt    time.Time
 }

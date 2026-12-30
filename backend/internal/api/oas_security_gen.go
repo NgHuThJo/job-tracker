@@ -74,7 +74,8 @@ func GetRolesForBearerAuth(operation string) []string {
 
 // operationRolesRefreshCookieAuth is a private map storing roles per operation.
 var operationRolesRefreshCookieAuth = map[string][]string{
-	LogoutUserOperation: []string{},
+	GetRefreshTokenOperation: []string{},
+	LogoutUserOperation:      []string{},
 }
 
 // GetRolesForRefreshCookieAuth returns the required roles for the given operation.

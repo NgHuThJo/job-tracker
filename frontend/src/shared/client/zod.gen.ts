@@ -3,7 +3,7 @@
 import * as z from 'zod';
 
 /**
- * Generic HTTP error object
+ * Generic HTTP error
  */
 export const zHttpError = z.object({
     code: z.int(),
@@ -25,6 +25,9 @@ export const zUri = z.url().default('');
  */
 export const zDate = z.iso.date();
 
+/**
+ * Date that can also represent unknown date
+ */
 export const zNullableDate = z.iso.date().nullable();
 
 /**
@@ -38,12 +41,12 @@ export const zNonEmptyString = z.string().min(1);
 export const zEmptyStringDefault = z.string().default('');
 
 /**
- * Non-negative integer
+ * Integer not less than 0
  */
 export const zNonNegativeInteger = z.int().gte(0);
 
 /**
- * Password
+ * Password, with minLength of 8
  */
 export const zPassword = z.string().min(8);
 
@@ -55,7 +58,7 @@ export const zEmail = zNonEmptyString.and(z.unknown());
 /**
  * Money string, with two fraction digits
  */
-export const zMoney = z.string().regex(/^-?\d+(\.\d+)?$/);
+export const zMoney = z.string().regex(/^\d+\.\d{2}$/);
 
 /**
  * Job application status
@@ -111,7 +114,7 @@ export const zOutcome = z.enum([
 ]);
 
 /**
- * Generic HTTP error object
+ * Generic HTTP error
  */
 export const zBadRequest = z.object({
     code: z.int(),
@@ -119,7 +122,23 @@ export const zBadRequest = z.object({
 });
 
 /**
- * Generic HTTP error object
+ * Generic HTTP error
+ */
+export const zUnauthorized = z.object({
+    code: z.int(),
+    message: z.string()
+});
+
+/**
+ * Generic HTTP error
+ */
+export const zForbidden = z.object({
+    code: z.int(),
+    message: z.string()
+});
+
+/**
+ * Generic HTTP error
  */
 export const zNotFound = z.object({
     code: z.int(),
@@ -127,7 +146,7 @@ export const zNotFound = z.object({
 });
 
 /**
- * Generic HTTP error object
+ * Generic HTTP error
  */
 export const zConflict = z.object({
     code: z.int(),
@@ -135,7 +154,7 @@ export const zConflict = z.object({
 });
 
 /**
- * Generic HTTP error object
+ * Generic HTTP error
  */
 export const zUnprocessableContent = z.object({
     code: z.int(),
@@ -143,7 +162,7 @@ export const zUnprocessableContent = z.object({
 });
 
 /**
- * Generic HTTP error object
+ * Generic HTTP error
  */
 export const zDefaultError = z.object({
     code: z.int(),
@@ -156,22 +175,43 @@ export const zDefaultError = z.object({
 export const zRouteId = zNumericId;
 
 /**
- * Create user payload
+ * Register user request payload
+ *
  */
-export const zCreateUserBody = z.object({
+export const zRegisterUserBody = z.object({
+    email: zEmail,
     name: zNonEmptyString,
+    password: zPassword
+});
+
+/**
+ * User account registration successful
+ *
+ */
+export const zRegisterUserResponse = z.void();
+
+/**
+ * Login user request payload
+ *
+ */
+export const zLoginUserBody = z.object({
     email: zEmail,
     password: zPassword
 });
 
 /**
- * CreateUserCreated JSON response payload
+ * Successful login; returns access token in body and refresh token in cookie
+ *
  */
-export const zCreateUserResponse = z.object({
-    id: zNumericId,
-    name: zNonEmptyString,
-    email: zEmail
+export const zLoginUserResponse = z.object({
+    jwt: z.string()
 });
+
+/**
+ * Successfully logged out
+ *
+ */
+export const zLogoutUserResponse = z.void();
 
 export const zDeleteUserPath = z.object({
     id: zNumericId
@@ -328,6 +368,7 @@ export const zCreateContactBody = z.object({
  */
 export const zCreateContactResponse = z.object({
     id: zNumericId,
+    jobId: zNumericId,
     name: zEmptyStringDefault,
     role: zEmptyStringDefault,
     outreachMethod: zOutreachMethod,

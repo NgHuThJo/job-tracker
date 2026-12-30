@@ -27,6 +27,14 @@ var DefaultPasswordHashParams = &PasswordHashParams{
 }
 
 func HashPassword(password string, p *PasswordHashParams) (string, error) {
+	if p == nil {
+		p = DefaultPasswordHashParams
+	}
+
+	if p.Memory == 0 || p.Iterations == 0 || p.Threads == 0 {
+		return "", fmt.Errorf("invalid argon2id parameters")
+	}
+
 	// Generate random salt, use "crypto/rand" instead of "math/rand"
 	salt := make([]byte, p.SaltLength)
 	if _, err := rand.Read(salt); err != nil {
@@ -62,6 +70,10 @@ func VerifyPassword(password, phcString string) (bool, error) {
 	var params PasswordHashParams
 	if _, err := fmt.Sscanf(parts[3], "m=%d,t=%d,p=%d", &params.Memory, &params.Iterations, &params.Threads); err != nil {
 		return false, fmt.Errorf("invalid password hash parameters: %w", err)
+	}
+
+	if params.Memory == 0 || params.Iterations == 0 || params.Threads == 0 {
+		return false, fmt.Errorf("invalid argon2id parameters")
 	}
 
 	salt, err := base64.RawStdEncoding.DecodeString(parts[4])

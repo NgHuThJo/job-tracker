@@ -68,6 +68,12 @@ type Handler interface {
 	//
 	// GET /jobs/{id}
 	GetJob(ctx context.Context, params GetJobParams) (GetJobRes, error)
+	// GetRefreshToken implements getRefreshToken operation.
+	//
+	// Get refresh token for user.
+	//
+	// GET /auth/refresh
+	GetRefreshToken(ctx context.Context) (GetRefreshTokenRes, error)
 	// GetUser implements getUser operation.
 	//
 	// Get a specific user, including id, name and email.

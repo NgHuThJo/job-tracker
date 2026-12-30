@@ -20,6 +20,17 @@ CREATE TABLE user_credentials(
     CONSTRAINT ck_user_credentials_password_hash CHECK (length(trim(password_hash)) > 0)
 );
 
+CREATE TABLE refresh_token(
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    user_id BIGINT NOT NULL,
+    token_hash TEXT NOT NULL,
+    is_revoked BOOLEAN NOT NULL DEFAULT FALSE,
+    expires_at TIMESTAMPTZ NOT NULL DEFAULT (CURRENT_TIMESTAMP + INTERNAL '7 days'),
+    CONSTRAINT fk_refresh_token_user_account FOREIGN KEY (user_id) REFERENCES
+	user_account(id) ON DELETE CASCADE ON UPDATE CASCADE,
+    CONSTRAINT uq_refresh_token_token UNIQUE (token)
+);
+
 CREATE TABLE job(
     id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     user_id BIGINT NOT NULL,
@@ -80,6 +91,8 @@ CREATE TABLE interview(
 );
 
 CREATE INDEX idx_job_user_id ON job(user_id);
+
+CREATE INDEX idx_refresh_token_user_id ON refresh_token(user_id);
 
 CREATE INDEX idx_contact_job_id ON contact(job_id);
 

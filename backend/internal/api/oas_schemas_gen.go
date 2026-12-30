@@ -1009,6 +1009,34 @@ func (s *GetJobOK) SetSalaryMax(val string) {
 
 func (*GetJobOK) getJobRes() {}
 
+// GetRefreshTokenOKHeaders wraps string with response headers.
+type GetRefreshTokenOKHeaders struct {
+	SetCookie string
+	Response  string
+}
+
+// GetSetCookie returns the value of SetCookie.
+func (s *GetRefreshTokenOKHeaders) GetSetCookie() string {
+	return s.SetCookie
+}
+
+// GetResponse returns the value of Response.
+func (s *GetRefreshTokenOKHeaders) GetResponse() string {
+	return s.Response
+}
+
+// SetSetCookie sets the value of SetCookie.
+func (s *GetRefreshTokenOKHeaders) SetSetCookie(val string) {
+	s.SetCookie = val
+}
+
+// SetResponse sets the value of Response.
+func (s *GetRefreshTokenOKHeaders) SetResponse(val string) {
+	s.Response = val
+}
+
+func (*GetRefreshTokenOKHeaders) getRefreshTokenRes() {}
+
 type GetUserOK struct {
 	ID    NumericId      `json:"id"`
 	Name  NonEmptyString `json:"name"`
@@ -1280,6 +1308,7 @@ func (*NotFound) deleteUserRes()      {}
 func (*NotFound) getContactRes()      {}
 func (*NotFound) getInterviewRes()    {}
 func (*NotFound) getJobRes()          {}
+func (*NotFound) getRefreshTokenRes() {}
 func (*NotFound) getUserRes()         {}
 
 type NullableDate time.Time
@@ -1679,10 +1708,10 @@ func (s *RefreshCookieAuth) SetRoles(val []string) {
 	s.Roles = val
 }
 
-// RegisterUserNoContent is response for RegisterUser operation.
-type RegisterUserNoContent struct{}
+// RegisterUserCreated is response for RegisterUser operation.
+type RegisterUserCreated struct{}
 
-func (*RegisterUserNoContent) registerUserRes() {}
+func (*RegisterUserCreated) registerUserRes() {}
 
 type RegisterUserReq struct {
 	Email    Email          `json:"email"`

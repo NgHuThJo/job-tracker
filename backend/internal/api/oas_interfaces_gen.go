@@ -37,6 +37,10 @@ type GetJobRes interface {
 	getJobRes()
 }
 
+type GetRefreshTokenRes interface {
+	getRefreshTokenRes()
+}
+
 type GetUserRes interface {
 	getUserRes()
 }

@@ -21,9 +21,19 @@ func NewSecurityHandler(jwtSecret string) *SecurityHandler {
 }
 
 type userIDKey struct{}
+type refreshTokenKey struct{}
 
-func WithUserID(ctx context.Context, id int64) context.Context {
-	return context.WithValue(ctx, userIDKey{}, id)
+func WithRefreshToken(ctx context.Context, refreshToken string) context.Context {
+	return context.WithValue(ctx, refreshTokenKey{}, refreshToken)
+}
+
+func RefreshTokenFromContext(ctx context.Context) (string, bool) {
+	token, ok := ctx.Value(refreshTokenKey{}).(string)
+	return token, ok
+}
+
+func WithUserID(ctx context.Context, userID int64) context.Context {
+	return context.WithValue(ctx, userIDKey{}, userID)
 }
 
 func UserIDFromContext(ctx context.Context) (int64, bool) {
@@ -57,26 +67,5 @@ func (s *SecurityHandler) HandleBearerAuth(ctx context.Context, operationName ap
 }
 
 func (s *SecurityHandler) HandleRefreshCookieAuth(ctx context.Context, operationName api.OperationName, t api.RefreshCookieAuth) (context.Context, error) {
-	token, err := jwt.Parse(t.APIKey, func(token *jwt.Token) (any, error) {
-		if _, ok := token.Method.(*jwt.SigningMethodEd25519); !ok {
-			return nil, fmt.Errorf("unexpected signing method: %v", token.Header[jwt.HeaderAlgorithm])
-		}
-		return s.jwtSecret, nil
-	})
-
-	if err != nil || !token.Valid {
-		return nil, errors.Wrap(err, "invalid refresh token")
-	}
-
-	sub, err := token.Claims.GetSubject()
-	if err != nil {
-		return nil, errors.Wrap(err, "missing subject claim")
-	}
-
-	userID, err := strconv.ParseInt(sub, 10, 64)
-	if err != nil {
-		return nil, errors.Wrap(err, "invalid user id type in refresh token")
-	}
-
-	return WithUserID(ctx, userID), nil
+	return WithRefreshToken(ctx, t.APIKey), nil
 }

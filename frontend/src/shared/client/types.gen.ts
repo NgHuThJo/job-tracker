@@ -5,7 +5,7 @@ export type ClientOptions = {
 };
 
 /**
- * Generic HTTP error object
+ * Generic HTTP error
  */
 export type HttpError = {
     code: number;
@@ -27,6 +27,9 @@ export type Uri = string;
  */
 export type Date = string;
 
+/**
+ * Date that can also represent unknown date
+ */
 export type NullableDate = string | null;
 
 /**
@@ -40,12 +43,12 @@ export type NonEmptyString = string;
 export type EmptyStringDefault = string;
 
 /**
- * Non-negative integer
+ * Integer not less than 0
  */
 export type NonNegativeInteger = number;
 
 /**
- * Password
+ * Password, with minLength of 8
  */
 export type Password = string;
 
@@ -87,7 +90,7 @@ export type Round = 'phone_screen' | 'technical' | 'onsite' | 'final';
 export type Outcome = 'pending' | 'passed' | 'failed';
 
 /**
- * Generic HTTP error object
+ * Generic HTTP error
  */
 export type BadRequest = {
     code: number;
@@ -95,7 +98,23 @@ export type BadRequest = {
 };
 
 /**
- * Generic HTTP error object
+ * Generic HTTP error
+ */
+export type Unauthorized = {
+    code: number;
+    message: string;
+};
+
+/**
+ * Generic HTTP error
+ */
+export type Forbidden = {
+    code: number;
+    message: string;
+};
+
+/**
+ * Generic HTTP error
  */
 export type NotFound = {
     code: number;
@@ -103,7 +122,7 @@ export type NotFound = {
 };
 
 /**
- * Generic HTTP error object
+ * Generic HTTP error
  */
 export type Conflict = {
     code: number;
@@ -111,7 +130,7 @@ export type Conflict = {
 };
 
 /**
- * Generic HTTP error object
+ * Generic HTTP error
  */
 export type UnprocessableContent = {
     code: number;
@@ -119,7 +138,7 @@ export type UnprocessableContent = {
 };
 
 /**
- * Generic HTTP error object
+ * Generic HTTP error
  */
 export type DefaultError = {
     code: number;
@@ -131,21 +150,22 @@ export type DefaultError = {
  */
 export type RouteId = NumericId;
 
-export type CreateUserData = {
+export type RegisterUserData = {
     /**
-     * Create user payload
+     * Register user request payload
+     *
      */
     body: {
-        name: NonEmptyString;
         email: Email;
+        name: NonEmptyString;
         password: Password;
     };
     path?: never;
     query?: never;
-    url: '/users';
+    url: '/auth/register';
 };
 
-export type CreateUserErrors = {
+export type RegisterUserErrors = {
     /**
      * Uniqueness conflict
      */
@@ -156,20 +176,86 @@ export type CreateUserErrors = {
     default: DefaultError;
 };
 
-export type CreateUserError = CreateUserErrors[keyof CreateUserErrors];
+export type RegisterUserError = RegisterUserErrors[keyof RegisterUserErrors];
 
-export type CreateUserResponses = {
+export type RegisterUserResponses = {
     /**
-     * CreateUserCreated JSON response payload
+     * User account registration successful
+     *
      */
-    201: {
-        id: NumericId;
-        name: NonEmptyString;
+    204: void;
+};
+
+export type RegisterUserResponse = RegisterUserResponses[keyof RegisterUserResponses];
+
+export type LoginUserData = {
+    /**
+     * Login user request payload
+     *
+     */
+    body: {
         email: Email;
+        password: Password;
+    };
+    path?: never;
+    query?: never;
+    url: '/auth/login';
+};
+
+export type LoginUserErrors = {
+    /**
+     * User is not authenticated
+     */
+    401: Unauthorized;
+    /**
+     * Default error response
+     */
+    default: DefaultError;
+};
+
+export type LoginUserError = LoginUserErrors[keyof LoginUserErrors];
+
+export type LoginUserResponses = {
+    /**
+     * Successful login; returns access token in body and refresh token in cookie
+     *
+     */
+    200: {
+        jwt: string;
     };
 };
 
-export type CreateUserResponse = CreateUserResponses[keyof CreateUserResponses];
+export type LoginUserResponse = LoginUserResponses[keyof LoginUserResponses];
+
+export type LogoutUserData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/auth/logout';
+};
+
+export type LogoutUserErrors = {
+    /**
+     * User is not authenticated
+     */
+    401: Unauthorized;
+    /**
+     * Default error response
+     */
+    default: DefaultError;
+};
+
+export type LogoutUserError = LogoutUserErrors[keyof LogoutUserErrors];
+
+export type LogoutUserResponses = {
+    /**
+     * Successfully logged out
+     *
+     */
+    204: void;
+};
+
+export type LogoutUserResponse = LogoutUserResponses[keyof LogoutUserResponses];
 
 export type DeleteUserData = {
     body?: never;
@@ -535,6 +621,7 @@ export type CreateContactResponses = {
      */
     201: {
         id: NumericId;
+        jobId: NumericId;
         name: EmptyStringDefault;
         role: EmptyStringDefault;
         outreachMethod: OutreachMethod;

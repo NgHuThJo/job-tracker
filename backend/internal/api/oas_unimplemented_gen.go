@@ -103,6 +103,15 @@ func (UnimplementedHandler) GetJob(ctx context.Context, params GetJobParams) (r 
 	return r, ht.ErrNotImplemented
 }
 
+// GetRefreshToken implements getRefreshToken operation.
+//
+// Get refresh token for user.
+//
+// GET /auth/refresh
+func (UnimplementedHandler) GetRefreshToken(ctx context.Context) (r GetRefreshTokenRes, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
 // GetUser implements getUser operation.
 //
 // Get a specific user, including id, name and email.
