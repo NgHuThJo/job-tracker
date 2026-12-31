@@ -78,35 +78,15 @@ SELECT
 FROM
     job;
 
--- name: CountActiveJobs :one
+-- name: GetJobStats :one
 SELECT
-    COUNT(*) FILTER (WHERE status != 'rejected') AS active_jobs
-FROM
-    job;
-
--- name: CountRejectedJobs :one
-SELECT
-    COUNT(*) FILTER (WHERE status = 'rejected') AS rejected_jobs
-FROM
-    job;
-
--- name: GetInterviewRate :one
-SELECT
+    COUNT(*) FILTER (WHERE status != 'rejected') AS active_jobs,
+    COUNT(*) FILTER (WHERE status = 'rejected') AS rejected_jobs,
     ROUND(COALESCE(COUNT(*) FILTER (WHERE status = ANY (ARRAY['interview',
 	'offer']))::NUMERIC / NULLIF(COUNT(*), 0) * 100, 0), 2)::FLOAT8
-	AS interview_rate
-FROM
-    job;
-
--- name: GetOfferRate :one
-SELECT
+	AS interview_rate,
     ROUND(Coalesce(COUNT(*) FILTER (WHERE status = 'offer')::NUMERIC /
-	NULLIF(COUNT(*), 0) * 100, 0), 2)::FLOAT8 AS offer_rate
-FROM
-    job;
-
--- name: GetResponseRate :one
-SELECT
+	NULLIF(COUNT(*), 0) * 100, 0), 2)::FLOAT8 AS offer_rate,
     ROUND(Coalesce(COUNT(*) FILTER (WHERE status = ANY (ARRAY['interview',
 	'offer', 'rejected']))::NUMERIC / NULLIF(COUNT(*), 0) * 100,
 	0), 2)::FLOAT8 AS response_rate

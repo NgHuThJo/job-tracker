@@ -177,7 +177,7 @@ func (s *Server) handleCreateContactRequest(args [0]string, argsEscaped bool, w 
 		}
 	}()
 
-	var response *CreateContactCreated
+	var response *CreateContactCreatedHeaders
 	if m := s.cfg.Middleware; m != nil {
 		mreq := middleware.Request{
 			Context:          ctx,
@@ -194,7 +194,7 @@ func (s *Server) handleCreateContactRequest(args [0]string, argsEscaped bool, w 
 		type (
 			Request  = *CreateContactReq
 			Params   = struct{}
-			Response = *CreateContactCreated
+			Response = *CreateContactCreatedHeaders
 		)
 		response, err = middleware.HookMiddleware[
 			Request,

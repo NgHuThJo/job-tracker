@@ -34,7 +34,7 @@ type Invoker interface {
 	// Create new recruiter contact.
 	//
 	// POST /contacts
-	CreateContact(ctx context.Context, request *CreateContactReq) (*CreateContactCreated, error)
+	CreateContact(ctx context.Context, request *CreateContactReq) (*CreateContactCreatedHeaders, error)
 	// CreateInterview invokes createInterview operation.
 	//
 	// Create new interview.
@@ -167,12 +167,12 @@ func (c *Client) requestURL(ctx context.Context) *url.URL {
 // Create new recruiter contact.
 //
 // POST /contacts
-func (c *Client) CreateContact(ctx context.Context, request *CreateContactReq) (*CreateContactCreated, error) {
+func (c *Client) CreateContact(ctx context.Context, request *CreateContactReq) (*CreateContactCreatedHeaders, error) {
 	res, err := c.sendCreateContact(ctx, request)
 	return res, err
 }
 
-func (c *Client) sendCreateContact(ctx context.Context, request *CreateContactReq) (res *CreateContactCreated, err error) {
+func (c *Client) sendCreateContact(ctx context.Context, request *CreateContactReq) (res *CreateContactCreatedHeaders, err error) {
 	otelAttrs := []attribute.KeyValue{
 		otelogen.OperationID("createContact"),
 		semconv.HTTPRequestMethodKey.String("POST"),

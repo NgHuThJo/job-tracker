@@ -57,6 +57,9 @@ paths:
         "201":
           description: >
             User account registration successful
+          headers:
+            Location:
+              $ref: "#/components/headers/Location"
         "409":
           $ref: "#/components/responses/Conflict"
         default:
@@ -250,6 +253,9 @@ paths:
       responses:
         "201":
           description: Job created
+          headers:
+            Location:
+              $ref: "#/components/headers/Location"
           content:
             application/json:
               schema:
@@ -417,6 +423,9 @@ paths:
       responses:
         "201":
           description: Interview created
+          headers:
+            Location:
+              $ref: "#/components/headers/Location"
           content:
             application/json:
               schema:
@@ -530,6 +539,9 @@ paths:
       responses:
         "201":
           description: Contact created
+          headers:
+            Location:
+              $ref: "#/components/headers/Location"
           content:
             application/json:
               schema:
@@ -579,6 +591,9 @@ paths:
         "200":
           description: >
             Contact found
+          headers:
+            Location:
+              $ref: "#/components/headers/Location"
           content:
             application/json:
               schema:

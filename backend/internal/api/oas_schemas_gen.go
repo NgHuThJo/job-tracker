@@ -170,6 +170,32 @@ func (s *CreateContactCreated) SetNotes(val EmptyStringDefault) {
 	s.Notes = val
 }
 
+// CreateContactCreatedHeaders wraps CreateContactCreated with response headers.
+type CreateContactCreatedHeaders struct {
+	Location string
+	Response CreateContactCreated
+}
+
+// GetLocation returns the value of Location.
+func (s *CreateContactCreatedHeaders) GetLocation() string {
+	return s.Location
+}
+
+// GetResponse returns the value of Response.
+func (s *CreateContactCreatedHeaders) GetResponse() CreateContactCreated {
+	return s.Response
+}
+
+// SetLocation sets the value of Location.
+func (s *CreateContactCreatedHeaders) SetLocation(val string) {
+	s.Location = val
+}
+
+// SetResponse sets the value of Response.
+func (s *CreateContactCreatedHeaders) SetResponse(val CreateContactCreated) {
+	s.Response = val
+}
+
 type CreateContactReq struct {
 	JobId          NumericId             `json:"jobId"`
 	Name           OptEmptyStringDefault `json:"name"`
@@ -330,7 +356,33 @@ func (s *CreateInterviewCreated) SetOutcome(val Outcome) {
 	s.Outcome = val
 }
 
-func (*CreateInterviewCreated) createInterviewRes() {}
+// CreateInterviewCreatedHeaders wraps CreateInterviewCreated with response headers.
+type CreateInterviewCreatedHeaders struct {
+	Location string
+	Response CreateInterviewCreated
+}
+
+// GetLocation returns the value of Location.
+func (s *CreateInterviewCreatedHeaders) GetLocation() string {
+	return s.Location
+}
+
+// GetResponse returns the value of Response.
+func (s *CreateInterviewCreatedHeaders) GetResponse() CreateInterviewCreated {
+	return s.Response
+}
+
+// SetLocation sets the value of Location.
+func (s *CreateInterviewCreatedHeaders) SetLocation(val string) {
+	s.Location = val
+}
+
+// SetResponse sets the value of Response.
+func (s *CreateInterviewCreatedHeaders) SetResponse(val CreateInterviewCreated) {
+	s.Response = val
+}
+
+func (*CreateInterviewCreatedHeaders) createInterviewRes() {}
 
 type CreateInterviewReq struct {
 	JobId         NumericId             `json:"jobId"`
@@ -514,7 +566,33 @@ func (s *CreateJobCreated) SetSalaryMax(val Money) {
 	s.SalaryMax = val
 }
 
-func (*CreateJobCreated) createJobRes() {}
+// CreateJobCreatedHeaders wraps CreateJobCreated with response headers.
+type CreateJobCreatedHeaders struct {
+	Location string
+	Response CreateJobCreated
+}
+
+// GetLocation returns the value of Location.
+func (s *CreateJobCreatedHeaders) GetLocation() string {
+	return s.Location
+}
+
+// GetResponse returns the value of Response.
+func (s *CreateJobCreatedHeaders) GetResponse() CreateJobCreated {
+	return s.Response
+}
+
+// SetLocation sets the value of Location.
+func (s *CreateJobCreatedHeaders) SetLocation(val string) {
+	s.Location = val
+}
+
+// SetResponse sets the value of Response.
+func (s *CreateJobCreatedHeaders) SetResponse(val CreateJobCreated) {
+	s.Response = val
+}
+
+func (*CreateJobCreatedHeaders) createJobRes() {}
 
 type CreateJobReq struct {
 	UserId      NumericId             `json:"userId"`
@@ -810,7 +888,33 @@ func (s *GetContactOK) SetNotes(val EmptyStringDefault) {
 	s.Notes = val
 }
 
-func (*GetContactOK) getContactRes() {}
+// GetContactOKHeaders wraps GetContactOK with response headers.
+type GetContactOKHeaders struct {
+	Location string
+	Response GetContactOK
+}
+
+// GetLocation returns the value of Location.
+func (s *GetContactOKHeaders) GetLocation() string {
+	return s.Location
+}
+
+// GetResponse returns the value of Response.
+func (s *GetContactOKHeaders) GetResponse() GetContactOK {
+	return s.Response
+}
+
+// SetLocation sets the value of Location.
+func (s *GetContactOKHeaders) SetLocation(val string) {
+	s.Location = val
+}
+
+// SetResponse sets the value of Response.
+func (s *GetContactOKHeaders) SetResponse(val GetContactOK) {
+	s.Response = val
+}
+
+func (*GetContactOKHeaders) getContactRes() {}
 
 type GetInterviewOK struct {
 	ID            NumericId          `json:"id"`
@@ -1709,7 +1813,19 @@ func (s *RefreshCookieAuth) SetRoles(val []string) {
 }
 
 // RegisterUserCreated is response for RegisterUser operation.
-type RegisterUserCreated struct{}
+type RegisterUserCreated struct {
+	Location string
+}
+
+// GetLocation returns the value of Location.
+func (s *RegisterUserCreated) GetLocation() string {
+	return s.Location
+}
+
+// SetLocation sets the value of Location.
+func (s *RegisterUserCreated) SetLocation(val string) {
+	s.Location = val
+}
 
 func (*RegisterUserCreated) registerUserRes() {}
 
