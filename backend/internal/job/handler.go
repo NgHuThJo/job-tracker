@@ -2,6 +2,7 @@ package job
 
 import (
 	"context"
+	"fmt"
 	"jobtracker/db"
 	"jobtracker/internal/api"
 	"jobtracker/internal/misc"
@@ -108,22 +109,25 @@ func (h *JobHandler) CreateJob(ctx context.Context, req *api.CreateJobReq) (api.
 		}
 	}
 
-	res := api.CreateJobCreated{
-		ID:          api.NumericId(row.ID),
-		UserId:      api.NumericId(row.UserID),
-		Company:     api.NonEmptyString(row.Company),
-		Role:        api.NonEmptyString(row.Role),
-		Status:      api.JobStatus(row.Status),
-		DateApplied: api.Date(row.DateApplied),
-		Deadline: misc.PtrToValue(row.Deadline, api.NilNullableDate{
-			Null: true,
-		}, func(d time.Time) api.NilNullableDate {
-			return api.NewNilNullableDate(api.NullableDate(d))
-		}),
-		Notes:     api.EmptyStringDefault(row.Notes),
-		URL:       api.URI(urlRes),
-		SalaryMin: misc.DecimalToMoney(row.SalaryMin),
-		SalaryMax: misc.DecimalToMoney(row.SalaryMax),
+	res := api.CreateJobCreatedHeaders{
+		Location: fmt.Sprintf("%s/contacts", misc.GetCurrentAPIVersion()),
+		Response: api.CreateJobCreated{
+			ID:          api.NumericId(row.ID),
+			UserId:      api.NumericId(row.UserID),
+			Company:     api.NonEmptyString(row.Company),
+			Role:        api.NonEmptyString(row.Role),
+			Status:      api.JobStatus(row.Status),
+			DateApplied: api.Date(row.DateApplied),
+			Deadline: misc.PtrToValue(row.Deadline, api.NilNullableDate{
+				Null: true,
+			}, func(d time.Time) api.NilNullableDate {
+				return api.NewNilNullableDate(api.NullableDate(d))
+			}),
+			Notes:     api.EmptyStringDefault(row.Notes),
+			URL:       api.URI(urlRes),
+			SalaryMin: misc.DecimalToMoney(row.SalaryMin),
+			SalaryMax: misc.DecimalToMoney(row.SalaryMax),
+		},
 	}
 
 	return &res, nil

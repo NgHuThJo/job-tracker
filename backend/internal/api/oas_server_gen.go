@@ -68,12 +68,6 @@ type Handler interface {
 	//
 	// GET /jobs/{id}
 	GetJob(ctx context.Context, params GetJobParams) (GetJobRes, error)
-	// GetRefreshToken implements getRefreshToken operation.
-	//
-	// Get refresh token for user.
-	//
-	// GET /auth/refresh
-	GetRefreshToken(ctx context.Context) (GetRefreshTokenRes, error)
 	// GetUser implements getUser operation.
 	//
 	// Get a specific user, including id, name and email.
@@ -92,6 +86,12 @@ type Handler interface {
 	//
 	// POST /auth/logout
 	LogoutUser(ctx context.Context) (LogoutUserRes, error)
+	// RefreshJWTToken implements refreshJWTToken operation.
+	//
+	// Use refresh token to create new JWT for authenticated user.
+	//
+	// GET /auth/refresh
+	RefreshJWTToken(ctx context.Context) (RefreshJWTTokenRes, error)
 	// RegisterUser implements registerUser operation.
 	//
 	// Register new user account.

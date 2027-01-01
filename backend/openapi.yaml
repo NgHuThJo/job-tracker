@@ -138,10 +138,10 @@ paths:
           $ref: "#/components/responses/DefaultError"
   /auth/refresh:
     get:
-      operationId: getRefreshToken
-      summary: Get refresh token
+      operationId: refreshJWTToken
+      summary: Create new JWT with refresh token
       description: >
-        Get refresh token for user
+        Use refresh token to create new JWT for authenticated user
       tags: [Auth]
       security:
         - RefreshCookieAuth: []
@@ -591,9 +591,6 @@ paths:
         "200":
           description: >
             Contact found
-          headers:
-            Location:
-              $ref: "#/components/headers/Location"
           content:
             application/json:
               schema:

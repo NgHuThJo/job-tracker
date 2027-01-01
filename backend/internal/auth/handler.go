@@ -5,18 +5,15 @@ import (
 	"fmt"
 	"jobtracker/db"
 	"jobtracker/internal/api"
-	"log/slog"
 	"net/http"
-
-	"github.com/jackc/pgx/v5/pgxpool"
 )
 
 type AuthHandler struct {
 	svc *AuthService
 }
 
-func CreateDefaultRefreshToken(refreshToken string) http.Cookie {
-	return http.Cookie{
+func CreateDefaultRefreshTokenCookie(refreshToken string) *http.Cookie {
+	return &http.Cookie{
 		Name:     "refresh_token",
 		Value:    refreshToken,
 		Path:     "/api/v1/auth",
@@ -27,18 +24,25 @@ func CreateDefaultRefreshToken(refreshToken string) http.Cookie {
 	}
 }
 
-func NewAuthHandler(db *pgxpool.Pool, queries *db.Queries, logger *slog.Logger) *AuthService {
-	return &AuthService{
-		db:     db,
-		q:      queries,
-		Logger: logger,
+func DeleteCookie(c *http.Cookie) {
+	// Also delete any lingering values, not strictly mandatory
+	c.Value = ""
+	c.MaxAge = -1
+}
+
+func NewAuthHandler(svc *AuthService) *AuthHandler {
+	return &AuthHandler{
+		svc: svc,
 	}
 }
 
 func (h *AuthHandler) RegisterUser(ctx context.Context, req *api.RegisterUserReq) (api.RegisterUserRes, error) {
-	params := db.RegisterUserParams{
-		Name:  string(req.Name),
-		Email: string(req.Email),
+	hashedPassword := HashToken(string(req.Password))
+
+	params := db.CreateUserWithCredentialsParams{
+		Name:         string(req.Name),
+		Email:        string(req.Email),
+		PasswordHash: hashedPassword,
 	}
 
 	err := h.svc.RegisterUser(ctx, params)
@@ -62,10 +66,10 @@ func (h *AuthHandler) LoginUser(ctx context.Context, req *api.LoginUserReq) (api
 		return nil, err
 	}
 
-	refreshCookie := CreateDefaultRefreshToken(tokens.RefreshToken)
+	refreshCookieString := CreateDefaultRefreshTokenCookie(tokens.RefreshToken).String()
 
 	res := api.LoginUserOKHeaders{
-		SetCookie: refreshCookie.String(),
+		SetCookie: refreshCookieString,
 		Response: api.LoginUserOK{
 			Jwt: tokens.Token,
 		},
@@ -86,11 +90,34 @@ func (h *AuthHandler) LogoutUser(ctx context.Context) (api.LogoutUserRes, error)
 		return nil, err
 	}
 
+	refreshCookie := CreateDefaultRefreshTokenCookie("")
 	// Delete refresh token from cookie header
-	refreshCookie := CreateDefaultRefreshToken(rawRefreshToken)
+	DeleteCookie(refreshCookie)
 
 	res := api.LogoutUserNoContent{
 		SetCookie: refreshCookie.String(),
+	}
+
+	return &res, nil
+}
+
+func (h *AuthHandler) RefreshJWTToken(ctx context.Context) (api.RefreshJWTTokenRes, error) {
+	rawRefreshToken, ok := RefreshTokenFromContext(ctx)
+	if !ok {
+		return nil, fmt.Errorf("failed to get refresh token from context: %s", rawRefreshToken)
+	}
+
+	// Set refresh token cookie with new refresh token
+	accessToken, newRefreshToken, err := h.svc.RefreshJWTToken(ctx, rawRefreshToken)
+	if err != nil {
+		return nil, err
+	}
+
+	refreshCookieString := CreateDefaultRefreshTokenCookie(newRefreshToken).String()
+
+	res := api.RefreshJWTTokenOKHeaders{
+		SetCookie: refreshCookieString,
+		Response:  accessToken,
 	}
 
 	return &res, nil

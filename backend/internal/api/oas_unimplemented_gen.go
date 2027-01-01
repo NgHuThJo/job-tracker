@@ -103,15 +103,6 @@ func (UnimplementedHandler) GetJob(ctx context.Context, params GetJobParams) (r 
 	return r, ht.ErrNotImplemented
 }
 
-// GetRefreshToken implements getRefreshToken operation.
-//
-// Get refresh token for user.
-//
-// GET /auth/refresh
-func (UnimplementedHandler) GetRefreshToken(ctx context.Context) (r GetRefreshTokenRes, _ error) {
-	return r, ht.ErrNotImplemented
-}
-
 // GetUser implements getUser operation.
 //
 // Get a specific user, including id, name and email.
@@ -136,6 +127,15 @@ func (UnimplementedHandler) LoginUser(ctx context.Context, req *LoginUserReq) (r
 //
 // POST /auth/logout
 func (UnimplementedHandler) LogoutUser(ctx context.Context) (r LogoutUserRes, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
+// RefreshJWTToken implements refreshJWTToken operation.
+//
+// Use refresh token to create new JWT for authenticated user.
+//
+// GET /auth/refresh
+func (UnimplementedHandler) RefreshJWTToken(ctx context.Context) (r RefreshJWTTokenRes, _ error) {
 	return r, ht.ErrNotImplemented
 }
 

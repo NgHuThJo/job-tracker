@@ -2,6 +2,7 @@ package contact
 
 import (
 	"context"
+	"fmt"
 	"jobtracker/db"
 	"jobtracker/internal/api"
 	"jobtracker/internal/misc"
@@ -18,7 +19,7 @@ func NewContactHandler(svc *ContactService) *ContactHandler {
 	}
 }
 
-func (h *ContactHandler) CreateContact(ctx context.Context, req *api.CreateContactReq) (*api.CreateContactCreated, error) {
+func (h *ContactHandler) CreateContact(ctx context.Context, req *api.CreateContactReq) (*api.CreateContactCreatedHeaders, error) {
 	params := db.CreateContactParams{
 		JobID:          int64(req.JobId),
 		Name:           string(req.Name.Value),
@@ -37,18 +38,22 @@ func (h *ContactHandler) CreateContact(ctx context.Context, req *api.CreateConta
 		return nil, err
 	}
 
-	res := api.CreateContactCreated{
-		ID:             api.NumericId(row.ID),
-		Name:           api.EmptyStringDefault(row.Name),
-		Role:           api.EmptyStringDefault(row.Role),
-		OutreachMethod: api.OutreachMethod(row.OutreachMethod),
-		OutreachDate:   api.Date(row.OutreachDate),
-		ResponseStatus: api.ResponseStatus(row.ResponseStatus),
-		FollowupDate: misc.PtrToValue(row.FollowupDate, api.NilNullableDate{Null: true},
-			func(f time.Time) api.NilNullableDate {
-				return api.NewNilNullableDate(api.NullableDate(f))
-			}),
-		Notes: api.EmptyStringDefault(row.Notes),
+	res := api.CreateContactCreatedHeaders{
+		Location: fmt.Sprintf("%s/contacts", misc.GetCurrentAPIVersion()),
+		Response: api.CreateContactCreated{
+
+			ID:             api.NumericId(row.ID),
+			Name:           api.EmptyStringDefault(row.Name),
+			Role:           api.EmptyStringDefault(row.Role),
+			OutreachMethod: api.OutreachMethod(row.OutreachMethod),
+			OutreachDate:   api.Date(row.OutreachDate),
+			ResponseStatus: api.ResponseStatus(row.ResponseStatus),
+			FollowupDate: misc.PtrToValue(row.FollowupDate, api.NilNullableDate{Null: true},
+				func(f time.Time) api.NilNullableDate {
+					return api.NewNilNullableDate(api.NullableDate(f))
+				}),
+			Notes: api.EmptyStringDefault(row.Notes),
+		},
 	}
 
 	return &res, nil

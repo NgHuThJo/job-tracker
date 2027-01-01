@@ -2,9 +2,9 @@ package auth
 
 import (
 	"context"
+	"fmt"
 	"jobtracker/db"
 	"jobtracker/internal/api"
-	"jobtracker/internal/auth"
 	"jobtracker/internal/errs"
 	"log/slog"
 	"time"
@@ -31,8 +31,8 @@ func NewAuthService(db *pgxpool.Pool, queries *db.Queries, logger *slog.Logger) 
 	}
 }
 
-func (svc *AuthService) RegisterUser(ctx context.Context, params db.RegisterUserParams) error {
-	_, err := svc.q.RegisterUser(ctx, params)
+func (svc *AuthService) RegisterUser(ctx context.Context, params db.CreateUserWithCredentialsParams) error {
+	_, err := svc.q.CreateUserWithCredentials(ctx, params)
 
 	if err != nil {
 		return errs.HandleDbError(svc.Logger, api.RegisterUserOperation, err)
@@ -44,7 +44,7 @@ func (svc *AuthService) RegisterUser(ctx context.Context, params db.RegisterUser
 func (svc *AuthService) LoginUser(ctx context.Context, email, password string) (JwtTokens, error) {
 	row, err := svc.q.GetUserCredentials(ctx, email)
 	if err != nil {
-		return JwtTokens{}, errs.HandleDbError(svc.Logger, api.RegisterUserOperation, err)
+		return JwtTokens{}, errs.HandleDbError(svc.Logger, api.LoginUserOperation, err)
 	}
 
 	match, err := VerifyPassword(password, row.PasswordHash)
@@ -56,12 +56,13 @@ func (svc *AuthService) LoginUser(ctx context.Context, email, password string) (
 		return JwtTokens{}, errs.ErrInvalidInput
 	}
 
-	token, err := GenerateJWT(row.ID, auth.DefaultJwtSecretKey)
+	token, err := GenerateJWT(row.ID, []byte(DefaultJwtSecretKey))
 	if err != nil {
 		return JwtTokens{}, errs.ErrInvalidInput
 	}
 
 	rawRefreshToken, refreshTokenHash, err := GenerateRefreshToken()
+
 	if err != nil {
 		return JwtTokens{}, errs.ErrInvalidInput
 	}
@@ -70,7 +71,7 @@ func (svc *AuthService) LoginUser(ctx context.Context, email, password string) (
 		UserID:    row.ID,
 		TokenHash: refreshTokenHash,
 		IsRevoked: false,
-		ExpiresAt: time.Now().Add(24 * time.Hour),
+		ExpiresAt: time.Now().UTC().Add(RefreshTokenTTL),
 	}
 
 	if err := svc.q.CreateRefreshToken(ctx, params); err != nil {
@@ -84,16 +85,86 @@ func (svc *AuthService) LoginUser(ctx context.Context, email, password string) (
 }
 
 func (svc *AuthService) LogoutUser(ctx context.Context, rawRefreshToken string) error {
+	hashedRefreshToken := HashToken(rawRefreshToken)
+
 	// Delete token from database
-	rowsAffected, err := svc.q.RevokeRefreshToken(ctx, rawRefreshToken)
+	err := svc.q.RevokeRefreshToken(ctx, hashedRefreshToken)
 	if err != nil {
 		return errs.HandleDbError(svc.Logger, api.LogoutUserOperation, err)
 	}
 
-	if rowsAffected == 0 {
-		svc.Logger.Error("failed to revoke token", slog.String("token", rawRefreshToken))
-		return errs.ErrInvalidInput
+	return nil
+}
+
+func (svc *AuthService) RefreshJWTToken(ctx context.Context, rawRefreshToken string) (newAccessToken string, newRawRefreshToken string, err error) {
+	// Hash incoming token
+	hashedRefreshToken := HashToken(rawRefreshToken)
+
+	// Start transaction
+	tx, err := svc.db.Begin(ctx)
+	if err != nil {
+		return "", "", errs.HandleDbError(svc.Logger, api.RefreshJWTTokenOperation, err)
+	}
+	defer tx.Rollback(ctx)
+	qtx := svc.q.WithTx(tx)
+
+	// Get token from database and compare against new token
+	row, err := qtx.GetRefreshToken(ctx, hashedRefreshToken)
+	if err != nil {
+		return "", "", errs.HandleDbError(svc.Logger, api.RefreshJWTTokenOperation, err)
 	}
 
-	return nil
+	// Validate token
+	if row.IsRevoked {
+		// Revoke all tokens from user
+		if err := qtx.RevokeAllRefreshTokensByID(ctx, row.UserID); err != nil {
+			return "", "", errs.HandleDbError(svc.Logger, api.RefreshJWTTokenOperation, err)
+		}
+		if err := tx.Commit(ctx); err != nil {
+			return "", "", errs.HandleDbError(svc.Logger, api.RefreshJWTTokenOperation, err)
+		}
+
+		return "", "", errs.ErrTokenReused
+	}
+
+	if time.Now().UTC().After(row.ExpiresAt) {
+		return "", "", errs.ErrTokenExpired
+	}
+
+	// Revoke old token
+	if err := qtx.RevokeRefreshToken(ctx, row.TokenHash); err != nil {
+		return "", "", errs.HandleDbError(svc.Logger, api.RefreshJWTTokenOperation, err)
+	}
+
+	// Generate new refresh token
+	newRawRefreshToken, newRefreshTokenHash, err := GenerateRefreshToken()
+	if err != nil {
+		return "", "", fmt.Errorf("failed to generate refresh token: %w", err)
+	}
+
+	params := db.CreateRefreshTokenParams{
+		UserID:    row.UserID,
+		TokenHash: newRefreshTokenHash,
+		ExpiresAt: time.Now().UTC().Add(
+			RefreshTokenTTL,
+		),
+	}
+
+	// Save new token hash in database
+	if err := qtx.CreateRefreshToken(ctx, params); err != nil {
+		return "", "", errs.HandleDbError(svc.Logger, api.RefreshJWTTokenOperation, err)
+	}
+
+	// Create new access token
+	newAccessToken, err = GenerateJWT(row.UserID, []byte(DefaultJwtSecretKey))
+	if err != nil {
+		return "", "", fmt.Errorf("failed to generate access token: %w", err)
+	}
+
+	// Commit transaction
+	if err := tx.Commit(ctx); err != nil {
+		return "", "", errs.HandleDbError(svc.Logger, api.RefreshJWTTokenOperation, err)
+	}
+
+	return newAccessToken, newRawRefreshToken, nil
 }

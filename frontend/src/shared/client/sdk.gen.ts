@@ -2,7 +2,7 @@
 
 import type { Client, ClientMeta, Options as Options2, RequestResult, TDataShape } from './client';
 import { client } from './client.gen';
-import type { CreateContactData, CreateContactErrors, CreateContactResponses, CreateInterviewData, CreateInterviewErrors, CreateInterviewResponses, CreateJobData, CreateJobErrors, CreateJobResponses, DeleteContactData, DeleteContactErrors, DeleteContactResponses, DeleteInterviewData, DeleteInterviewErrors, DeleteInterviewResponses, DeleteJobData, DeleteJobErrors, DeleteJobResponses, DeleteUserData, DeleteUserErrors, DeleteUserResponses, GetContactData, GetContactErrors, GetContactResponses, GetInterviewData, GetInterviewErrors, GetInterviewResponses, GetJobData, GetJobErrors, GetJobResponses, GetUserData, GetUserErrors, GetUserResponses, LoginUserData, LoginUserErrors, LoginUserResponses, LogoutUserData, LogoutUserErrors, LogoutUserResponses, RegisterUserData, RegisterUserErrors, RegisterUserResponses } from './types.gen';
+import type { CreateContactData, CreateContactErrors, CreateContactResponses, CreateInterviewData, CreateInterviewErrors, CreateInterviewResponses, CreateJobData, CreateJobErrors, CreateJobResponses, DeleteContactData, DeleteContactErrors, DeleteContactResponses, DeleteInterviewData, DeleteInterviewErrors, DeleteInterviewResponses, DeleteJobData, DeleteJobErrors, DeleteJobResponses, DeleteUserData, DeleteUserErrors, DeleteUserResponses, GetContactData, GetContactErrors, GetContactResponses, GetInterviewData, GetInterviewErrors, GetInterviewResponses, GetJobData, GetJobErrors, GetJobResponses, GetUserData, GetUserErrors, GetUserResponses, LoginUserData, LoginUserErrors, LoginUserResponses, LogoutUserData, LogoutUserErrors, LogoutUserResponses, RefreshJwtTokenData, RefreshJwtTokenErrors, RefreshJwtTokenResponses, RegisterUserData, RegisterUserErrors, RegisterUserResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -61,6 +61,22 @@ export const logoutUser = <ThrowOnError extends boolean = false>(options?: Optio
             type: 'apiKey'
         }],
     url: '/auth/logout',
+    ...options
+});
+
+/**
+ * Create new JWT with refresh token
+ *
+ * Use refresh token to create new JWT for authenticated user
+ *
+ */
+export const refreshJwtToken = <ThrowOnError extends boolean = false>(options?: Options<RefreshJwtTokenData, ThrowOnError>): RequestResult<RefreshJwtTokenResponses, RefreshJwtTokenErrors, ThrowOnError> => (options?.client ?? client).get<RefreshJwtTokenResponses, RefreshJwtTokenErrors, ThrowOnError>({
+    security: [{
+            in: 'cookie',
+            name: 'refresh_token',
+            type: 'apiKey'
+        }],
+    url: '/auth/refresh',
     ...options
 });
 

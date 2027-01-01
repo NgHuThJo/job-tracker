@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"jobtracker/internal/api"
+	"jobtracker/internal/auth"
 	"jobtracker/internal/contact"
 	"jobtracker/internal/errs"
 	"jobtracker/internal/interview"
@@ -19,13 +20,17 @@ type RootHandler struct {
 	*job.JobHandler
 	*interview.InterviewHandler
 	*contact.ContactHandler
+	*auth.AuthHandler
 	// api.UnimplementedHandler
 }
 
-func NewRootHandler(users *user.UserHandler, jobs *job.JobHandler, interviews *interview.InterviewHandler, contacts *contact.ContactHandler) *RootHandler {
+func NewRootHandler(users *user.UserHandler, jobs *job.JobHandler, interviews *interview.InterviewHandler, contacts *contact.ContactHandler, auth *auth.AuthHandler) *RootHandler {
 	return &RootHandler{
-		UserHandler: users,
-		JobHandler:  jobs,
+		UserHandler:      users,
+		JobHandler:       jobs,
+		InterviewHandler: interviews,
+		ContactHandler:   contacts,
+		AuthHandler:      auth,
 	}
 }
 
@@ -38,6 +43,14 @@ func (h *RootHandler) NewError(ctx context.Context, err error) *api.DefaultError
 		code = http.StatusBadRequest
 	case errors.Is(err, errs.ErrNotFound):
 		code = http.StatusNotFound
+	case errors.Is(err, errs.ErrConflict):
+		code = http.StatusConflict
+	case errors.Is(err, errs.ErrTokenExpired):
+		code = http.StatusInternalServerError
+	case errors.Is(err, errs.ErrTokenReused):
+		code = http.StatusInternalServerError
+	case errors.Is(err, errs.ErrInternalServer):
+		code = http.StatusInternalServerError
 	default:
 		code = http.StatusInternalServerError
 	}

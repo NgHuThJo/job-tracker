@@ -25,10 +25,10 @@ CREATE TABLE refresh_token(
     user_id BIGINT NOT NULL,
     token_hash TEXT NOT NULL,
     is_revoked BOOLEAN NOT NULL DEFAULT FALSE,
-    expires_at TIMESTAMPTZ NOT NULL DEFAULT (CURRENT_TIMESTAMP + INTERNAL '7 days'),
+    expires_at TIMESTAMPTZ NOT NULL DEFAULT (CURRENT_TIMESTAMP + INTERVAL '7 days'),
     CONSTRAINT fk_refresh_token_user_account FOREIGN KEY (user_id) REFERENCES
 	user_account(id) ON DELETE CASCADE ON UPDATE CASCADE,
-    CONSTRAINT uq_refresh_token_token UNIQUE (token)
+    CONSTRAINT uq_refresh_token_token_hash UNIQUE (token_hash)
 );
 
 CREATE TABLE job(

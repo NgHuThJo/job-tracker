@@ -16,9 +16,9 @@ const (
 	GetContactOperation      OperationName = "GetContact"
 	GetInterviewOperation    OperationName = "GetInterview"
 	GetJobOperation          OperationName = "GetJob"
-	GetRefreshTokenOperation OperationName = "GetRefreshToken"
 	GetUserOperation         OperationName = "GetUser"
 	LoginUserOperation       OperationName = "LoginUser"
 	LogoutUserOperation      OperationName = "LogoutUser"
+	RefreshJWTTokenOperation OperationName = "RefreshJWTToken"
 	RegisterUserOperation    OperationName = "RegisterUser"
 )

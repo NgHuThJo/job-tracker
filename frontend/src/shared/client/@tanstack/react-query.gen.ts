@@ -3,8 +3,8 @@
 import { queryOptions, type UseMutationOptions } from '@tanstack/react-query';
 
 import { client } from '../client.gen';
-import { createContact, createInterview, createJob, deleteContact, deleteInterview, deleteJob, deleteUser, getContact, getInterview, getJob, getUser, loginUser, logoutUser, type Options, registerUser } from '../sdk.gen';
-import type { CreateContactData, CreateContactError, CreateContactResponse, CreateInterviewData, CreateInterviewError, CreateInterviewResponse, CreateJobData, CreateJobError, CreateJobResponse, DeleteContactData, DeleteContactError, DeleteContactResponse, DeleteInterviewData, DeleteInterviewError, DeleteInterviewResponse, DeleteJobData, DeleteJobError, DeleteJobResponse, DeleteUserData, DeleteUserError, DeleteUserResponse, GetContactData, GetContactError, GetContactResponse, GetInterviewData, GetInterviewError, GetInterviewResponse, GetJobData, GetJobError, GetJobResponse, GetUserData, GetUserError, GetUserResponse, LoginUserData, LoginUserError, LoginUserResponse, LogoutUserData, LogoutUserError, LogoutUserResponse, RegisterUserData, RegisterUserError, RegisterUserResponse } from '../types.gen';
+import { createContact, createInterview, createJob, deleteContact, deleteInterview, deleteJob, deleteUser, getContact, getInterview, getJob, getUser, loginUser, logoutUser, type Options, refreshJwtToken, registerUser } from '../sdk.gen';
+import type { CreateContactData, CreateContactError, CreateContactResponse, CreateInterviewData, CreateInterviewError, CreateInterviewResponse, CreateJobData, CreateJobError, CreateJobResponse, DeleteContactData, DeleteContactError, DeleteContactResponse, DeleteInterviewData, DeleteInterviewError, DeleteInterviewResponse, DeleteJobData, DeleteJobError, DeleteJobResponse, DeleteUserData, DeleteUserError, DeleteUserResponse, GetContactData, GetContactError, GetContactResponse, GetInterviewData, GetInterviewError, GetInterviewResponse, GetJobData, GetJobError, GetJobResponse, GetUserData, GetUserError, GetUserResponse, LoginUserData, LoginUserError, LoginUserResponse, LogoutUserData, LogoutUserError, LogoutUserResponse, RefreshJwtTokenData, RefreshJwtTokenError, RefreshJwtTokenResponse, RegisterUserData, RegisterUserError } from '../types.gen';
 
 /**
  * Register user
@@ -12,8 +12,8 @@ import type { CreateContactData, CreateContactError, CreateContactResponse, Crea
  * Register new user account
  *
  */
-export const registerUserMutation = (options?: Partial<Options<RegisterUserData>>): UseMutationOptions<RegisterUserResponse, RegisterUserError, Options<RegisterUserData>> => {
-    const mutationOptions: UseMutationOptions<RegisterUserResponse, RegisterUserError, Options<RegisterUserData>> = {
+export const registerUserMutation = (options?: Partial<Options<RegisterUserData>>): UseMutationOptions<unknown, RegisterUserError, Options<RegisterUserData>> => {
+    const mutationOptions: UseMutationOptions<unknown, RegisterUserError, Options<RegisterUserData>> = {
         mutationFn: async (fnOptions) => {
             const { data } = await registerUser({
                 ...options,
@@ -66,26 +66,6 @@ export const logoutUserMutation = (options?: Partial<Options<LogoutUserData>>): 
     return mutationOptions;
 };
 
-/**
- * Delete user
- *
- * Delete specific user with routeID
- *
- */
-export const deleteUserMutation = (options?: Partial<Options<DeleteUserData>>): UseMutationOptions<DeleteUserResponse, DeleteUserError, Options<DeleteUserData>> => {
-    const mutationOptions: UseMutationOptions<DeleteUserResponse, DeleteUserError, Options<DeleteUserData>> = {
-        mutationFn: async (fnOptions) => {
-            const { data } = await deleteUser({
-                ...options,
-                ...fnOptions,
-                throwOnError: true
-            });
-            return data;
-        }
-    };
-    return mutationOptions;
-};
-
 export type QueryKey<TOptions extends Options> = [
     Pick<TOptions, 'baseUrl' | 'body' | 'headers' | 'path' | 'query'> & {
         _id: string;
@@ -117,6 +97,47 @@ const createQueryKey = <TOptions extends Options>(id: string, options?: TOptions
         params.query = options.query;
     }
     return [params];
+};
+
+export const refreshJwtTokenQueryKey = (options?: Options<RefreshJwtTokenData>) => createQueryKey('refreshJwtToken', options);
+
+/**
+ * Create new JWT with refresh token
+ *
+ * Use refresh token to create new JWT for authenticated user
+ *
+ */
+export const refreshJwtTokenOptions = (options?: Options<RefreshJwtTokenData>) => queryOptions<RefreshJwtTokenResponse, RefreshJwtTokenError, RefreshJwtTokenResponse, ReturnType<typeof refreshJwtTokenQueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await refreshJwtToken({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: refreshJwtTokenQueryKey(options)
+});
+
+/**
+ * Delete user
+ *
+ * Delete specific user with routeID
+ *
+ */
+export const deleteUserMutation = (options?: Partial<Options<DeleteUserData>>): UseMutationOptions<DeleteUserResponse, DeleteUserError, Options<DeleteUserData>> => {
+    const mutationOptions: UseMutationOptions<DeleteUserResponse, DeleteUserError, Options<DeleteUserData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await deleteUser({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
 };
 
 export const getUserQueryKey = (options: Options<GetUserData>) => createQueryKey('getUser', options);

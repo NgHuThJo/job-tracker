@@ -6,10 +6,14 @@ import (
 	"encoding/base64"
 	"encoding/hex"
 	"fmt"
+	"strconv"
 	"time"
 
 	"github.com/golang-jwt/jwt/v5"
 )
+
+const RefreshTokenTTL = 7 * 24 * time.Hour
+const JwtTTL = time.Hour
 
 var DefaultSigningMethod = jwt.SigningMethodEd25519{}
 
@@ -17,10 +21,12 @@ var DefaultSigningMethod = jwt.SigningMethodEd25519{}
 var DefaultJwtSecretKey = "some-random-jwt-secret-key-string"
 
 func GenerateJWT(userID int64, secretKey []byte) (string, error) {
+	now := time.Now()
+
 	claims := jwt.MapClaims{
-		"sub": userID,
-		"exp": time.Now().Add(24 * time.Hour).Unix(),
-		"iat": time.Now().Unix(),
+		"sub": strconv.FormatInt(userID, 10),
+		"exp": now.Add(JwtTTL).Unix(),
+		"iat": now.Unix(),
 	}
 
 	token := jwt.NewWithClaims(&DefaultSigningMethod, claims)
@@ -37,9 +43,15 @@ func GenerateRefreshToken() (rawToken string, tokenHash string, err error) {
 	// For cookies, Base64 is needed because raw bytes contain unprintable control characters,
 	// quotes and semicolons which break HTTP headers
 	rawToken = base64.RawStdEncoding.EncodeToString(bytes)
-	sum := sha256.Sum256([]byte(rawToken))
 	// Here, Base64 is used to convert raw binary bytes into a readable string
-	tokenHash = hex.EncodeToString(sum[:])
+	tokenHash = HashToken(rawToken)
 
 	return rawToken, tokenHash, nil
+}
+
+func HashToken(token string) string {
+	sum := sha256.Sum256([]byte(token))
+	tokenHash := hex.EncodeToString(sum[:])
+
+	return tokenHash
 }

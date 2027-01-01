@@ -104,12 +104,14 @@ func initializeRootHandler(pool *pgxpool.Pool, logger *slog.Logger) *RootHandler
 	jobSvc := job.NewJobService(pool, queries, logger)
 	interviewSvc := interview.NewInterviewService(pool, queries, logger)
 	contactSvc := contact.NewContactService(pool, queries, logger)
+	authSvc := auth.NewAuthService(pool, queries, logger)
 
 	userHandler := user.NewUserHandler(userSvc)
 	jobHandler := job.NewJobHandler(jobSvc)
 	interviewHandler := interview.NewInterviewHandler(interviewSvc)
 	contactHandler := contact.NewContactHandler(contactSvc)
-	rootHandler := NewRootHandler(userHandler, jobHandler, interviewHandler, contactHandler)
+	authHandler := auth.NewAuthHandler(authSvc)
+	rootHandler := NewRootHandler(userHandler, jobHandler, interviewHandler, contactHandler, authHandler)
 
 	return rootHandler
 }

@@ -22,6 +22,7 @@ type CreateRefreshTokenParams struct {
 	ExpiresAt time.Time
 }
 
+// FOR UPDATE locks the row on update
 func (q *Queries) CreateRefreshToken(ctx context.Context, arg CreateRefreshTokenParams) error {
 	_, err := q.db.Exec(ctx, createRefreshToken,
 		arg.UserID,
@@ -53,6 +54,9 @@ FROM
     refresh_token
 WHERE
     token_hash = $1
+ORDER BY
+    id ASC
+FOR NO KEY UPDATE
 `
 
 type GetRefreshTokenRow struct {
@@ -89,7 +93,7 @@ func (q *Queries) RevokeAllRefreshTokensByID(ctx context.Context, userID int64) 
 	return err
 }
 
-const revokeRefreshToken = `-- name: RevokeRefreshToken :execrows
+const revokeRefreshToken = `-- name: RevokeRefreshToken :exec
 UPDATE
     refresh_token
 SET
@@ -99,8 +103,29 @@ WHERE
     AND is_revoked = FALSE
 `
 
-func (q *Queries) RevokeRefreshToken(ctx context.Context, tokenHash string) (int64, error) {
-	result, err := q.db.Exec(ctx, revokeRefreshToken, tokenHash)
+func (q *Queries) RevokeRefreshToken(ctx context.Context, tokenHash string) error {
+	_, err := q.db.Exec(ctx, revokeRefreshToken, tokenHash)
+	return err
+}
+
+const rotateRefreshToken = `-- name: RotateRefreshToken :execrows
+UPDATE
+    refresh_token
+SET
+    token_hash = $1,
+    is_revoked = FALSE,
+    expires_at = $1
+WHERE
+    token_hash = $2
+`
+
+type RotateRefreshTokenParams struct {
+	TokenHash   string
+	TokenHash_2 string
+}
+
+func (q *Queries) RotateRefreshToken(ctx context.Context, arg RotateRefreshTokenParams) (int64, error) {
+	result, err := q.db.Exec(ctx, rotateRefreshToken, arg.TokenHash, arg.TokenHash_2)
 	if err != nil {
 		return 0, err
 	}

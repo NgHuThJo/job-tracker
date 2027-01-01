@@ -183,10 +183,8 @@ export type RegisterUserResponses = {
      * User account registration successful
      *
      */
-    204: void;
+    201: unknown;
 };
-
-export type RegisterUserResponse = RegisterUserResponses[keyof RegisterUserResponses];
 
 export type LoginUserData = {
     /**
@@ -256,6 +254,35 @@ export type LogoutUserResponses = {
 };
 
 export type LogoutUserResponse = LogoutUserResponses[keyof LogoutUserResponses];
+
+export type RefreshJwtTokenData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/auth/refresh';
+};
+
+export type RefreshJwtTokenErrors = {
+    /**
+     * Resource not found
+     */
+    404: NotFound;
+    /**
+     * Default error response
+     */
+    default: DefaultError;
+};
+
+export type RefreshJwtTokenError = RefreshJwtTokenErrors[keyof RefreshJwtTokenErrors];
+
+export type RefreshJwtTokenResponses = {
+    /**
+     * Refresh token request successful
+     */
+    200: string;
+};
+
+export type RefreshJwtTokenResponse = RefreshJwtTokenResponses[keyof RefreshJwtTokenResponses];
 
 export type DeleteUserData = {
     body?: never;

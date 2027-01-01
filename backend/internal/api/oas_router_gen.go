@@ -11,7 +11,7 @@ import (
 )
 
 var (
-	rn15AllowedHeaders = map[string]string{
+	rn13AllowedHeaders = map[string]string{
 		"POST": "Content-Type",
 	}
 	rn19AllowedHeaders = map[string]string{
@@ -135,7 +135,7 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 							default:
 								s.notAllowed(w, r, notAllowedParams{
 									allowedMethods: "POST",
-									allowedHeaders: rn15AllowedHeaders,
+									allowedHeaders: rn13AllowedHeaders,
 									acceptPost:     "application/json",
 									acceptPatch:    "",
 								})
@@ -195,7 +195,7 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 							// Leaf node.
 							switch r.Method {
 							case "GET":
-								s.handleGetRefreshTokenRequest([0]string{}, elemIsEscaped, w, r)
+								s.handleRefreshJWTTokenRequest([0]string{}, elemIsEscaped, w, r)
 							default:
 								s.notAllowed(w, r, notAllowedParams{
 									allowedMethods: "GET",
@@ -675,9 +675,9 @@ func (s *Server) FindPath(method string, u *url.URL) (r Route, _ bool) {
 							// Leaf node.
 							switch method {
 							case "GET":
-								r.name = GetRefreshTokenOperation
-								r.summary = "Get refresh token"
-								r.operationID = "getRefreshToken"
+								r.name = RefreshJWTTokenOperation
+								r.summary = "Create new JWT with refresh token"
+								r.operationID = "refreshJWTToken"
 								r.operationGroup = ""
 								r.pathPattern = "/auth/refresh"
 								r.args = args

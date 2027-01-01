@@ -37,10 +37,6 @@ type GetJobRes interface {
 	getJobRes()
 }
 
-type GetRefreshTokenRes interface {
-	getRefreshTokenRes()
-}
-
 type GetUserRes interface {
 	getUserRes()
 }
@@ -51,6 +47,10 @@ type LoginUserRes interface {
 
 type LogoutUserRes interface {
 	logoutUserRes()
+}
+
+type RefreshJWTTokenRes interface {
+	refreshJWTTokenRes()
 }
 
 type RegisterUserRes interface {

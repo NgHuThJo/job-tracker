@@ -2,6 +2,7 @@ package interview
 
 import (
 	"context"
+	"fmt"
 	"jobtracker/db"
 	"jobtracker/internal/api"
 	"jobtracker/internal/misc"
@@ -35,15 +36,18 @@ func (h *InterviewHandler) CreateInterview(ctx context.Context, req *api.CreateI
 		return nil, err
 	}
 
-	res := api.CreateInterviewCreated{
-		ID:    api.NumericId(row.ID),
-		JobId: api.NumericId(row.JobID),
-		Round: api.Round(row.Round),
-		ScheduledDate: misc.PtrToValue(row.ScheduledDate, api.NilNullableDate{Null: true}, func(s time.Time) api.NilNullableDate {
-			return api.NewNilNullableDate(api.NullableDate(s))
-		}),
-		Notes:   api.EmptyStringDefault(row.Notes),
-		Outcome: api.Outcome(row.Outcome),
+	res := api.CreateInterviewCreatedHeaders{
+		Location: fmt.Sprintf("%s/interviews", misc.GetCurrentAPIVersion()),
+		Response: api.CreateInterviewCreated{
+			ID:    api.NumericId(row.ID),
+			JobId: api.NumericId(row.JobID),
+			Round: api.Round(row.Round),
+			ScheduledDate: misc.PtrToValue(row.ScheduledDate, api.NilNullableDate{Null: true}, func(s time.Time) api.NilNullableDate {
+				return api.NewNilNullableDate(api.NullableDate(s))
+			}),
+			Notes:   api.EmptyStringDefault(row.Notes),
+			Outcome: api.Outcome(row.Outcome),
+		},
 	}
 
 	return &res, nil

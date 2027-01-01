@@ -185,12 +185,6 @@ export const zRegisterUserBody = z.object({
 });
 
 /**
- * User account registration successful
- *
- */
-export const zRegisterUserResponse = z.void();
-
-/**
  * Login user request payload
  *
  */
@@ -212,6 +206,11 @@ export const zLoginUserResponse = z.object({
  *
  */
 export const zLogoutUserResponse = z.void();
+
+/**
+ * Refresh token request successful
+ */
+export const zRefreshJwtTokenResponse = z.string();
 
 export const zDeleteUserPath = z.object({
     id: zNumericId

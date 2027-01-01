@@ -888,33 +888,7 @@ func (s *GetContactOK) SetNotes(val EmptyStringDefault) {
 	s.Notes = val
 }
 
-// GetContactOKHeaders wraps GetContactOK with response headers.
-type GetContactOKHeaders struct {
-	Location string
-	Response GetContactOK
-}
-
-// GetLocation returns the value of Location.
-func (s *GetContactOKHeaders) GetLocation() string {
-	return s.Location
-}
-
-// GetResponse returns the value of Response.
-func (s *GetContactOKHeaders) GetResponse() GetContactOK {
-	return s.Response
-}
-
-// SetLocation sets the value of Location.
-func (s *GetContactOKHeaders) SetLocation(val string) {
-	s.Location = val
-}
-
-// SetResponse sets the value of Response.
-func (s *GetContactOKHeaders) SetResponse(val GetContactOK) {
-	s.Response = val
-}
-
-func (*GetContactOKHeaders) getContactRes() {}
+func (*GetContactOK) getContactRes() {}
 
 type GetInterviewOK struct {
 	ID            NumericId          `json:"id"`
@@ -1112,34 +1086,6 @@ func (s *GetJobOK) SetSalaryMax(val string) {
 }
 
 func (*GetJobOK) getJobRes() {}
-
-// GetRefreshTokenOKHeaders wraps string with response headers.
-type GetRefreshTokenOKHeaders struct {
-	SetCookie string
-	Response  string
-}
-
-// GetSetCookie returns the value of SetCookie.
-func (s *GetRefreshTokenOKHeaders) GetSetCookie() string {
-	return s.SetCookie
-}
-
-// GetResponse returns the value of Response.
-func (s *GetRefreshTokenOKHeaders) GetResponse() string {
-	return s.Response
-}
-
-// SetSetCookie sets the value of SetCookie.
-func (s *GetRefreshTokenOKHeaders) SetSetCookie(val string) {
-	s.SetCookie = val
-}
-
-// SetResponse sets the value of Response.
-func (s *GetRefreshTokenOKHeaders) SetResponse(val string) {
-	s.Response = val
-}
-
-func (*GetRefreshTokenOKHeaders) getRefreshTokenRes() {}
 
 type GetUserOK struct {
 	ID    NumericId      `json:"id"`
@@ -1412,8 +1358,8 @@ func (*NotFound) deleteUserRes()      {}
 func (*NotFound) getContactRes()      {}
 func (*NotFound) getInterviewRes()    {}
 func (*NotFound) getJobRes()          {}
-func (*NotFound) getRefreshTokenRes() {}
 func (*NotFound) getUserRes()         {}
+func (*NotFound) refreshJWTTokenRes() {}
 
 type NullableDate time.Time
 
@@ -1811,6 +1757,34 @@ func (s *RefreshCookieAuth) SetAPIKey(val string) {
 func (s *RefreshCookieAuth) SetRoles(val []string) {
 	s.Roles = val
 }
+
+// RefreshJWTTokenOKHeaders wraps string with response headers.
+type RefreshJWTTokenOKHeaders struct {
+	SetCookie string
+	Response  string
+}
+
+// GetSetCookie returns the value of SetCookie.
+func (s *RefreshJWTTokenOKHeaders) GetSetCookie() string {
+	return s.SetCookie
+}
+
+// GetResponse returns the value of Response.
+func (s *RefreshJWTTokenOKHeaders) GetResponse() string {
+	return s.Response
+}
+
+// SetSetCookie sets the value of SetCookie.
+func (s *RefreshJWTTokenOKHeaders) SetSetCookie(val string) {
+	s.SetCookie = val
+}
+
+// SetResponse sets the value of Response.
+func (s *RefreshJWTTokenOKHeaders) SetResponse(val string) {
+	s.Response = val
+}
+
+func (*RefreshJWTTokenOKHeaders) refreshJWTTokenRes() {}
 
 // RegisterUserCreated is response for RegisterUser operation.
 type RegisterUserCreated struct {
